@@ -2,7 +2,7 @@
 
 [简体中文](DEPLOY.md) · English · [Features and local preview](README.en.md) · [Google, Bing and search integrations](gsc/SETUP.en.md)
 
-This guide covers a single-owner instance in your own Cloudflare account. **The public release has passed offline setup tests. A live installation in a fresh Cloudflare account has not yet been verified.** Test login, brand isolation and recovery with fictional records before connecting business accounts. The app and installer messages are in Simplified Chinese.
+This guide covers a single-owner instance in your own Cloudflare account. **The public release has passed offline setup tests. A live installation in a fresh Cloudflare account has not yet been verified.** Test login, brand isolation and recovery with fictional records before connecting business accounts. The screenshot uses an English demo. The app and installer messages currently use Simplified Chinese. [See the original setup screen](DEPLOY.md).
 
 | Goal | Start here | What changes |
 |---|---|---|
@@ -90,7 +90,7 @@ Site ownership changes require a new build and deployment. You can save the work
 <details>
 <summary>See the Site setup screen and the button to export brands.json</summary>
 
-![Site setup with the brand ID, host, email domain, provider, Search Console property, content paths and sitemap](docs/screenshots/sites.png)
+![Site setup with the brand ID, host, email domain, provider, Search Console property, content paths and sitemap](docs/screenshots/en/sites.png)
 
 </details>
 

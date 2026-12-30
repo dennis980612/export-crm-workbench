@@ -40,11 +40,11 @@ Use an existing client and matching refresh token if available. Otherwise, you c
 <details>
 <summary>Where to enter Google Search Console and Bing credentials</summary>
 
-Only enter credentials in your own deployed instance behind Access. The screenshots show empty fields.
+Only enter credentials in your own deployed instance behind Access. These English demo screenshots show empty fields. The app currently uses Simplified Chinese. [See the original setup screens](SETUP.md).
 
-![Google Search Console OAuth fields under Website management → Keywords and SERP](../docs/screenshots/search-setup.png)
+![Google Search Console OAuth fields under Website management → Keywords and SERP](../docs/screenshots/en/search-setup.png)
 
-![Bing Webmaster Tools API key field in the Bing section of SEO alerts](../dashboard/guide-images/bing.png)
+![Bing Webmaster Tools API key field in the Bing section of SEO alerts](../docs/screenshots/en/bing.png)
 
 </details>
 

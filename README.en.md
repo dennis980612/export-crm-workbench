@@ -4,11 +4,13 @@
 
 **A self-hosted CRM for exporters.** Turn an email into an inquiry, prepare a quotation, track payments and calculate gross profit on each order. Run it in your own Cloudflare account. Core sales features need no AI subscription.
 
-**Preview v1.0.1** · [AGPL-3.0-only](LICENSE) · Desktop and mobile browsers · English documentation with a Simplified Chinese interface
+**Preview v1.0.1** · [AGPL-3.0-only](LICENSE) · Desktop and mobile browsers
 
-[![The sales pipeline groups 11 inquiries from seven companies by stage, with next steps and due dates](docs/screenshots/board.png)](docs/tour.en.md#crm)
+The screenshots show an English demo with fictional records. The downloadable app currently runs in [Simplified Chinese](docs/tour.md).
 
-*All screenshots use fictional data. A buyer and a finance contact can share one order. A new request from the same company gets its own timeline.*
+[![The sales pipeline groups 11 inquiries from seven companies by stage, with next steps and due dates](docs/screenshots/en/board.png)](docs/tour.en.md#crm)
+
+*One company, two inquiries. Sample Stationery has a confirmed order for 300 gift boxes and a separate quote for 150 totes.*
 
 ## From a buyer’s email to a partial payment
 
@@ -16,9 +18,9 @@ A buyer asks for **300 gift boxes**. You quote **USD 3 per box**. Link the email
 
 | [Link an email to an inquiry](docs/tour.en.md#mail) | [Preview the quotation](docs/tour.en.md#quotes) |
 | --- | --- |
-| [![Email body, attachment and CRM actions](docs/screenshots/inbox.png)](docs/screenshots/inbox.png) | [![A4 quote with the buyer, quantity and USD 900 total](docs/screenshots/quote.png)](docs/screenshots/quote.png) |
+| [![Email body, attachment and CRM actions](docs/screenshots/en/inbox.png)](docs/screenshots/en/inbox.png) | [![A4 quote with the buyer, quantity and USD 900 total](docs/screenshots/en/quote.png)](docs/screenshots/en/quote.png) |
 | [Check the outstanding balance](docs/tour.en.md#finance) | [Review costs and gross profit](docs/tour.en.md#finance) |
-| [![Order view showing payments and outstanding balance](docs/screenshots/orders.png)](docs/screenshots/orders.png) | [![Ledger separating procurement costs from shipping](docs/screenshots/finance.png)](docs/screenshots/finance.png) |
+| [![Order view showing payments and outstanding balance](docs/screenshots/en/orders.png)](docs/screenshots/en/orders.png) | [![Ledger separating procurement costs from shipping](docs/screenshots/en/finance.png)](docs/screenshots/en/finance.png) |
 
 At the example exchange rate of CNY 7.20 per USD, sales are CNY 6,480. Subtract CNY 4,200 for goods and CNY 150 for freight to get **CNY 2,130 gross profit** and a **32.9% margin**. The order tracks the cash balance separately.
 
@@ -62,7 +64,7 @@ You can try customer records, quotes, costs, attachments and settings. External 
 
 ## Customize an installation
 
-[![Brand settings with a live preview of the logo, seller name, colors and quotation currency](docs/screenshots/branding.png)](docs/tour.en.md#settings)
+[![Brand settings with a live preview of the logo, seller name, colors and quotation currency](docs/screenshots/en/branding.png)](docs/tour.en.md#settings)
 
 Each installation has one owner, two business profiles (`orbit` and `meadow`) and one content site (`beacon`). These IDs keep records linked when display names change. The preview does not provide separate staff roles or a shared multi-tenant service.
 
