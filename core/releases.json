@@ -1,5 +1,5 @@
 {
-  "hash": "a0ab66c15ba29c288cedee8b1455f51b6fe6f12b69bd43441a3b5f494caa7eb0",
+  "hash": "357dfea5b800dd7d954a743507e33978f7e3748571044240680972c9d475399d",
   "inputs": {
     "assistant:页面操作": "7ca7f1df90ff655c67fbce7ac25dfc21bc7060aec187dace168a8060509cd4dd",
     "assistant:按钮:业务查询": "0ea44a49a25f1e51c5dfbf0113c2e91e4688e8604b9a25502412c0f21fa7ebb9",
@@ -63,7 +63,7 @@
     "correspondence:按钮:确认移除": "ee7dea070d88bb3c200aeaf71de5f4cd3c37a8698b313e9056aa3e7baedf2668",
     "content:业务逻辑": "a63723443325869c0d2c48aaf2d7b27ac8ba295521d1ea022061176faa95bc87",
     "backup:业务逻辑": "bc3970bcbe4440a0cb5d52be1b9968d8d0f3ba66ecd7ca420231656b986fc268",
-    "home:内置资源": "4efba54e3bd5d640fb83d1ccc370a106f14fc804c1fd897110e157abf5442798",
+    "home:内置资源": "1007c86aa6bd011c761358f6b185a21c42f362c647b1b434209804cd401340a1",
     "home:业务逻辑": "53d63740387c8a7a24a4e7eeafdde18bddbfc29a64ec5aad6fa1ce10aabc518c",
     "updates:业务逻辑": "4e01e809961aaea2c509669d045d7cf539df1d4ea94fcf974bb5c52a456fffb5",
     "crm:业务逻辑": "13131d5d94a0a48f8fc0b3a38ade165855b54982683508c74bf9725058eab58a",
@@ -328,6 +328,14 @@
     "updates:操作说明": "3213a70ba1a637a6fa2a153d910eb66c2fccd086f518f6eb7caee6c53fb72126"
   },
   "history": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-30",
+      "notes": {
+        "home": "首页页脚的「开源许可」列出 AGPL-3.0-only、项目源码和第三方声明。",
+        "updates": "新增中英文项目说明及 AGPL-3.0-only 授权指引。"
+      }
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-30",

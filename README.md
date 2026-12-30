@@ -1,8 +1,14 @@
 # 外贸跟单台 · Export CRM
 
-适合小型外贸团队和独立业务员的自托管 CRM。管理客户询盘、邮件跟进、报价与订单利润，并可接入网站内容和搜索数据。运行在安装者自己的 Cloudflare 账号下。核心业务不依赖桌面代理或模型订阅。
+简体中文 · [English](README.en.md)
 
-**1.0.0 预览版**　[部署到 Cloudflare](DEPLOY.md) · [Google 和 Bing 接入](gsc/SETUP.md) · [默认站点配置](core/brands.json)
+外贸跟单台是一款部署在自己 Cloudflare 账号下的外贸 CRM。从客户的第一封询价邮件开始，跟进报价、样品、订单和收款，按订单核算成本与毛利。同一公司的多位联系人可以参与同一笔询盘，不同采购需求各自跟进。
+
+Export CRM is a self-hosted CRM for exporters. Track inquiries, email follow-ups, quotes, orders, payments and gross profit in your own Cloudflare account.
+
+核心业务不依赖桌面代理或模型订阅。网站内容管理、搜索数据和 AI 可以按需接入。
+
+**1.0.1 预览版**　[AGPL-3.0-only](LICENSE) · [部署到 Cloudflare](DEPLOY.md) · [Google 和 Bing 接入](gsc/SETUP.md) · [默认站点配置](core/brands.json)
 
 ## 在本机先试用
 
@@ -63,6 +69,18 @@ npm run test:settings
 
 浏览器测试需要可用的 Chromium。可运行 npx playwright install chromium，或把 BROWSER_PATH 与 CHROME_BIN 都设成本机浏览器程序的绝对路径。备份兼容测试还需要支持 sqlite3 序列化的 Python 3。完整测试命令见 package.json，测试不需要自有账号。建议使用未替换的示例配置运行回归。
 
-## 发布边界
+## 配置与数据保护
 
-采用独立的空仓库，只提交默认示例配置和空库初始化脚本。请勿提交私人构建副本、实例设置导出、云端备份、密钥、令牌、构建文件或真实截图。第三方来源见 core/licenses.txt、navigation/TABLER-LICENSE.txt、presentation/parse5.mjs 和 reader-assets 内的许可文件。应用自身的分发许可尚待所有者确认。
+公开仓库只保留示例配置和空库初始化脚本。请勿提交私人构建副本、实例设置导出、云端备份、密钥、令牌、构建文件或包含真实业务资料的截图。
+
+## 开源许可 · License
+
+除另有说明外，本项目的自有代码采用 [GNU Affero 通用公共许可证第 3 版，仅此版本](LICENSE)（`AGPL-3.0-only`）。允许商业使用、修改和再分发。你可以收取部署、托管和技术支持费用，并须遵守许可证的适用条款。
+
+- 如果你修改了程序并让用户通过网络与修改版交互，请在显眼位置向所有这类用户提供免费获取该版本相应源码的方式。详见许可证第 13 条。
+- 分发程序时，请按第 4 至 6 条保留适用的版权和许可声明，标明修改，并按要求提供相应源码。请勿把客户资料、真实凭据或备份打进源码包。
+- 如需采用其他授权条款，请另行联系维护者。摘要仅供说明，完整条款见 [LICENSE](LICENSE)。
+
+Commercial use and modification are permitted under AGPL-3.0-only. See the [English licensing summary](README.en.md#license) and the [full license](LICENSE).
+
+第三方组件沿用各自的许可证。详见 [第三方声明](core/licenses.txt)、[Tabler Icons](navigation/TABLER-LICENSE.txt)、[jose](jose-LICENSE.md)、[parse5](presentation/parse5.mjs) 和 [PDF、OCR 组件](reader-assets/)。
