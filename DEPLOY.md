@@ -1,138 +1,227 @@
-# 外贸跟单台 · Export CRM 自托管指南
+# 外贸跟单台 · Cloudflare 自托管指南
 
-这一版面向**一个拥有者、一个独立 Cloudflare 账号下的一套实例**。请先用空库与虚构数据完成验收，再接入工作邮箱。所有指令在项目根目录执行，示例使用 PowerShell。macOS 和 Linux 可将 `$HOME/export-crm-private` 替换为自己的绝对路径。
+简体中文 · [English](DEPLOY.en.md) · [功能与本机试用](README.md) · [Google、Bing 和其他搜索服务](gsc/SETUP.md)
 
-## 1. 先离线演练
+目标是让一名拥有者在自己的 Cloudflare 账号内运行一套独立工作台。**本指南对应的公版通过了离线演练，尚未在全新 Cloudflare 账号上完成真实部署验收。** 先用虚构数据验证登录、品牌隔离与备份恢复，再接入业务邮箱。
 
-使用 Node.js 24 和 npm。前三条命令不访问 Cloudflare。
+| 你想做什么 | 从哪里开始 | 会发生什么 |
+|---|---|---|
+| 只试用 | 第 1 步 | 仅本机临时预览，不需要 Cloudflare 账号 |
+| 第一次安装 | 第 2 至 6 步 | 本机生成密钥，由你开通 R2、配置 Access 并执行首装 |
+| 连接邮箱、搜索、AI 或官网 | 第 7 步 | 按需授权，每个实例使用自己的账号 |
+| 升级、回滚或恢复 | 第 8 至 9 步 | 使用原安装回执与密钥，保留原数据库 |
 
-```sh
+**费用边界**　安装工具不会购买套餐或自动开通付费服务。你需要自行启用 R2 并确认账单条件。实际使用会产生请求、存储、队列和第三方接口用量。R2 免费额度适用于标准存储。请先查看 [R2 计价](https://developers.cloudflare.com/r2/pricing/) 和 [Workers 计价](https://developers.cloudflare.com/workers/platform/pricing/)。
+
+安装前可先看[功能图册](docs/tour.md)，了解各模块的操作界面。
+
+## 1. 在本机看效果
+
+使用 Node.js 24、npm 和现代浏览器，在包含 `package.json` 的项目根目录运行。首次安装依赖需要联网。请先在没有部署凭据的终端里完成构建。
+
+~~~sh
+node --version
+npm ci
+npm run build
+npm run preview
+~~~
+
+看到启动提示后打开 [本机预览](http://127.0.0.1:4796/)。Windows 也可以双击 `本机预览.cmd`。试着在「客户管理 → 客户档案」查看联系人，在「经营汇总 → 订单管理」修改费用并核对毛利。按 Ctrl+C 停止。重新运行 `node preview.cjs --empty` 可查看空库。
+
+预览只监听本机回环地址，使用模拟身份和临时数据库。停止后数据会清空。其他本机进程可能访问此端口，请保持端口仅本机可用。真实授权、发送、正式发布与定时任务在这里停用。不要填真实密钥、邮箱密码或客户数据。
+
+以下三条命令不连接 Cloudflare。出现模拟“上传成功”只表示测试通过。
+
+~~~sh
 node deploy/setup.mjs check
 node deploy/setup.mjs plan
 node deploy/test.mjs
-```
+~~~
 
-- `check` 在内存中把四个数据库各初始化两次，核对外键与阅读器文件摘要。
-- `plan` 打印演示配置下的资源清单，不创建文件或云资源。
-- `test.mjs` 用模拟 API 复核绑定、建库、备份密钥解封和同名拒绝。测试输出中的上传、建库均为模拟。实际账号的权限、配额和域名仍须上线验收。
+`check` 在内存中将四个数据库各初始化两次，检查外键和阅读器摘要。`plan` 展示模板资源清单。`test.mjs` 用模拟 API 检查同名拒绝、密钥解封和资源绑定。真实账号权限、DNS、服务可用性与费用需要另行核对。
 
-## 2. 准备自己的配置
+## 2. 创建独立安装目录
 
-在私人设备上运行一次。目标目录必须尚不存在，且位于仓库外，父目录需要已存在。
+以下示例使用 PowerShell 7.1 或更新版本。在私人设备上选择**仓库之外、父目录已存在、目标目录尚不存在**的路径，并限制为本人可读写。只在首次安装时运行 `init`。
 
-```powershell
-$private = "$HOME/export-crm-private"
-node deploy/setup.mjs init $private
-node deploy/setup.mjs plan $private
-```
+~~~powershell
+$privateDir = Join-Path $HOME 'export-crm-private'
+node deploy/setup.mjs init $privateDir
+node deploy/setup.mjs plan $privateDir
+~~~
 
-生成的 `config.json` 带有随机项目名。建议保留原名。新建的 `keys.json` 包含明文高敏感密钥，只应保存在受限权限的加密目录中。另存一份加密离线副本。不要上传到 Git、网盘共享目录、聊天或工单。同目录重复初始化会被拒绝。
+- `config.json` 用于填写实例信息。保留随机生成的 `project`，它决定 Worker、数据库、队列和桶的名称。
+- `keys.json` 包含四份独立的 32 字节随机值。三份主密钥用于归档、邮件和 Google 授权，第四份用于恢复备份。**文件本身是明文**。保存在受保护的加密目录中，另存一份加密离线副本。不要上传 Git、共享盘或工单。
+- 安装后，同一目录还会保存资源 ID 和 `complete.json`。换电脑更新时需要整份目录。请勿对已有实例重新生成密钥。
 
-用 Cloudflare 控制台找到账号 ID。在 Zero Trust 创建自托管 Access 应用，覆盖**工作台独立域名的全部路径**，仅允许拥有者的单一邮箱登录。按需开启一次性验证码，不添加 Bypass 规则。把应用的 Audience 标签和团队域名抄到仓库外的配置中。[Access 保护入口](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) · [验证 Access 签名](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)
+在 macOS 或 Linux 的 Bash 中可用 `privateDir="$HOME/export-crm-private"`，后续使用 `"$privateDir"` 引用目录。各平台运行相同的 Node 命令。
 
-| 配置项 | 填写方法 |
+## 3. 准备工作台域名和 Access
+
+1. 准备一个由目标 Cloudflare 账号管理的域名，预留未使用的工作台子域。确认它没有承载现有网站或邮件服务。
+2. 在 Zero Trust 的 Access 应用中新增 **Self-hosted** 应用，覆盖该子域全部路径，尤其是 `/api/*`。添加 Allow 策略，只匹配拥有者的完整邮箱。不要配置 Bypass。可选择 [一次性验证码](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/) 登录。
+3. 从应用详情复制 Application Audience 标签，从团队设置读取团队域名。编辑私人目录中的 `config.json`。字段须与[配置模板](deploy/config.example.json)一致，不添加令牌字段。工作台会验证签名、来源、受众和邮箱。参见 [Access 保护 Worker](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) 和 [JWT 验证](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)。
+
+| 字段 | 应填写的内容 |
 |---|---|
-| project | 项目名前缀，决定 Worker、数据库、队列和桶名。安装后不能改 |
-| accountId | 目标 Cloudflare 账号 ID，32 位十六进制 |
-| host | 工作台的独立主机名，不带协议和路径，不得与业务官网共用主机名 |
-| issuer | Access 团队完整 HTTPS 地址，末尾不带斜杠 |
-| audience | 上述 Access 应用的 AUD，64 位十六进制 |
-| owner | 与 Access 规则一致的唯一邮箱 |
-| analytics、ai | 默认关闭。建议先完成基础验收，确认账号支持后再通过更新命令启用 |
-| content | 首装时选择是否创建独立官网内容 Worker。希望后续直接发布的用户可设为 true 并保持 enabled 为空 |
-| enabled | 初始保留空数组。官网接入完成后，按站点逐个授权，例如 `["orbit"]` |
+| `project` | 保留随机项目名。自定义时用 5 至 36 位小写字母、数字和连字符，以字母开头，以字母或数字结尾。安装后保持不变 |
+| `accountId` | 目标账号 ID，32 位十六进制字符。不要填区域 ID |
+| `host` | 独立工作台主机名，例如 `desk.example.invalid`。替换为真实小写主机名，不带协议、端口和路径 |
+| `issuer` | `https://<团队名>.cloudflareaccess.com`，替换团队名，结尾不带斜杠 |
+| `audience` | 工作台 Access 应用的 AUD，64 位十六进制字符 |
+| `owner` | 与 Allow 策略完全一致的唯一登录邮箱 |
+| `analytics`、`ai` | 默认均为 `false`。启用 AI 须同时启用用量查询 |
+| `content` | 默认 `false`。如计划后续发布官网内容，**首装时**设为 `true` 以创建独立内容 Worker。常规更新无法增删这个 Worker |
+| `enabled` | 首装保留 `[]`。核对官网路由后，才按站点开放发布 |
 
-**品牌设置**放在私有构建副本的 `core/brands.json` 中。保留三个内部槽位 `orbit`、`meadow`、`beacon`。前两项支持业务与网站，第三项仅管理网站内容和搜索。配置实际站名、域名、企业邮箱域名、卖方信息、文章与产品路径、站点地图路径和 GSC 资源名。未用站点保留虚构域名。不要把现有槽位直接换给无关企业，历史记录按槽位归属。更改后重新构建。私人配置和生成的 Worker 文件都不应回传公共仓库。
+### 业务品牌与官网
 
-在公版预览的「系统设置 → 外观与品牌 → 站点接入」可导出上述文件。请只将其保留在私人的安装副本里。provider 为空时在接入邮箱时手动指定服务商。Google 首次授权步骤见 [搜索服务说明](gsc/SETUP.md)。新实例不会继承其他人的登录或授权。
+在私人构建副本中编辑 [core/brands.json](core/brands.json)，或在「系统设置 → 外观与品牌 → 站点接入」导出三站配置后替换该文件。真实配置和构建产物仅保留在私有副本。请勿提交至公开仓库。
 
-## 3. 创建私有空桶和临时授权
-
-先查看 `plan` 给出的桶名。自行在目标账号开通 R2 并创建名为「项目名-files」的**全新空桶**，使用默认管辖区。关闭 R2 开发域名，不绑定任何自定义域。核对账号的服务计划和费用。安装工具不会代购套餐。
-
-1. 为该桶创建临时 S3 兼容凭证，限制为此桶的对象读写权限，部署工具会检查空桶并上传阅读器。[R2 凭证](https://developers.cloudflare.com/r2/api/tokens/) · [R2 JavaScript 客户端](https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/)
-2. 创建仅限目标账号的短期 Cloudflare API Token。需要 Workers Scripts 编辑、D1 编辑、Queues 编辑和 R2 桶设置读取权限。启用 AI 时还需要账号允许相应绑定。无需授予脚本 DNS 修改、Access 策略编辑或计费权限。
-3. 在信任的终端用密钥管理器将下表变量注入当前进程。不要在命令行参数、配置模板或历史记录中明文写入令牌。令牌和 S3 凭证均不写入 Worker。
-
-| 环境变量 | 用途 |
+| 固定编号 | 用途 |
 |---|---|
-| CLOUDFLARE_API_TOKEN | 创建资源、上传 Worker、配置触发器和读取桶的公开状态 |
-| R2_ACCESS_KEY_ID | 仅首装需要，限定桶的 S3 Access Key ID |
-| R2_SECRET_ACCESS_KEY | 仅首装需要，对应的 Secret Access Key |
+| `orbit`、`meadow` | 两个独立业务品牌，支持客户、邮箱、订单、文章与产品 |
+| `beacon` | 内容与搜索站，`product` 必须留空字符串 |
 
-安装依赖和构建时请先不要注入凭证，完成后再为安装进程临时提供。项目依赖包含浏览器测试与构建工具，S3 模块只在首装时动态加载。
+保留三个编号，未接入站点保持 `.invalid` 占位。已有数据时不要把旧编号改派给另一家企业。各站的 `host` 与 `emailDomains` 使用小写域名，不同站点间不能重叠或形成父子域。`provider` 可选 `tencent`、`aliyun`、`gmail`，空字符串表示添加邮箱时手选。文章和产品目录均以斜杠开头和结尾，彼此不得嵌套。`sitemap` 应指向同主机的独立站点地图路径。`gsc` 可留空。
 
-```powershell
+修改站点归属需要重新构建和部署。工作台名称、Logo、卖方抬头、菜单和默认报价币种可在「外观与品牌」直接保存。隐藏菜单不会停止自动任务。
+
+<details>
+<summary>查看「站点接入」页面与导出 brands.json 按钮</summary>
+
+![站点接入中的固定编号、网站和邮箱域名、GSC 资源名、文章及产品目录和站点地图](docs/screenshots/sites.png)
+
+</details>
+
+## 4. 准备私有空桶和安装凭据
+
+先完成依赖安装和最终构建。S3 客户端只在首装时使用，不随 Worker 发布。
+
+~~~powershell
 npm ci
 npm install --no-save --package-lock=false @aws-sdk/client-s3@3
 npm run build
-node deploy/setup.mjs plan $private
-```
-
-## 4. 执行首次安装
-
-从 `config.json` 复制完整项目名，替换下方的占位文字。确认目标账号和项目名后再执行。该命令将创建云资源，启用定时处理，可能消耗账号额度。
-
-```powershell
-node deploy/setup.mjs install $private "替换为实际项目名"
-```
-
-首装过程会检查 Worker 名称和私有桶状态。只创建新 Worker，并用创建时返回的不可变 ID 上传版本。已有同名 Worker、非空桶、公开桶或本地重复安装会停止。工具不接管其他实例，不会自动删除资源。部署后请结束临时会话，撤销首装凭证。
-
-| 资源 | 初始化内容 |
-|---|---|
-| DB | core/cloud-schema.sql、gsc/schema.sql、gsc/bing.sql、business/schema.sql、development/schema.sql |
-| CRM | crm/schema.sql |
-| MAIL_DB | cloudmail/schema.sql、register/schema.sql |
-| CMS | core/schema.sql、gsc/indexnow.sql |
-| BACKUPS | 私有 R2 桶。按 reader/manifest.json 上传 reader/ 下的文件，保留并检查自定义元数据 sha256 |
-| MAIL_ANALYSIS | 名为「项目名-mail-analysis」的队列，私有 Worker 同时作为生产者和消费者。单条消费，最多重试三次 |
-| 定时触发器 | 私有 Worker 的 `* * * * *`。每分钟调度，任务内部按各自周期判断是否需要执行 |
-| 身份与站点 | HOST、ISSUER、OWNER_AUD、OWNER、MAIL_QUEUE、BUCKET_NAME、ENABLED |
-| 密钥 | 独立的 ARCHIVE_MASTER_V1、MAIL_MASTER_V1 和 GSC_MASTER_V1。另有一份独立 32 字节备份恢复密钥，由归档主密钥封存至 DB |
-
-建库脚本只包含结构、内置配置和必要的初始化记录。不要再执行旧库升级脚本。参见 [D1 查询接口](https://developers.cloudflare.com/api/d1/methods/query/)、[Queues 配置](https://developers.cloudflare.com/queues/configuration/configure-queues/) 和 [定时触发器](https://developers.cloudflare.com/workers/configuration/cron-triggers/)。
-
-## 5. 登录与验收
-
-1. 确认 Access 已保护 host，再到私有 Worker 的「设置 → 域名和路由」中添加该主机名为自定义域。核对默认 workers.dev 入口和预览入口都已关闭。安装工具不会替你更改域名。
-2. 用未登录的无痕窗口访问首页、`/api/state` 和 `/crm`。三处都应要求登录或拒绝访问。其他邮箱不得登录。若返回工作台数据，先撤下工作台域名并检查保护策略。
-3. 使用配置的拥有者登录。新建虚构客户与询盘，切换品牌核对隔离，再试用报价、成本、PDF、附件和回收站。使用合成样例验证 OCR。
-4. 在「云端备份」发起备份，等待四库依次完成。导出恢复密钥和恢复工具到私人设备，在断网环境验证测试备份能解密。数据库快照不包含 R2 附件原件，重要附件应另行备份。恢复密钥和归档分开保管。
-5. 按需配置邮箱、Google、Bing 和其他服务。每项使用自己的新凭据。未核实收件人、发件人、内容与时间前，不启用发送计划。
-6. 需要模型功能时，同时开启 `analytics` 和 `ai`，通过下节更新命令发布。绑定名称分别为 `ANALYTICS_SQL` 与 `AI`。前者是 [Analytics SQL](https://developers.cloudflare.com/workers/runtime-apis/bindings/analytics-sql/)，不要选成 Analytics Engine。若账号、API 或数据集不支持，请保持两项关闭，使用人工复核。缺少用量信息时模型调用会暂停。应用内阈值不保证整个账号零费用。
-7. 查看队列消费、触发器运行日志及首次备份结果。确认备份和隔离后再录入正式资料。请保留整个私有目录，特别是 `complete.json` 安装凭据和资源映射。
-
-## 6. 选接官网与更新
-
-若首装时开启 content，另一个名为「项目名-content」的 Worker 只绑定 CMS。先在测试域使用自己网站的文章、产品路径和站点地图规则验证。核对原站透传、链接、草稿、预览、发布、下架 404 与恢复。不要把登录域、全站通配符、邮箱、管理路径或原站 404 模板交给内容 Worker。其他 CMS 的页面结构、渲染和路由需要单独适配。确认无误后，在 Cloudflare 控制台手动绑定必要的官网路由，再把对应槽位加入 enabled。IndexNow 需要另行在各自官网托管公开验证文件，不要将 Bing API 密钥设为验证文件。
-
-以虚构主机 shop.example.org 为例，若 article 是 /articles/、product 是 /products/，可在测试区域将以下路径交给独立的官网内容 Worker。根据实际配置精确设置，不能给内容站添加产品路由。
-
-~~~text
-shop.example.org/articles
-shop.example.org/articles/*
-shop.example.org/products
-shop.example.org/products/*
-shop.example.org/sitemap.xml
+node deploy/setup.mjs plan $privateDir
 ~~~
 
-原站需提供同源的 urlset，包含绝对 HTTPS 地址。直接导入文章要求能获取静态 HTML、正文、canonical 和 H1。产品还需 Product 结构化标记。站点地图索引、纯客户端渲染、特殊模板、第三方 CMS 可能需要适配。发布前核对栏目路径和测试网址，空白新页面需明确返回 404。在测试站先完成手动检查、预览、确认、恢复和站点地图验证。内容 Worker 对外公开时也应仅绑定 CMS 数据库。
+检查输出的项目名、四个数据库、桶名、队列和是否创建官网 Worker。`plan` 不会验证账号 ID、AUD、权限或云端资源冲突，正式安装还会进行额外检查。
 
-已有实例更新前先备份。只需临时提供 Cloudflare API Token，使用原私有目录和项目名。
+1. 在目标账号的 R2 控制台创建 `<project>-files` **全新空桶**，名称以演练输出为准。使用默认管辖区和标准存储，关闭公开开发域名，不关联自定义域名。不要手工预先上传文件。
+2. 创建临时的 [R2 S3 凭据](https://developers.cloudflare.com/r2/api/tokens/)，仅授予此桶 Object Read & Write 权限。记录 Access Key ID 和 Secret Access Key。
+3. 创建限于目标账号的短期 [Cloudflare API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)。需允许 Workers Scripts、D1、Queues 的读写与 R2 桶域名设置读取。脚本不需要 DNS 修改、Access 策略修改或计费管理权限。请勿使用全局 API Key。
 
-```powershell
+| 环境变量 | 使用阶段 |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | 首装和更新时操作 Cloudflare API |
+| `R2_ACCESS_KEY_ID` | 首装时列出空桶并上传阅读器组件 |
+| `R2_SECRET_ACCESS_KEY` | 与上面的 S3 访问标识配对，仅首装 |
+
+## 5. 在自己的账号安装
+
+下列命令**会写入云端**。核对 `config.json` 后，按提示手工输入完整项目名确认目标。可用密钥管理器注入环境变量，或在私人 PowerShell 终端使用下方掩码输入。结束后撤销临时凭据。
+
+~~~powershell
+$project = Read-Host '输入 config.json 中的 project'
+try {
+  $env:CLOUDFLARE_API_TOKEN = Read-Host 'Cloudflare API Token' -MaskInput
+  $env:R2_ACCESS_KEY_ID = Read-Host 'R2 Access Key ID' -MaskInput
+  $env:R2_SECRET_ACCESS_KEY = Read-Host 'R2 Secret Access Key' -MaskInput
+  node deploy/setup.mjs install $privateDir $project
+  if ($LASTEXITCODE -ne 0) { throw '安装中断，请先核对资源回执' }
+} finally {
+  Remove-Item Env:CLOUDFLARE_API_TOKEN,Env:R2_ACCESS_KEY_ID,Env:R2_SECRET_ACCESS_KEY -ErrorAction SilentlyContinue
+}
+~~~
+
+Bash 用户可在密钥管理器已注入三个环境变量的临时会话中运行 `node deploy/setup.mjs install "$privateDir" "实际项目名"`。执行结束后关闭会话。不要把令牌放进参数或仓库。
+
+安装会拒绝同名 Worker、重复首装、非空桶和带公开域名的桶。工具按新建 Worker 的独立 ID 发布，关闭默认 workers.dev 和预览地址。**不会自动配置 Access、工作台域名或官网路由。** 完成后请确认私人目录已生成 `complete.json`。
+
+| 资源 | 自动初始化内容 |
+|---|---|
+| `DB` | core/cloud-schema.sql、gsc/schema.sql、gsc/bing.sql、business/schema.sql、development/schema.sql |
+| `CRM` | crm/schema.sql |
+| `MAIL_DB` | cloudmail/schema.sql、register/schema.sql |
+| `CMS` | core/schema.sql、gsc/indexnow.sql |
+| `BACKUPS` | 连接私有桶，按 reader/manifest.json 上传 reader/ 组件并核对 sha256 元数据与大小 |
+| `MAIL_ANALYSIS` | 创建 `<project>-mail-analysis` 队列，私有 Worker 同时生产和消费，每批一条，最多三次重试 |
+| Cron | `* * * * *` 每分钟调度一次，各业务有自己的执行周期 |
+| 私有 Secrets | `OWNER`、`ARCHIVE_MASTER_V1`、`MAIL_MASTER_V1`、`GSC_MASTER_V1`。备份恢复密钥独立加密后存入 DB |
+
+首装使用空业务库，桌面预览记录不会迁移。无需额外运行旧版升级 SQL。资源行为可查阅 [D1 查询](https://developers.cloudflare.com/api/d1/methods/query/)、[Queues](https://developers.cloudflare.com/queues/configuration/configure-queues/) 和 [Cron](https://developers.cloudflare.com/workers/configuration/cron-triggers/)。
+
+## 6. 绑定域名并验收
+
+1. 先确认 Access 策略已生效。进入主 Worker 的 Settings → Domains & Routes → Add → Custom Domain，添加 `host`。只绑定工作台独立子域。核对 workers.dev 和预览 URL 均关闭。[自定义域名](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+2. 在未登录的隐私窗口分别访问 `/`、`/api/state` 和 `/crm`。都应要求登录或拒绝访问。若看到工作台数据，立即撤下工作台域名并检查 Access 的覆盖范围。用拥有者邮箱登录，确认其他邮箱无法进入。
+3. 在第一个品牌创建虚构客户、询盘、报价和成本。切换到另一个品牌，确认记录没有出现，再切回核对金额。试上传一张无敏感信息的报价图，用示例文件测试 PDF 和 OCR。
+4. 进入「系统设置 → 云端备份」，点「手动备份」。四个库会依次处理。核对四库最近完成时间，按第 9 步做一次离线恢复演练。新 Cron 设置最多可能需要约 15 分钟传播，可查看 [Cron 文档](https://developers.cloudflare.com/workers/configuration/cron-triggers/)。
+5. 记录 Worker 版本与队列消费状态，妥善保留安装回执。完成验证后再录入正式业务资料。
+
+## 7. 按需启用外部功能
+
+- **邮件**　在已保护的工作台中添加业务邮箱，选择品牌、服务商和用途，再输入客户端授权码。先核对同步和线索复核。需要试发时只使用自己的测试收件地址。未核准发件邮箱、内容、名单和时间前保持开发计划关闭。
+- **搜索**　按[搜索接入指南](gsc/SETUP.md)分别配置 Google、Bing、GA4、关键词规划、SERP 和 PageSpeed。IndexNow 使用独立的公开验证文件。禁止把 Bing API 密钥放进公开验证文件。
+- **AI**　确认账号支持后将 `analytics` 和 `ai` 同时设为 `true`，走第 8 步更新。核对 `ANALYTICS_SQL` 和 `AI` 绑定，在「模型管理」检查用量。请选择 [Analytics SQL](https://developers.cloudflare.com/workers/runtime-apis/bindings/analytics-sql/)。绑定或用量不可用时保留人工复核。应用的 95% 保护线不能保证整个账号零费用。
+
+### 官网内容 Worker
+
+仅适用于首装选择 `content: true` 的实例。`<project>-content` 只绑定 CMS。使用 [Worker Routes](https://developers.cloudflare.com/workers/configuration/routing/routes/) 接入已有官网。先在单独测试站核对透传、站点地图、原稿、预览、发布、下架 404 和恢复。域名要有指向原站的代理 DNS 记录。
+
+以虚构域名和默认目录为例，逐条添加下列路由。内容站跳过两个产品路由。
+
+~~~text
+shop.example.invalid/articles
+shop.example.invalid/articles/*
+shop.example.invalid/products
+shop.example.invalid/products/*
+shop.example.invalid/sitemap.xml
+~~~
+
+请用自己的主机和实际路径替换示例。不要将全站通配符、工作台登录域、邮件、管理路径或原站 404 模板交给内容 Worker。原站需要同主机 HTTPS 的 urlset 和可解析的静态正文、H1、canonical，产品还需要 Product 结构化数据。站点地图索引、纯客户端渲染及其他 CMS 可能需单独适配。
+
+测试站验证通过后，再在自己的正式实例中逐站将 `enabled` 从 `[]` 改为例如 `["orbit"]` 并更新。清空 `enabled` 可关闭后续发布权限。已经上线的内容和官网路由仍然存在，恢复原站前应单独核对。
+
+## 8. 更新已有实例
+
+先在「云端备份」完成四库备份，记录当前 Worker 版本。将私有 `core/brands.json` 保留在新源码副本中。阅读本次版本说明，确认是否还需要数据库迁移或替换阅读组件。
+
+~~~powershell
+$privateDir = Join-Path $HOME 'export-crm-private'
+npm ci
 npm run build
-node deploy/setup.mjs plan $private
-node deploy/setup.mjs update $private "替换为实际项目名"
-```
+node deploy/setup.mjs plan $privateDir
+$project = Read-Host '输入原项目名'
+try {
+  $env:CLOUDFLARE_API_TOKEN = Read-Host 'Cloudflare API Token' -MaskInput
+  node deploy/setup.mjs update $privateDir $project
+  if ($LASTEXITCODE -ne 0) { throw '更新中断，请检查两个 Worker 的版本' }
+} finally {
+  Remove-Item Env:CLOUDFLARE_API_TOKEN -ErrorAction SilentlyContinue
+}
+~~~
 
-更新只发布脚本和配置，核对原账号、Worker ID 与资源绑定。原有者邮箱和主密钥沿用云端版本，改动本地 owner 字段不会更换登录者。该命令不增加或移除官网 Worker，不迁移表结构、不替换 R2 资源、不改触发器。若有新数据库迁移或阅读器组件变化，请先核对版本说明，不能只替换脚本。域名和 Access 策略必须另行维护。
+更新仍会读取原 `keys.json` 和 `complete.json`，按原账号、Worker ID 与绑定核对目标，继承线上主密钥和拥有者邮箱。改动本地 `owner` 不会更换登录者。更新不会增删官网 Worker、迁移数据库、替换 R2 文件或修改队列与定时计划。发布后新版本会直接接收流量。两个 Worker 按顺序更新，失败时应分别核对版本。[Worker 版本接口](https://developers.cloudflare.com/api/workers/versions/methods/create/)
 
-## 常见失败
+## 9. 恢复和排错
 
-- **首次安装中断**。多个服务之间没有全局事务。保留私有目录中的安装记录、各资源回执和原密钥。对照控制台核对已创建资源，必要时暂停 Cron 和队列消费者。没有 complete.json 时不可直接运行 update。不要删除安装记录强行重试。未录入数据时可另选全新目录、随机项目名和空桶重试。
-- **登录后 403**。逐一核对 host、Access 团队来源、应用 AUD、拥有者邮箱及实际登录邮箱。不要为了排错关闭鉴权。
-- **报价文件无法识别**。检查 BACKUPS 的桶名、reader/ 前缀和对象的 sha256 自定义元数据。只在控制台拖入同名文件可能缺少元数据。
-- **邮件或官网更新长时间不动**。检查 Cron、MAIL_ANALYSIS 生产者和消费者，以及 MAIL_QUEUE 与实际队列名是否一致。核对第三方授权与站点设置。
-- **备份失败**。核对各库绑定、R2 权限及原始主密钥。不要重新生成主密钥覆盖线上值。若仅升级脚本后异常，可先从 Cloudflare 回滚脚本版本，再单独核对数据库及授权状态。
+### 先验证能恢复
+
+1. 在「云端备份 → 保存密钥和离线恢复」下载 `ExportCRMRestore.html`、`.tdkey` 以及四个数据库各自的 `.tdc`。密钥与备份分开保存。工具按库保留最近 30 份日备份、12 份月备份和 20 份手动备份。
+2. 在私人设备断网打开恢复工具，选择一份 `.tdc` 和对应密钥，逐库生成 SQL。导出的 SQL 含业务数据，应按敏感文件保存。
+3. 按 [D1 导入指南](https://developers.cloudflare.com/d1/best-practices/import-export-data/) 仅导入独立的全新空库。核对客户、订单、品牌归属、收款、停联名单和发送状态。恢复演练期间不连接实际发信和定时任务。恢复工具会取消开发计划的启用状态，其他队列和待发记录仍需人工核对。
+4. 数据库快照不含 R2 附件原件、邮箱原件、Worker 密钥或官网仓库。分别备份这些资源并保留原密钥。切换到新库属于人工迁移，常规 `update` 会拒绝数据库 ID 变更。先验证独立环境，勿直接覆盖生产库。
+
+### 遇到问题
+
+| 现象 | 先检查 |
+|---|---|
+| 安装中途失败 | 跨服务操作无法统一回滚。保留 `install.json`、各资源回执及密钥。对照控制台盘点已创建资源，必要时暂停 Cron 和消费者。缺少 `complete.json` 不能用 update。勿删除安装记录强行重装 |
+| 403 或反复登录 | 逐项核对 host、issuer、AUD、owner 与 Access 策略，不要关闭鉴权 |
+| 找不到 S3 模块 | `npm ci` 会重建依赖。首装前在同一目录重新执行第 4 步的 S3 模块安装命令 |
+| 阅读器摘要校验失败 | Windows 旧版检出可能把换行转成 CRLF。请在全新目录检出含 `.gitattributes` 的最新版，或重新下载最新版 ZIP 并解压，保持 `reader-assets/` 原始字节。不要跳过校验或改摘要迁就本地文件 |
+| 阅读器不可用 | 检查 BACKUPS、reader/ 文件名与 sha256 自定义元数据。手动拖入同名文件可能缺少元数据 |
+| 邮件或官网更新不动 | 核对 Cron、MAIL_ANALYSIS、MAIL_QUEUE、队列消费者以及第三方授权 |
+| 备份解密失败 | 核对该实例原始主密钥和恢复密钥。不要生成新密钥覆盖旧值 |
+| 升级后页面异常 | 先核对两个 Worker 的线上版本。必要时使用 [Worker 回滚](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)，再单独核对数据库、密钥、路由和队列 |

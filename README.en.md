@@ -1,16 +1,32 @@
 # Export CRM · 外贸跟单台
 
-[简体中文](README.md) · English
+[简体中文](README.md) · English　｜　[Product tour](docs/tour.en.md) · [Try locally](#local-preview) · [Deploy on Cloudflare](DEPLOY.en.md) · [Search integrations](gsc/SETUP.en.md)
 
-Export CRM is a self-hosted CRM for exporters. Track a buyer's first inquiry through quotations, samples, orders and payment, and calculate gross profit for each order. Multiple contacts at one company can work on the same inquiry while separate purchase requests keep their own timelines.
+**A self-hosted CRM for exporters.** Turn an email into an inquiry, prepare a quotation, track payments and calculate gross profit on each order. Run it in your own Cloudflare account. Core sales features need no AI subscription.
 
-The application runs in your own Cloudflare account. Core CRM workflows work without a desktop agent or an AI subscription. Website publishing, search analytics and AI integrations are optional.
+**Preview v1.0.1** · [AGPL-3.0-only](LICENSE) · Desktop and mobile browsers · English documentation with a Simplified Chinese interface
 
-**Preview 1.0.1** · [AGPL-3.0-only](LICENSE) · [Cloudflare deployment guide, Chinese](DEPLOY.md) · [Google and Bing setup, Chinese](gsc/SETUP.md) · [Site configuration](core/brands.json)
+[![The sales pipeline groups 11 inquiries from seven companies by stage, with next steps and due dates](docs/screenshots/board.png)](docs/tour.en.md#crm)
+
+*All screenshots use fictional data. A buyer and a finance contact can share one order. A new request from the same company gets its own timeline.*
+
+## From a buyer’s email to a partial payment
+
+A buyer asks for **300 gift boxes**. You quote **USD 3 per box**. Link the email to the inquiry and check the PDF before sending it. After the buyer pays USD 300, the order still shows USD 600 outstanding.
+
+| [Link an email to an inquiry](docs/tour.en.md#mail) | [Preview the quotation](docs/tour.en.md#quotes) |
+| --- | --- |
+| [![Email body, attachment and CRM actions](docs/screenshots/inbox.png)](docs/screenshots/inbox.png) | [![A4 quote with the buyer, quantity and USD 900 total](docs/screenshots/quote.png)](docs/screenshots/quote.png) |
+| [Check the outstanding balance](docs/tour.en.md#finance) | [Review costs and gross profit](docs/tour.en.md#finance) |
+| [![Order view showing payments and outstanding balance](docs/screenshots/orders.png)](docs/screenshots/orders.png) | [![Ledger separating procurement costs from shipping](docs/screenshots/finance.png)](docs/screenshots/finance.png) |
+
+At the example exchange rate of CNY 7.20 per USD, sales are CNY 6,480. Subtract CNY 4,200 for goods and CNY 150 for freight to get **CNY 2,130 gross profit** and a **32.9% margin**. The order tracks the cash balance separately.
+
+[Explore 38 screenshots, including prospecting, website publishing, search analytics and mobile screens →](docs/tour.en.md)
 
 ## Local preview
 
-Use Node.js 24 and npm in the project root. The first installation requires an internet connection.
+With Node.js 24 and npm installed, [download the source ZIP](https://github.com/dennis980612/export-crm-workbench/archive/refs/heads/main.zip), extract it and run these commands in the folder containing `package.json`. The first installation requires an internet connection. You can try the preview without a Cloudflare account.
 
 ~~~sh
 npm ci
@@ -30,33 +46,35 @@ The preview uses Miniflare, a simulated identity and temporary data. It listens 
 
 You can try customer records, quotes, costs, attachments and settings. External service connections, email delivery, production publishing and scheduled jobs are disabled in the preview. Data is discarded when the server stops. A deployed instance starts with empty business databases and uses the operator's own Cloudflare Access policy.
 
-## Features
+## Explore by task
 
-| Area | What you can do |
+| Task | What you can do |
 | --- | --- |
-| Dashboard | View separate site metrics, tasks, business reminders, website changes and search trends. |
-| Orders and finance | Track payments, outstanding balances, expenses, manual exchange rates, gross profit and margins. |
-| CRM | Group contacts by company, manage independent inquiries, set reminders, review leads and restore deleted records. |
-| Quotations | Manage prices, supplier costs and currencies, compress images, read PDFs and spreadsheets, run OCR, and export quotes or pro forma invoices. |
-| Email | Manage inquiry, prospecting and editorial accounts, drafts, attachments, order links and unanswered conversations. |
-| Prospecting | Map CSV columns, group prospects, review campaigns and schedule batches and follow-ups for unanswered messages. |
-| Website content | Review changes, edit HTML, CSS, SEO and JSON-LD, preview publishing, and unpublish or restore content. |
-| Search | Compare Google and Bing separately and connect GA4, Keyword Planner, SERP data, PageSpeed and IndexNow. |
-| Administration | Manage optional AI models and usage limits, file storage, database backups, the handbook and release history. |
+| [Plan your day](docs/tour.en.md#today) | See reminders, unreviewed email, monthly sales and search trends. |
+| [Manage several inquiries per buyer](docs/tour.en.md#crm) | Group contacts by company, track independent opportunities, search records and restore deleted items. |
+| [Update the CRM from email](docs/tour.en.md#mail) | Read and reply, save drafts, inspect attachments, review leads and link messages to inquiries. |
+| [Prepare a quote](docs/tour.en.md#quotes) | Read PDFs, spreadsheets and scans, check supplier costs, compress images and export quotes or pro forma invoices in several currencies. |
+| [Track payments and margins](docs/tour.en.md#finance) | Record receipts, expenses and exchange rates, then review profit per order. |
+| [Organize prospects](docs/tour.en.md#outreach) | Map CSV columns, segment lists, review batches, schedule follow-ups and track editorial pitches. |
+| [Manage content and search](docs/tour.en.md#web) | Edit products, articles, HTML, CSS and JSON-LD, review publication changes and compare Google and Bing. |
+| [Manage your workspace](docs/tour.en.md#settings) | Set branding, menus, model usage, attachment retention and database backups. |
+| [Work from a phone](docs/tour.en.md#mobile) | Read messages, schedule reminders and check order balances. |
 
 ## Customize an installation
+
+[![Brand settings with a live preview of the logo, seller name, colors and quotation currency](docs/screenshots/branding.png)](docs/tour.en.md#settings)
 
 Each installation has one owner, two business profiles (`orbit` and `meadow`) and one content site (`beacon`). These IDs keep records linked when display names change. The preview does not provide separate staff roles or a shared multi-tenant service.
 
 1. Set the workspace name, logo, favicon, colors, seller details, default quote currency and five inquiry field labels. Renaming a field preserves its stored values. Keep copies of issued PDFs, as later exports use the current branding.
 2. Reorder, rename or hide menu groups. Hiding a menu leaves services, data, schedules and permissions intact. Settings and global search remain available.
-3. Export the site configuration, review it, and replace `core/brands.json` in your private build. The default `.invalid` sites are placeholders. Rebuild and redeploy to change domains or providers. Never reassign an existing profile to an unrelated company.
+3. Export the site configuration, review it, and replace [core/brands.json](core/brands.json) in your private build. The default `.invalid` sites are placeholders. Rebuild and redeploy to change domains or providers. Never reassign an existing profile to an unrelated company.
 4. Give each business its own email domains. Supported provider values are `tencent`, `aliyun`, `gmail` or an empty string for manual selection. The industry description helps classify inquiries. Connect each external service with your own credentials.
 5. Business dates use Beijing time. Financial summaries use CNY. Automatic content discovery requires a same-host HTTPS sitemap and supported static detail pages. Other CMS platforms may require an adapter.
 
 ## Deployment and testing
 
-Read the [deployment guide](DEPLOY.md) before creating resources. Keep installation secrets and recovery keys outside the repository. External services may charge for usage. These checks use local fixtures.
+Read the [deployment guide](DEPLOY.en.md) before creating resources. Keep installation secrets and recovery keys outside the repository. External services may charge for usage. These checks use local fixtures.
 
 ~~~sh
 node deploy/setup.mjs check

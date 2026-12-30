@@ -1,0 +1,6 @@
+# Keep bundled templates and notices stable across release builds.
+*.html text eol=lf
+core/licenses.txt text eol=lf
+
+# The installer verifies these exact bytes against reader/manifest.json.
+reader-assets/** -text
