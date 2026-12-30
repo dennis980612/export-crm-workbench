@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>AI 助手 · Export CRM</title>
+  <link rel="stylesheet" href="/assistant-assets/style.css">
+  <script defer src="/assistant-assets/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <h1>AI 助手</h1>
+    <select id="site" aria-label="当前品牌">
+      <option value="orbit">Orbit</option>
+      <option value="meadow">Meadow</option>
+    </select>
+    <a href="/models" id="models" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M7 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M3 12h10m4 0h4M13 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M3 18h6m4 0h8M9 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg>模型管理</a>
+  </div>
+  <div id="modes" role="group" aria-label="选择处理方式">
+    <button data-mode="lookup" aria-pressed="true">业务查询</button>
+    <button data-mode="ask">自由问答</button>
+    <button data-mode="summary">邮件总结</button>
+    <button data-mode="translate">翻译</button>
+    <button data-mode="draft">回复草稿</button>
+  </div>
+  <noscript>请启用 JavaScript 以使用助手。</noscript>
+  <div class="workspace">
+    <form id="composer" autocomplete="off">
+      <div class="line">
+        <h2><label for="prompt" id="caption">查询业务记录</label></h2>
+        <small id="scope"></small>
+      </div>
+      <div class="field">
+        <textarea id="prompt" maxlength="180" rows="3" aria-describedby="guidance" required placeholder="输入公司、联系人、邮箱或单号"></textarea>
+        <div class="bar">
+          <label id="target" hidden>目标语言
+            <select id="language">
+              <option>中文</option><option>英语</option><option>德语</option><option>法语</option><option>西班牙语</option>
+              <option>意大利语</option><option>葡萄牙语</option><option>日语</option>
+            </select>
+          </label>
+          <small id="count"></small>
+          <button type="button" id="clear" title="仅清空当前输入和结果">清空当前</button>
+          <button class="primary" type="submit" id="run" disabled>查询</button>
+        </div>
+      </div>
+      <div class="guidance"><p id="guidance"></p><kbd id="shortcut"></kbd></div>
+      <p id="notice" role="status" hidden></p>
+    </form>
+    <section id="examples" aria-labelledby="sampleTitle">
+      <h2 id="sampleTitle">常用查询</h2>
+      <div id="suggestions">
+        <button data-query="超过 7 天未回复的客户"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 14h.01"/><path d="M9 17h.01"/><path d="M12 16l1 1l3 -3"/></svg><strong>待跟进客户</strong><span>超过 7 天未回复</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></button>
+        <button data-query="本月询盘转化率"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M9 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M19 7m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M14 15m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M10.16 10.62l2.34 2.88"/><path d="M15.088 13.328l2.837 -4.586"/></svg><strong>本月转化率</strong><span>新增询盘与成交数</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></button>
+        <button data-query="全部历史订单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12l0 9"/><path d="M12 12l-8 -4.5"/></svg><strong>历史订单</strong><span>已成交的询盘</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></button>
+        <button data-query="全部订单利润"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 7l1 0"/><path d="M9 13l6 0"/><path d="M13 17l2 0"/></svg><strong>订单毛利</strong><span>成交金额、已收款与成本</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></button>
+        <button data-query="全部报价利润"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/><path d="M16 19h6"/><path d="M19 16v6"/></svg><strong>报价试算</strong><span>核对报价成本与毛利率</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></button>
+      </div>
+    </section>
+    <section id="placeholder" aria-labelledby="outputLabel" hidden>
+      <h2 id="outputLabel"></h2>
+      <p id="outputHint"></p>
+    </section>
+    <section id="result" aria-labelledby="title" hidden>
+      <div class="line"><h2 id="title"></h2><button id="copy" aria-live="polite">复制结果</button></div>
+      <small id="stamp"></small>
+      <p id="answer" role="status"></p>
+      <div id="records"></div>
+      <a id="source" hidden></a>
+    </section>
+  </div>
+  <footer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 18a3.5 3.5 0 0 0 0 -7h-1c.397 -1.768 -.285 -3.593 -1.788 -4.787c-1.503 -1.193 -3.6 -1.575 -5.5 -1s-3.315 2.019 -3.712 3.787c-2.199 -.088 -4.155 1.326 -4.666 3.373c-.512 2.047 .564 4.154 2.566 5.027"/><path d="M8 15m0 1a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1z"/><path d="M10 15v-2a2 2 0 1 1 4 0v2"/></svg><span>仅在本页保留各模式的输入和结果。刷新或切换品牌后清空。</span></footer>
+</main>
+</body>
+</html>

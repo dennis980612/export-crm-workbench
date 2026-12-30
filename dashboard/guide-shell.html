@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+  <title>操作手册 · Export CRM</title>
+  <link rel="stylesheet" href="/static/guide.css">
+  <script defer src="/static/guide.js"></script>
+</head>
+<body>
+<main>
+  <div class="between guide-title"><h1>操作手册</h1><a href="#updates">v__TD_VERSION__ · 查看更新记录</a></div>
+  <p class="guide-intro">按任务查找步骤。操作截图使用模拟资料，点图可放大。业务入口会保留当前站点。</p>
+  <nav class="quick-topics" aria-label="常用操作">
+    <a href="#triage">核对来信</a><a href="#example">从询盘到回款</a><a href="#mobile">手机操作</a><a href="#faq">常见问题</a>
+  </nav>
+  <div class="layout">
+    <aside>
+      <div class="between"><label for="guideSearch">搜索手册</label><button id="resetSearch" hidden>清除</button></div>
+      <input id="guideSearch" type="search" placeholder="例如，垃圾邮件、毛利、PO" autocomplete="off">
+      <small role="status" id="matches"></small>
+      <button id="toggleChapters" aria-expanded="false" aria-controls="chapters" type="button">展开目录</button>
+      <nav id="chapters" aria-label="章节目录"></nav>
+    </aside>
+    <article id="sections">
+      <p id="none" hidden>没有匹配章节。请尝试“邮箱”“开发信”“跟进”或“备份”。</p>
+      <!--CLOUD_TOPICS-->
+    </article>
+  </div>
+</main>
+<dialog id="guidePhoto" aria-labelledby="photoName">
+  <div class="between"><strong id="photoName"></strong><button type="button" autofocus>关闭</button></div>
+  <div class="photo-area" tabindex="0"><img alt=""></div>
+  <div id="photoTools" class="between" hidden><small>原图可左右滑动</small><button id="photoFit" type="button">适应宽度</button></div>
+</dialog>
+</body>
+</html>

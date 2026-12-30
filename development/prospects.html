@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>开发名单 · Export CRM</title>
+  <link rel="stylesheet" href="/development-assets/app.css">
+  <link rel="stylesheet" href="/development-assets/prospects.css">
+  <script defer src="/development-assets/prospects.js"></script>
+</head>
+<body class="page-prospects">
+
+<main class="wrap">
+  <div class="between heading">
+    <div class="tools">
+      <h1>开发名单</h1>
+      <select id="site" aria-label="当前品牌" autocomplete="off"><option value="orbit">Orbit</option><option value="meadow">Meadow</option></select>
+    </div>
+    <div class="tools">
+      <a class="text-link" id="outreach" href="/outreach?kind=prospect">客户开发 <svg class="icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6 M7 6h11v11"/></svg></a>
+      <a class="text-link" id="campaigns" href="/campaigns">定时开发信 <svg class="icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6 M7 6h11v11"/></svg></a>
+      <button class="btn" id="exportList" disabled><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>导出筛选结果</button>
+      <button class="btn" id="template"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>CSV 模板</button>
+      <button class="btn primary" id="openImport"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5 M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>导入 CSV 名单</button>
+    </div>
+  </div>
+  <p id="notice" role="status" hidden></p>
+  <div class="between filters">
+    <div class="tools">
+      <input type="search" id="search" placeholder="搜索姓名、公司、邮箱或备注" autocomplete="off" aria-label="搜索名单">
+      <select id="segment" aria-label="按分组筛选"><option value="">全部分组</option></select>
+      <select id="status" aria-label="按联系状态筛选">
+        <option value="">全部状态</option><option value="ready">待联系</option>
+        <option value="contacted">已有往来</option><option value="queued">已排程</option>
+        <option value="sent">服务器已接受</option><option value="unknown">待核实</option>
+        <option value="blocked">不再联系</option><option value="other">其他不可选</option>
+      </select>
+      <span id="count" class="muted" aria-live="polite"></span>
+    </div>
+    <div class="tools selection">
+      <button id="selectedOnly" aria-pressed="false" disabled>仅看已选</button>
+      <button id="clear" disabled>清空选择</button>
+      <span id="selectedCount" aria-live="polite">已选 0 / 500</span>
+      <button class="btn primary" id="compose" disabled>写开发信 <svg class="icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="between selection-line">
+    <div class="tools">
+      <label><input type="checkbox" id="selectAll" disabled> 全选筛选内待联系人</label>
+      <button type="button" id="selectPage" class="text-link" disabled>选择本页</button>
+      <div class="tools batch-pick" id="batchPick">
+        <label>按顺序再选 <input type="number" id="pickCount" value="50" min="1" max="500" required aria-label="按筛选顺序追加人数"> 人</label>
+        <button type="button" id="pickMore" class="btn" disabled>加入已选</button>
+      </div>
+    </div>
+    <span id="eligible" class="muted"></span>
+    <div class="between" id="outside" hidden>
+      <span id="outsideCount" role="status"></span>
+      <button type="button" class="text-link" id="dropOutside">取消筛选外的勾选</button>
+    </div>
+  </div>
+  <div class="table-wrap ledger">
+    <table id="list">
+      <thead><tr><th><span class="sr-only">选择</span></th><th>联系人 / 邮箱</th><th>公司 / 分组</th><th>联系状态</th><th>导入日期</th><th>操作</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <section id="empty" hidden><h2 id="emptyTitle"></h2><p id="hint"></p><button id="emptyAction" class="btn"></button></section>
+  <div id="pages" class="between" hidden>
+    <button id="prev" class="btn">上一页</button><span id="pageInfo"></span><button id="next" class="btn">下一页</button>
+  </div>
+  <footer><span>点击姓名编辑资料。导出包含内部备注，写信只带入邮箱、姓名和公司。</span><span>「不再联系」适用于两个品牌。</span></footer>
+</main>
+<datalist id="groups"></datalist>
+<dialog id="contactDialog" aria-labelledby="profileTitle">
+  <form id="profile">
+    <h2 id="profileTitle">联系人资料</h2><p id="contactAddress"></p>
+    <div class="datePair">
+      <label>姓名<input id="contactName" maxlength="120"></label>
+      <label>公司<input id="contactCompany" maxlength="120"></label>
+    </div>
+    <label>分组<input id="contactGroup" list="groups" maxlength="60" placeholder="选择已有分组，或输入新名称"></label>
+    <label>内部备注<textarea id="contactNote" maxlength="2000" rows="4" placeholder="需求、线索来源或联系偏好"></textarea></label>
+    <p class="muted">不更改邮箱地址或已确认的发信计划。</p>
+    <p id="profileError" role="alert" class="error" hidden></p>
+    <div class="tools end"><button class="btn" type="button" id="closeProfile">取消</button><button class="btn primary" id="saveProfile">保存资料</button></div>
+  </form>
+</dialog>
+<dialog id="importDialog" aria-labelledby="importTitle">
+  <div class="between"><h2 id="importTitle">导入开发名单</h2><button type="button" id="closeImport" class="text-link">关闭</button></div>
+  <div class="import-scroll">
+  <p>直接上传原始 CSV 或粘贴 Excel 表格，无需调整列顺序。可从「联系方式」中提取邮箱，多个邮箱由你选择。每次最多 10,000 行、2 MB。</p>
+  <div class="upload-line">
+    <input id="file" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" aria-label="选择名单文件">
+    <span class="muted" id="encoding">UTF-8 或 GB18030</span>
+    <button type="button" class="text-link" id="getTemplate">下载 CSV 模板</button>
+  </div>
+  <label class="import-group">本次分组<input id="batchGroup" list="groups" maxlength="60" placeholder="选填，例如德国展会、北美分销商"></label>
+  <label for="paste">名单内容</label>
+  <textarea id="paste" rows="5" autocomplete="off" spellcheck="false" placeholder="邮箱,姓名,公司&#10;buyer@example.com,Alex,Demo"></textarea>
+  <label class="keep-details"><input type="checkbox" id="keepDetails" checked>将识别到的国家、行业、官网、匹配产品等存入内部备注，不带入邮件</label>
+  <div class="between preview-actions">
+    <button class="text-link" id="mapToggle" aria-expanded="false" aria-controls="mapping">手动匹配列</button>
+    <button class="btn" id="preview">预览名单</button>
+  </div>
+  <fieldset id="mapping" hidden>
+    <legend>按位置匹配列</legend>
+    <label class="tools"><input type="checkbox" id="hasHeader">首行是表头，导入时跳过</label>
+    <div class="map-fields">
+      <label>邮箱（必选）<select id="colEmail"></select></label>
+      <label>姓名<select id="colName"></select></label>
+      <label>公司<select id="colCompany"></select></label>
+    </div>
+  </fieldset>
+  <p id="error" class="error" role="alert" hidden></p>
+  <section id="previewArea" hidden>
+    <p id="matchedFields" class="muted"></p>
+    <div class="between preview-types"><div id="counts" class="tools" aria-label="预览明细筛选"></div>
+      <button class="text-link" id="saveIssues" hidden>下载跳过明细</button></div>
+    <div class="between choice-line" id="choiceLine" hidden>
+      <span id="choiceStatus" role="status"></span>
+    </div>
+    <div class="table-wrap"><table><thead id="previewHead"></thead><tbody id="previewRows"></tbody></table></div>
+    <div class="between" id="previewPages" hidden>
+      <button class="text-link" id="previewPrev">上一页</button><span id="previewPage"></span><button class="text-link" id="previewNext">下一页</button>
+    </div>
+  </section>
+  </div>
+  <div class="between confirm-line"><small>只保存新增联系人，不会发送邮件或覆盖原记录。</small>
+    <button type="button" class="btn" id="reviewChoices" hidden>重新预览</button>
+    <button class="btn primary" id="confirmImport" disabled>确认导入</button>
+  </div>
+</dialog>
+</body>
+</html>

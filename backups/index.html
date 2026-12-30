@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>云端备份 · Export CRM</title>
+  <link rel="stylesheet" href="/backups/style.css">
+  <script defer src="/backups/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="between heading">
+    <h1>云端备份</h1>
+    <div class="actions">
+      <button id="refresh" disabled>刷新</button>
+      <button class="primary" id="request" disabled>手动备份</button>
+    </div>
+  </div>
+  <p>四个数据库每天北京时间 02:00 起依次加密备份，回读校验后写入私有 R2。手动备份同样按库排队，不需要原电脑在线。</p>
+  <section class="overview" id="dbStatus" aria-label="各数据库最近备份"></section>
+  <p id="notice" role="status">正在读取备份记录…</p>
+  <section class="overview" aria-label="备份概况">
+    <div>最近上传（本地时间）<strong id="latest">—</strong></div>
+    <div>加密备份<strong id="count">—</strong></div>
+    <div>本备份桶占用<strong id="used">—</strong></div>
+    <p>本桶达到 8 GB 时提醒。这里不统计整个 Cloudflare 账号的用量。</p>
+  </section>
+  <p id="warning" role="alert" hidden>本桶占用已达到 8 GB。请检查账号总用量和费用，再决定是否继续备份。</p>
+  <p id="large" role="alert" hidden>单份备份接近 32 MiB 上限，请检查数据库大小并另存本地副本。</p>
+  <div class="columns">
+    <section class="history">
+      <h2>备份记录</h2>
+      <p id="empty" hidden>还没有可下载的备份。可等待定时备份，也可以手动请求一次。</p>
+      <table id="history" hidden>
+        <thead><tr><th>上传时间（本地）</th><th>类型</th><th>大小</th><th>加密文件</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+    <aside>
+      <details id="recovery" open>
+        <summary>保存密钥和离线恢复</summary>
+        <p class="key">仅在自己的私人设备操作。拿到密钥和备份的人可以读取业务数据，请分开妥善保管。</p>
+        <p><button id="exportKey" type="button">下载离线恢复密钥</button></p>
+        <p><a href="/api/backups/restore-tool" download>下载离线恢复工具</a></p>
+        <ol>
+          <li>下载备份。<b>.tdc</b> 为云端数据库，<b>.tdb</b> 为原机快照，历史 ZIP 请先解压。</li>
+          <li>用现代浏览器在本地打开 ExportCRMRestore.html，选择备份及 <b>.tdkey</b> 文件。文件不会上传。</li>
+          <li>先恢复到独立的新库。云端导出的 SQL 供空库恢复，替换正式库前请核对品牌、报价、授权和停联名单。</li>
+        </ol>
+        <p class="key">密钥云端加密托管。更换 Cloudflare 账号或恢复到新环境时，仍需保留服务绑定和密钥或重新授权。</p>
+      </details>
+      <section>
+        <h2>保留规则</h2>
+        <dl>
+          <div><dt>每日备份</dt><dd>最近 30 份</dd></div>
+          <div><dt>每月备份</dt><dd>最近 12 份</dd></div>
+          <div><dt>手动备份</dt><dd>最近 20 份</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>备份范围</h2>
+        <p>包含工作台、CRM、云端邮箱和内容管理数据库。新备份按库独立保留，历史桌面副本单独归档。</p>
+        <p>邮箱原件、附件原件、Worker 密钥和官网仓库文件不包含在内。</p>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

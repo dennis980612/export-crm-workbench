@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外观与品牌 · Export CRM</title><link rel="stylesheet" href="/settings-assets/style.css"><script defer src="/settings-assets/app.js"></script></head>
+<body><main id="prefs">
+<div class="line"><h1>外观与品牌</h1><div class="tools"><button id="load">导入外观</button><input id="file" type="file" hidden accept=".json"><button id="download">导出外观</button><button id="apply" class="save" disabled>保存设置</button></div></div>
+<p id="result" role="status">正在读取设置…</p>
+<div id="controls" hidden>
+<div class="line"><nav id="modes" aria-label="设置类别"><button data-tab="identity">工作台</button><button data-tab="branding">品牌与报价</button><button data-tab="menus">菜单</button><button data-tab="domains">站点接入</button></nav><select id="pick" aria-label="要设置的品牌"></select></div>
+<div class="layout">
+<section>
+<div id="identity"><h2>工作台标识</h2><p>三个站点共用工作台名称和浏览器图标，品牌标识可分别设置。</p><label>工作台名称<input id="product" maxlength="28"></label><div id="icons"></div><p>支持 PNG、JPEG 和 WebP，单图不超过 5 MB。浏览器自动缩放，保存时只提交处理后的 PNG。</p></div>
+<div id="branding" hidden><h2>品牌资料</h2><div class="cols"><label>显示名称<input id="label" maxlength="80"></label><label>品牌主色<input id="accent" type="color"></label></div><div id="brandLogo"></div><div id="sellerInfo"><label>卖方抬头<input id="seller" maxlength="120"></label><label>英文副标题<input id="tagline" maxlength="120"></label><label>新报价默认币种<select id="currency"><option>USD</option><option>EUR</option><option>CNY</option><option>GBP</option><option>CAD</option><option>AUD</option><option>JPY</option></select></label>
+<h3>询盘规格字段</h3><p>按顺序修改标签，字段中的历史数据保留。请勿把旧字段改成不同含义。</p><div class="cols" id="fields"></div></div></div>
+<div id="menus" hidden><h2>导航顺序</h2><p>按品牌调整显示、名称和顺序。隐藏菜单不会删除数据或停用自动任务。全部功能仍可通过搜索打开。</p><div id="options"></div><button id="resetMenu">恢复本品牌默认菜单</button></div>
+<div id="domains" hidden><h2>部署配置</h2><p>用于接入自己的网站、邮箱和搜索数据。域名配置不随「保存设置」更改，避免误将原客户数据绑定到其他企业。</p>
+<label>固定编号<input id="code" readonly></label><label>网站域名<input id="host" placeholder="www.example.org"></label><label>企业邮箱域名，多个用逗号隔开<input id="emailDomains"></label><label id="service">企业邮箱服务商<select id="provider"><option value="">添加时手选</option><option value="tencent">腾讯企业邮</option><option value="aliyun">阿里企业邮</option><option value="gmail">Gmail</option></select></label><label>行业描述 · 供询盘识别使用<input id="industry" maxlength="100"></label>
+<label>GSC 资源名 · 可留空<input id="gsc" placeholder="sc-domain:example.org"></label>
+<div class="cols"><label>文章目录<input id="article"></label><label id="prodDir">产品目录<input id="productPrefix"></label></div>
+<label>站点地图路径<input id="sitemap"></label><button id="exportDomains">导出三站 brands.json</button>
+<p>用下载文件替换自己源码的 core/brands.json，重新构建并部署。保存前核实站点所有权，再为 Google、Bing 和邮箱单独授权。切勿在这里填写密钥。</p></div>
+</section>
+<aside><div class="line"><h2>即时预览</h2><small>示例数据</small></div>
+<div class="sample"><div class="head"><img id="logoSample" alt=""><strong id="sampleName"></strong></div><div id="sampleBrand"></div><div id="navSample"></div></div>
+<div id="quote"><div class="line"><img id="quoteLogo" alt=""><b>QUOTATION</b></div><h3 id="quoteName"></h3><p id="quoteTag"></p><strong id="amount"></strong></div>
+<p id="siteNote"></p><a href="/guide#customize">首次使用说明 →</a></aside>
+</div></div></main></body></html>

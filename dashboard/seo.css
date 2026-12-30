@@ -1,0 +1,150 @@
+.heading .site, #tools, .query-head, .result-head, #localTools, .exports {
+  display:flex; align-items:center; gap:10px
+}
+.heading .site, #status, #rowCount, #summary, #resetView {font-size:13px; color:var(--muted)}
+#site {min-width:174px}
+#feedback {margin:12px 0}
+#tools {gap:clamp(18px,2.7vw,40px); border-bottom:1px solid var(--line)}
+#tools button {color:var(--muted); white-space:nowrap; padding:6px 0 10px; position:relative}
+#tools button:hover, #tools button[aria-pressed=true] {color:var(--ink)}
+#tools button[aria-pressed=true] {font-weight:650}
+#tools button[aria-pressed=true]::after {content:""; position:absolute; inset:auto 0 -1px; height:2px; background:var(--accent)}
+.queryBody, #query, .queryBody details form, .result-tools, #summary {
+  display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center
+}
+.queryBody {padding:12px 0; border-bottom:1px solid var(--line)}
+.query-head {flex:1 1 410px; flex-wrap:wrap; row-gap:4px}
+#toolTitle, #label {font-size:15px; font-weight:620}
+#scope {padding-left:12px; border-left:1px solid var(--line)}
+#status[data-state="上次查询失败"], #message.error {color:var(--accent)}
+#message {flex-basis:100%; font-size:13px; color:var(--green); overflow-wrap:anywhere}
+#message:empty {display:none}
+.queryBody details {flex-basis:100%; font-size:13px}
+.queryBody summary {cursor:pointer; width:fit-content}
+.queryBody details form {max-width:620px; margin:10px 0; align-items:end}
+#query {flex-basis:100%; align-items:end}
+#query:has(.period:not([hidden])) {flex:0 1 auto}
+#fields {display:contents}
+#fields label, .queryBody details label {display:grid; gap:5px; color:var(--text); font-size:13px; min-width:0}
+#fields .grow, .queryBody details label {flex:1}
+#fields .period {display:flex; align-items:center; gap:12px}
+#days {min-width:114px}
+#market {min-width:158px}
+#device {min-width:115px}
+#keyword {min-height:34px; height:auto; padding:6px 10px; line-height:20px; resize:vertical}
+.result-tools {padding:14px 0 9px}
+#label {overflow-wrap:anywhere}
+#rowCount, #created {white-space:nowrap}
+#resultSearch {width:clamp(180px,20vw,280px)}
+.exports {margin-left:auto}
+#csv {border-color:transparent; background:none; padding-inline:5px}
+#csv:hover:enabled, #resetView:hover:enabled {text-decoration:underline; text-underline-offset:3px}
+#summary {padding-bottom:11px; font-size:12px; row-gap:3px}
+#metadata {overflow-wrap:anywhere; font-size:inherit}
+#gscStats {margin-left:auto; color:var(--text)}
+#emptyResult {padding:35px 0; border-bottom:1px solid var(--line)}
+.output .table-wrap {max-height:75vh; overscroll-behavior:contain; container:seo / inline-size}
+#results {font-variant-numeric:tabular-nums}
+#results :is(th,td) {text-align:right; vertical-align:middle}
+#results th {border-top:1px solid var(--ink); z-index:1}
+#results th button {white-space:nowrap; font:inherit}
+#results th button::after {content:"↕"; color:var(--muted); margin-left:4px}
+#results th[aria-sort=ascending] button::after {content:"↑"; color:var(--accent)}
+#results th[aria-sort=descending] button::after {content:"↓"; color:var(--accent)}
+#results :is(th,td):first-child {text-align:left; min-width:138px}
+#results td:first-child {color:var(--ink); white-space:normal; overflow-wrap:anywhere}
+#results:is([data-tool=queries],[data-tool=pages]) :nth-child(3):is(th,td) {width:23%}
+.impressions {display:flex; align-items:center; justify-content:end; gap:12px}
+.impressions svg {flex:1; min-width:0; max-width:130px; height:3px; background:var(--soft); fill:#9ba89e}
+.impressions span {flex:none; min-width:40px}
+#results[data-tool=serp] :is(th,td) {text-align:left; white-space:normal; overflow-wrap:anywhere; min-width:144px}
+#results[data-tool=serp] :is(th,td):first-child {min-width:60px; width:65px}
+#results[data-tool=serp] :is(th,td):last-child {min-width:230px; color:var(--muted)}
+#results:is([data-tool=metrics],[data-tool=ideas]) :is(th,td):last-child {width:55%; min-width:320px; text-align:left; padding-left:24px}
+.volumes {display:grid; grid-template-columns:repeat(12,minmax(max-content,1fr)); gap:9px 5px}
+.volumes.wide {grid-template-columns:repeat(6,minmax(max-content,1fr))}
+.volumes div {display:grid; justify-items:center; gap:3px}
+.volumes b, .volumes small {font-size:12px; line-height:16px; font-weight:400}
+.volumes svg {display:block; width:17px; height:32px; fill:#8c9a91}
+.volumes div:last-child svg, .volumes div:hover svg {fill:var(--primary)}
+@media(max-width:1150px) {
+  .volumes {grid-template-columns:repeat(6,minmax(max-content,1fr))}
+  .volumes svg {height:22px}
+}
+@media(max-width:900px) {
+  .heading .site {gap:6px}
+  .query-head {flex-basis:100%}
+  #scope {padding:0; border:0}
+  #query {gap:9px}
+  #query .grow {flex-basis:100%}
+  #market, #device {min-width:0}
+  #gscStats {margin:0}
+  .result-tools {gap:8px}
+  .exports {gap:4px}
+  #localTools {order:3; flex:1 0 100%}
+}
+@media(max-width:680px) {
+  .page-seo .heading {flex-direction:row; flex-wrap:wrap; align-items:center; gap:8px}
+  #site {min-width:0; width:129px}
+  #tools {display:grid; grid-template-columns:repeat(4,1fr); gap:2px 8px}
+  #tools button {font-size:13px; padding:8px 0}
+  #scope {width:100%; font-size:12px}
+  #query:has(.period:not([hidden])) {flex:1 0 100%}
+  #fields label:not(.grow) {flex:1}
+  #days {flex:1; min-width:0}
+  .result-head {gap:5px}
+  #label {font-size:14px}
+  #csvVisible, #csv {padding-inline:6px; font-size:12px}
+  #localTools {gap:7px}
+  #resultSearch {min-width:0; width:100%; flex:1}
+  #results th button::after {margin-left:1px; font-size:11px}
+  .impressions svg {display:none}
+  .impressions span {min-width:0}
+}
+@container seo (min-width:681px) and (max-width:1050px) {
+  #results :is(th,td) {padding-inline:8px}
+  #results:is([data-tool=metrics],[data-tool=ideas]) :is(th,td):last-child {min-width:210px; padding-left:10px}
+  .volumes,.volumes.wide {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container seo (max-width:680px) {
+  #results,#results tbody {display:block; white-space:normal}
+  #results thead {display:block; position:sticky; top:0; z-index:2; background:var(--soft)}
+  #results thead tr {display:flex; flex-wrap:wrap}
+  #results[data-tool] thead th:nth-child(n) {position:static; flex:auto; width:auto; min-width:0; padding:0; text-align:center}
+  #results thead th:not(:has(button)) {display:none}
+  #results th button {width:100%; padding:9px 5px; min-height:38px}
+  #results tbody tr {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:12px; gap:9px 14px}
+  #results tbody tr+tr {border-top:1px solid var(--line)}
+  #results[data-tool] tbody td:nth-child(n) {min-width:0; width:auto; padding:0; border:0; text-align:left; overflow-wrap:anywhere}
+  #results tbody td:first-child,#results .month-cell,#results[data-tool=serp] td {grid-column:1/-1}
+  #results tbody td:first-child {font-weight:600}
+  #results td:not(:first-child)::before {display:block; content:attr(data-label); font-size:12px; color:var(--muted); margin-bottom:2px}
+  #results .impressions {justify-content:start}
+  .impressions svg {display:none}
+  .volumes,.volumes.wide {grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:6px}
+  .volumes div {min-width:0}
+}
+#gscRange{display:flex;flex-wrap:wrap;align-items:center;gap:9px 20px;padding:12px 14px;margin-bottom:12px;background:#f5f8f6;border-block:1px solid var(--line)}
+#gscRange label{display:flex;align-items:center;gap:6px;font-size:13px}
+#gscRange input{width:96px;background:white}
+#gscRange #maxRate{width:76px}
+#gscRange small{font-size:12px;line-height:1.65}
+#lookCloser{color:#145841;border-color:#b4cfc3}
+.page-links{display:flex;gap:5px 16px;flex-wrap:wrap;margin:3px 0}
+.page-links a{font-size:12px;color:#14604e;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:590px){
+ #gscRange{gap:8px 10px;padding:10px}
+ #gscRange label{font-size:12px}
+ #gscRange input,#gscRange #maxRate{width:69px;padding-inline:5px}
+ #localTools{flex-wrap:wrap}
+ #localTools #resultSearch{flex:1 0 100%}
+ #localTools #gscFocus{flex:1;min-width:0}
+}
+
+.queryBody details,.queryBody details input{min-width:0;max-width:100%}
+.queryBody details input{width:100%}
+.queryBody details summary{max-width:100%;overflow-wrap:anywhere}
+.queryBody details form label{flex:1 1 190px}
+.queryBody #googleForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+#googleForm .tools{flex-wrap:wrap;grid-column:1/-1}
+#googleHelp{margin-top:8px}

@@ -1,0 +1,44 @@
+{
+  "orbit": {
+    "name": "Orbit",
+    "host": "orbit.example.invalid",
+    "article": "/articles/",
+    "product": "/products/",
+    "sitemap": "/sitemap.xml",
+    "gsc": "sc-domain:orbit.example.invalid",
+    "industry": "",
+    "seller": "Orbit",
+    "emailDomains": [
+      "orbit.example.invalid"
+    ],
+    "provider": "tencent"
+  },
+  "meadow": {
+    "name": "Meadow",
+    "host": "meadow.example.invalid",
+    "article": "/articles/",
+    "product": "/products/",
+    "sitemap": "/sitemap.xml",
+    "gsc": "sc-domain:meadow.example.invalid",
+    "industry": "",
+    "seller": "Meadow",
+    "emailDomains": [
+      "meadow.example.invalid"
+    ],
+    "provider": "aliyun"
+  },
+  "beacon": {
+    "name": "Beacon",
+    "host": "beacon.example.invalid",
+    "article": "/articles/",
+    "product": "",
+    "sitemap": "/sitemap.xml",
+    "gsc": "sc-domain:beacon.example.invalid",
+    "industry": "",
+    "seller": "Beacon",
+    "emailDomains": [
+      "beacon.example.invalid"
+    ],
+    "provider": ""
+  }
+}

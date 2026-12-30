@@ -1,0 +1,24 @@
+CREATE TABLE IF NOT EXISTS content(
+  site TEXT NOT NULL, id TEXT NOT NULL, kind TEXT NOT NULL, path TEXT NOT NULL, route TEXT NOT NULL,
+  source TEXT NOT NULL, state TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL DEFAULT '',
+  revision INTEGER NOT NULL DEFAULT 1, dirty INTEGER NOT NULL DEFAULT 0,
+  draft TEXT NOT NULL DEFAULT '{}', live TEXT NOT NULL DEFAULT '{}',
+  redirect TEXT NOT NULL DEFAULT '', published TEXT NOT NULL DEFAULT '', updated TEXT NOT NULL DEFAULT '',
+  approval TEXT, expires INTEGER, PRIMARY KEY(site,id), UNIQUE(site,route)
+);
+CREATE INDEX IF NOT EXISTS list_content ON content(site,state,kind,source);
+CREATE TABLE IF NOT EXISTS known_links(site TEXT NOT NULL, route TEXT NOT NULL, path TEXT NOT NULL, PRIMARY KEY(site,route));
+CREATE TABLE IF NOT EXISTS article_sources(site TEXT NOT NULL,id TEXT NOT NULL, original TEXT NOT NULL, imported TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY(site,id));
+CREATE TABLE IF NOT EXISTS product_sources(site TEXT NOT NULL,id TEXT NOT NULL, original TEXT NOT NULL, imported TEXT NOT NULL DEFAULT '', PRIMARY KEY(site,id));
+CREATE TABLE IF NOT EXISTS site_scans(
+  site TEXT PRIMARY KEY, day INTEGER NOT NULL, started INTEGER NOT NULL, finished INTEGER NOT NULL DEFAULT 0,
+  token TEXT NOT NULL, lease INTEGER NOT NULL, phase TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
+  issue TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS site_checks(
+  site TEXT NOT NULL, route TEXT NOT NULL, path TEXT NOT NULL, kind TEXT NOT NULL,
+  pending INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL DEFAULT '', fields TEXT NOT NULL DEFAULT '[]',
+  reason TEXT NOT NULL DEFAULT '', title TEXT NOT NULL DEFAULT '', checked INTEGER NOT NULL DEFAULT 0,
+  revision INTEGER NOT NULL DEFAULT -1, digest TEXT NOT NULL DEFAULT '', PRIMARY KEY(site,route)
+);
+CREATE INDEX IF NOT EXISTS site_checks_queue ON site_checks(site,pending,route);

@@ -1,0 +1,79 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#1b1e1c;--muted:#626e66;--line:#dcded9;--soft:#f5f6f3;--green:#14644e}
+body{margin:0;font:14px/1.6 Arial,"Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.wrap{width:min(1200px,90%);margin:auto}
+.between,.actions,dl div{display:flex;align-items:center;gap:10px}
+.between,dl div{justify-content:space-between}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,summary{cursor:pointer}
+button{font:inherit;font-size:13px;border:1px solid #ced2cd;border-radius:4px;background:white;padding:6px 12px;min-height:35px}
+button:enabled:hover{background:var(--soft);border-color:#8f968f}
+button.primary{background:#202623;color:white;border-color:#202623}
+button.primary:enabled:hover{background:#39423c}
+button:disabled{opacity:.58;cursor:default}
+:focus-visible{outline:2px solid #a13c21;outline-offset:3px}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:27px;letter-spacing:-.7px}
+h2,summary{font-size:17px;font-weight:650}
+p,th,.overview{font-size:13px;color:var(--muted)}
+.heading{margin:25px 0 5px}
+#notice,#warning,.key{margin-top:14px;background:#edf6f1;color:var(--green);border-left:2px solid #618d7c;padding:8px 12px}
+#notice.error,#warning{color:#91321a;border-color:#bc3d1e;background:#fff4ec}
+.overview{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.6fr;gap:18px;align-items:center;margin:22px 0;padding:18px 0;border-block:1px solid var(--line)}
+.overview strong{display:block;color:var(--ink);font-size:19px;margin-top:3px}
+#dbStatus{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;overflow-wrap:anywhere}
+#dbStatus strong{font-size:16px}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,27%);gap:5%;margin:28px auto 60px}
+aside{border-left:1px solid var(--line);padding-left:clamp(18px,2.5vw,36px)}
+aside section{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+aside p,ol,dl{margin-top:8px}
+ol{padding-left:20px;margin-bottom:0}
+li+li,dl div+div{margin-top:6px}
+dd{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-weight:500;background:var(--soft);padding-block:8px}
+th:first-child{width:41%}
+th:last-child,td:last-child{text-align:right}
+tbody tr:hover{background:#fafbf9}
+td details{margin-top:3px}
+td summary{font-size:12px;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+code{display:block;overflow-wrap:anywhere;font-size:12px;user-select:all}
+td a{color:var(--green);font-weight:600;display:inline-block;padding:8px 0}
+#empty{margin:14px 0;padding:24px 15px;background:var(--soft)}
+@media(max-width:930px){
+  #dbStatus{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .overview{grid-template-columns:1.5fr 1fr 1fr;gap:10px}
+  .overview p{grid-column:1/-1}
+  .columns{display:flex;flex-direction:column;gap:22px}
+  aside{display:contents}
+  #recovery{order:-1;border-bottom:1px solid var(--line);padding-bottom:12px}
+  aside section{margin-top:0}
+}
+@media(max-width:590px){
+  h1{font-size:22px}
+  .heading{margin-top:16px}
+  .actions{gap:6px}
+  .actions button{padding-inline:10px}
+  .overview{grid-template-columns:1fr 1fr;padding:12px 0;margin:16px 0}
+  .overview div:first-child{grid-column:1/-1}
+  #dbStatus div:first-child{grid-column:auto}
+  .heading button{min-height:42px}
+  .overview strong{font-size:16px;margin:0}
+  .columns{margin-top:18px;gap:16px}
+  table,tbody{display:block}
+  thead{display:none}
+  table{border-top:1px solid var(--line)}
+  tr{display:grid;grid-template-columns:auto 1fr auto;gap:3px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  td{padding:0;border:0;font-size:13px}
+  td:first-child{grid-column:1/3;grid-row:1;min-width:0}
+  td:last-child{grid-row:1/3;grid-column:3}
+  td:nth-child(3){color:var(--muted)}
+}
+@media(max-width:405px){
+  #dbStatus{grid-template-columns:1fr}
+  #dbStatus div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  #dbStatus strong{font-size:14px;text-align:right}
+}

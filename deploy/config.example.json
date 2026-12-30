@@ -1,0 +1,12 @@
+{
+  "project": "export-crm-demo",
+  "accountId": "",
+  "host": "desk.example.invalid",
+  "issuer": "https://team.cloudflareaccess.com",
+  "audience": "",
+  "owner": "owner@example.invalid",
+  "analytics": false,
+  "ai": false,
+  "content": false,
+  "enabled": []
+}

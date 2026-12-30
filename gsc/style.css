@@ -1,0 +1,159 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#202126;--muted:#666a74;--line:#e7e8eb;--soft:#f7f7f8;--accent:#b43e13;--green:#15734e;--red:#b02a2f}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1430px,92%);margin:auto}
+.between,.group{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.between{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:25px;font-weight:650}
+h2{font-size:16px;font-weight:610}
+a{text-decoration:none;color:var(--ink)}
+a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+button,input,select{font:inherit;font-size:13px;padding:6px 11px;min-height:35px;min-width:0;max-width:100%;border:1px solid #d9dbe0;border-radius:7px;color:var(--ink);background:white}
+button,select{cursor:pointer}
+button:hover:enabled,select:hover{background:var(--soft);border-color:#b9bdc5}
+button.primary{color:white;background:var(--ink);border-color:var(--ink)}
+button.primary:enabled:hover{background:#383a41}
+:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid #ea541e;outline-offset:2px}
+.heading{margin:23px 0 12px}
+.heading h1{margin-right:6px}
+.engines{gap:20px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.engines a{padding:9px 5px;border-bottom:2px solid transparent;font-weight:550;color:#555963}
+.engines a[aria-current]{color:var(--ink);border-color:#ea541e}
+.engines a:hover{text-decoration:none;color:var(--accent)}
+#bingOptions details{margin-top:14px;padding:0 16px;border:1px solid var(--line);border-radius:10px}
+#bingOptions summary{cursor:pointer;padding:13px 0;font-weight:600}
+#bingOptions summary span{color:var(--muted);font-size:13px;font-weight:400;margin-left:7px}
+#bingOptions details[open]{padding-bottom:14px}
+.bing-account{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 35px;padding:6px 0}
+#bingKey{flex:1;font-size:15px}
+#bingForm label,.bing-link{font-weight:550}
+#bingForm .group{margin:8px 0}
+#bingOptions p,#bingSites,#bingTotal,#weekInfo{font-size:13px;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
+#bingSites{line-height:1.9}
+#bingSites .warn{color:var(--accent)}
+#bingOptions #indexError,#bingDisconnect{color:var(--red)}
+#bingDisconnect,#indexSetup .group:not(:empty){margin-top:10px}
+.bing-link{color:var(--green);overflow-wrap:anywhere}
+#bingTabs{margin-top:20px;padding-bottom:10px;border-bottom:1px solid var(--line);gap:5px}
+#bingTabs button{border-color:transparent;font-weight:550}
+#bingTabs button[aria-pressed=true]{color:var(--accent);background:#fff2eb}
+#bingTotal{margin-bottom:8px}
+.bing-table table{border:1px solid var(--line)}
+.bing-table :is(td,th){text-align:right;width:auto}
+.bing-table :is(td,th):first-child{text-align:left}
+#bingReport:is([data-view=queries],[data-view=pages]) :is(td,th):first-child{width:37%}
+#bingReport[data-view=crawl] :is(td,th){padding-inline:7px}
+#bingReport[data-view=crawl] :is(td,th):first-child{width:105px}
+#bingPager{justify-content:flex-end;margin:13px 0 26px}
+#bingSearch{width:min(295px,100%)}
+.meta,small,#dates,#count,footer{font-size:13px;color:var(--muted)}
+.meta{padding-bottom:17px;border-bottom:1px solid var(--line)}
+.meta strong{font-weight:550;color:var(--ink)}
+.meta nav{gap:8px 18px}
+#status,#note,#issue{margin:12px 0;padding:10px 13px;border-radius:7px;font-size:13px;background:var(--soft);overflow-wrap:anywhere}
+#note{color:#784913;background:#fff7eb}
+#status.error,#issue{color:var(--red);background:#fff1f1}
+#settingsPanel{margin-top:16px;padding:17px 19px;border:1px solid var(--line);border-radius:10px}
+#thresholds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;border:none;padding:0;min-width:0;margin:13px 0}
+#thresholds label{font-size:13px}
+#thresholds input{display:block;margin-top:5px;width:100%}
+.period{margin:18px 0 14px}
+#periods{gap:2px;padding:3px;border-radius:8px;background:#f1f2f4}
+#periods button{background:none;color:var(--muted);font-weight:550;min-width:70px;min-height:30px;border:none;padding:4px 10px}
+#periods button[aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:0 1px 3px #2526341c}
+#dates{gap:4px 20px}
+#current{color:var(--ink)}
+#categories{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:14px}
+[data-kind=drop],[data-kind=zero]{--tone:var(--red);--tint:#fff1f1}
+[data-kind=rank]{--tone:#b64011;--tint:#fff2eb}
+[data-kind=rise]{--tone:var(--green);--tint:#e9f6f0}
+#categories button{display:flex;align-items:center;justify-content:center;gap:7px;color:#454853;border-color:transparent;padding:6px 10px}
+#categories button:not([data-kind=all])::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tone)}
+#categories b{color:var(--tone,var(--ink));font-weight:600}
+#categories button[aria-pressed=true]{font-weight:600;color:var(--tone,var(--accent));background:var(--tint,#fff2eb)}
+.tools{margin:14px 0}
+#search{width:min(330px,100%)}
+#results{overflow:hidden;border:1px solid var(--line);border-radius:11px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;font-size:13px}
+th,td{padding:12px;overflow-wrap:anywhere}
+th{background:var(--soft);font-size:12px;color:#555963;font-weight:550}
+th:first-child{width:27%}
+th:last-child{width:26%}
+tbody tr{border-top:1px solid var(--line)}
+tbody tr:hover{background:#fafafb}
+td{color:#474a54;vertical-align:middle}
+.tag{display:inline-block;font-size:12px;color:var(--tone);background:var(--tint);border-radius:5px;padding:2px 7px;font-weight:550}
+.target{display:block;margin-top:5px;font-size:14px;font-weight:550;color:var(--ink)}
+.arrow{color:var(--muted)}
+td strong{font-weight:600;color:var(--ink)}
+.better{color:var(--green)}
+.worse{color:var(--red)}
+td p+p{margin-top:3px}
+#empty{text-align:center;background:var(--soft);border-radius:10px;padding:48px 16px}
+#empty p{margin-top:7px;color:var(--muted);font-size:13px}
+#clearFilters{margin-top:14px}
+#pagination{justify-content:flex-end;margin-top:14px;font-size:13px}
+footer{margin:18px 0 32px}
+@media(max-width:940px),(min-width:1121px) and (max-width:1190px){
+  #thresholds{grid-template-columns:repeat(3,minmax(0,1fr))}
+  th,td{padding:11px 8px}
+  th:first-child,th:last-child{width:24%}
+  #categories{gap:4px}
+  #categories button{padding-inline:7px}
+}
+@media(max-width:800px){
+  .bing-account{grid-template-columns:minmax(0,1fr)}
+  #bingOptions details{padding-inline:12px}
+  #bingForm .group{display:grid;grid-template-columns:minmax(0,1fr)}
+  #bingKey,#bingSearch{font-size:16px}
+  #bingTabs button{flex:auto;padding:7px 8px}
+  #bingReport td{min-width:0}
+  #bingReport :is(td,th):nth-child(n){padding:0;width:auto}
+  #bingReport:is([data-view=queries],[data-view=pages],[data-view=crawl]) tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #bingReport tbody tr td{grid-column:auto;text-align:left}
+  #bingReport tbody tr td:first-child{grid-column:1/-1}
+  #bingReport[data-view=crawl] :is(td,th){padding:0}
+  #bingReport #bingRows td:first-child{width:auto}
+  .crawl-change{grid-column:1/-1}
+  #bingPager{justify-content:space-between}
+  .heading{margin-top:16px}
+  .heading h1{font-size:21px}
+  .heading>.group:first-child,.controls{width:100%;justify-content:space-between}
+  .controls button{flex:auto}
+  .meta .group{gap:5px 12px}
+  #settingsPanel{padding:13px}
+  #thresholds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #thresholds input,#search{font-size:16px}
+  #settings .group{margin-left:auto}
+  .period{margin-top:14px}
+  #dates{flex-direction:column;align-items:flex-start}
+  #categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #categories button{font-size:13px;justify-content:flex-start;gap:6px;padding-inline:5px}
+  #categories button[data-kind=all]{grid-column:1/-1}
+  #categories button b{margin-left:auto}
+  #categories button:not([data-kind=all])::before{flex:none}
+  #search{flex:1;width:auto}
+  #count{font-size:12px}
+  table,tbody,td{display:block}
+  thead{display:none}
+  tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}
+  tbody tr:first-child{border-top:0}
+  td{padding:0}
+  td:first-child,td:last-child{grid-column:1/-1}
+  td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
+  #pagination{justify-content:space-between}
+  button,select{min-height:38px}
+}
+@media(max-width:380px){
+  #categories button{font-size:12px;gap:4px}
+  tbody tr{padding:12px;gap:9px 6px}
+  td[data-label]{font-size:12px}
+  .controls{gap:5px}
+  .controls button{padding-inline:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #categories button,#periods button,tbody tr{transition:background-color .14s,color .14s}
+}

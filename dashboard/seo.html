@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>关键词与 SERP · Export CRM 三站工作台</title>
+  <link rel="stylesheet" href="/static/seo.css">
+  <script defer src="/static/seo.js"></script>
+</head>
+<body class="page-seo">
+<main class="wrap">
+  <div class="between heading">
+    <h1>关键词与 SERP</h1>
+    <label class="site">站点
+      <select id="site" autocomplete="off">
+        <option value="orbit">Orbit</option>
+        <option value="meadow">Meadow</option>
+        <option value="beacon">Beacon</option>
+      </select>
+    </label>
+  </div>
+  <p id="feedback" role="status">正在读取云端记录…</p>
+  <section class="research" aria-label="搜索工具">
+    <div id="tools" role="group" aria-label="切换工具"></div>
+    <div class="queryBody">
+      <div class="query-head">
+        <h2 id="toolTitle">查询条件</h2>
+        <span id="status"></span>
+        <p class="muted" id="scope"></p>
+      </div>
+      <details id="googleSetup" hidden>
+        <summary id="googleLabel">配置 Google 授权</summary>
+        <p id="googleHelp" class="muted"></p>
+        <form id="googleForm" method="post" autocomplete="off">
+          <label>OAuth 客户端 ID<input id="googleClient" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="512"></label>
+          <label>客户端密钥<input id="googleSecret" type="password" required autocomplete="new-password" maxlength="1024"></label>
+          <label>刷新令牌<input id="googleRefresh" type="password" required autocomplete="new-password" maxlength="4096"></label>
+          <label hidden>广告客户 ID<input id="googleCustomer" inputmode="numeric" maxlength="12"></label>
+          <label hidden>经理账号 ID（可选）<input id="googleManager" inputmode="numeric" maxlength="12"></label>
+          <label hidden>本站 GA4 数字属性 ID<input id="googleProperty" inputmode="numeric" maxlength="15" pattern="[0-9]+"></label>
+          <div class="tools">
+            <button class="btn" id="googleSave">验证并保存</button>
+            <button class="btn" type="button" id="googleRemove" hidden>断开所有站点</button>
+          </div>
+        </form>
+        <p class="muted">请使用自己的单项 OAuth 授权。客户端密钥与令牌不会回显。配置方法见源码中的 gsc/SETUP.md。</p>
+      </details>
+      <details id="configure" hidden>
+        <summary id="keyLabel">配置 SerpApi 密钥</summary>
+        <form id="credentials" method="post" autocomplete="off">
+          <label>API 密钥<input id="serpKey" type="password" autocomplete="off" required placeholder="保存到私有云端"></label>
+          <button id="saveKey" class="btn">保存密钥</button>
+          <button id="removeKey" class="btn" type="button" hidden>移除密钥</button>
+        </form>
+        <p class="muted" id="keyHelp"></p>
+      </details>
+      <details id="propertySetup" hidden>
+        <summary>手动关联当前站点的 GA4 属性</summary>
+        <form id="propertyForm" autocomplete="off">
+          <label>属性 ID<input id="property" required inputmode="numeric" pattern="[0-9]+" title="请填写纯数字属性 ID" placeholder="仅填写数字"></label>
+          <button id="saveProperty" class="btn">关联当前站点</button>
+          <button id="unlinkProperty" type="button" class="btn" hidden>解除本站关联</button>
+        </form>
+        <p class="muted">从 GA4 管理界面复制数字属性 ID。以 G- 开头的是衡量 ID，不适用于这里。</p>
+      </details>
+      <form id="query">
+        <div id="fields">
+          <label class="grow" hidden><span id="keywordLabel">关键词</span>
+            <textarea id="keyword" required rows="3" placeholder="输入要分析的关键词" spellcheck="false" autocomplete="off"></textarea>
+          </label>
+          <label class="grow" hidden>本站路径
+            <input id="path" required value="/" pattern="/[^?#]*" title="用 / 开头，请去掉查询参数与锚点">
+          </label>
+          <label hidden>市场与语言
+            <select id="market">
+              <option value="us">美国 · 英语</option><option value="gb">英国 · 英语</option>
+              <option value="ca">加拿大 · 英语</option><option value="au">澳大利亚 · 英语</option>
+              <option value="de">德国 · 德语</option><option value="fr">法国 · 法语</option><option value="jp">日本 · 日语</option>
+              <option value="in">印度 · 英语</option>
+            </select>
+          </label>
+          <label hidden>设备
+            <select id="device"><option value="mobile">移动端</option><option value="desktop">桌面端</option></select>
+          </label>
+          <label class="period" hidden>统计周期
+            <select id="days"><option value="7">近 7 天</option><option value="28" selected>近 28 天</option><option value="90">近 90 天</option></select>
+          </label>
+        </div>
+        <div class="tools submit">
+          <button type="submit" id="run" class="btn primary" disabled><span id="runText">开始查询</span></button>
+          <button type="button" id="balance" class="btn" hidden>查余额</button>
+        </div>
+      </form>
+      <p id="message" role="status"></p>
+    </div>
+  </section>
+  <section class="output" aria-label="已保存的结果">
+    <div class="result-tools">
+      <div class="result-head"><h2 id="label">云端结果</h2><span id="rowCount" hidden></span></div>
+      <div id="localTools" hidden>
+        <input type="search" id="resultSearch" aria-label="搜索云端结果" placeholder="搜索云端结果" autocomplete="off">
+        <select id="gscFocus" aria-label="搜索表现筛选">
+          <option value="all">全部表现</option>
+          <option value="zero">有曝光，零点击</option>
+          <option value="near">平均位置 4–20</option>
+          <option value="clicked">已获点击</option>
+        </select>
+        <button type="button" id="resetView" disabled>重置</button>
+      </div>
+      <div class="exports">
+        <button class="btn" id="csvVisible" disabled title="只导出当前筛选后的行，保留当前排序">导出当前 CSV</button>
+        <button class="btn" id="csv" disabled title="按原始顺序导出本次查询的全部行">导出全部 CSV</button>
+      </div>
+    </div>
+    <div id="gscRange" hidden>
+      <label>最低曝光 <input id="minViews" type="number" min="0" step="1" placeholder="不限"></label>
+      <label>最高点击率 <input id="maxRate" type="number" min="0" max="100" step="any" placeholder="不限"> %</label>
+      <button type="button" id="lookCloser" class="btn">查看可优化项</button>
+      <small>预设条件为平均位置 4–20，曝光 ≥ 20，点击率 ≤ 2%。可自行调整。</small>
+    </div>
+    <div id="summary" hidden>
+      <p id="metadata" class="muted"></p>
+      <time id="created"></time>
+      <p id="gscStats" aria-live="polite" hidden></p>
+    </div>
+    <div class="table-wrap" role="region" aria-label="查询明细" hidden>
+      <table id="results"></table>
+    </div>
+    <p id="emptyResult" class="muted">尚未读取记录。</p>
+  </section>
+  <footer><span>云端保留每个工具最近一次成功的查询。筛选和排序不消耗查询额度。</span><span>当前 CSV 保留筛选与排序，全部 CSV 按原始顺序导出。</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>经营汇总 · Export CRM</title>
+  <link rel="stylesheet" href="/operations-assets/style.css">
+  <script type="module" src="/operations-assets/app.js"></script>
+</head>
+<body class="page-operations">
+<main class="wrap ops">
+  <div class="op-head between">
+    <div class="tools"><h1>经营汇总</h1>
+      <select id="site" aria-label="当前品牌"><option value="orbit">Orbit</option><option value="meadow">Meadow</option></select>
+    </div>
+    <div class="tools">
+      <button type="button" id="refresh" class="btn">刷新</button>
+      <select id="period" aria-label="统计期间" disabled>
+        <option value="month">本月</option><option value="last">上月</option><option value="quarter">本季度</option>
+        <option value="year">本年</option><option value="custom">自定义日期</option><option value="all">全部时间</option>
+      </select>
+    </div>
+  </div>
+  <form id="range" class="tools end" hidden>
+    <input type="date" aria-label="起始日期" id="from" min="1900-01-01" required><span>至</span>
+    <input type="date" aria-label="结束日期" id="to" min="1900-01-01" required>
+    <button id="applyRange" class="btn primary">应用</button>
+  </form>
+  <nav id="opTabs" aria-label="经营报表">
+    <button data-view="overview">经营概览</button>
+    <button data-view="sales">销售分析</button>
+    <button data-view="customers">客户分析</button>
+    <button data-view="orders">订单管理</button>
+    <button data-view="finance">收支与利润</button>
+  </nav>
+  <div class="op-dates between"><span id="dates"></span><span>北京时间 · 汇总币种 CNY</span></div>
+  <div id="opNotice" role="status">正在读取经营数据…</div>
+  <div id="opMetrics"></div>
+  <div id="opReport"></div>
+</main>
+</body>
+</html>

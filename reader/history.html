@@ -1,0 +1,16 @@
+<dialog id="quoteHistory" aria-labelledby="historyTitle">
+  <div class="between"><h2 id="historyTitle">历史报价线索</h2><button type="button" class="link" id="closeHistory">关闭</button></div>
+  <p>仅列出当前品牌询盘邮箱的报价线索及需要复核的附件。点「读取原件」后才从邮箱只读获取，再选一份 PDF 或表格重新识别。结果仅供核对，不会自动写入报价。</p>
+  <fieldset id="historyScope">
+    <div class="hq-grid">
+      <label>询盘邮箱<select id="historyAccount"></select></label>
+      <label>方向<select id="historyFolder"><option value="sent">已发送 · 我方报价</option><option value="inbox">收到 · 参考价</option></select></label>
+      <label>时间<select id="historyDays"><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="90">近 90 天</option><option value="180">近半年</option><option value="365" selected>近一年</option></select></label>
+      <label>邮箱、主题或产品<input id="historyFilter" type="search" maxlength="120" placeholder="可选"></label>
+    </div>
+    <button type="button" id="showHistory" class="btn">查看线索</button>
+  </fieldset>
+  <p id="historyStatus" role="status"></p>
+  <div id="historyCandidates"></div>
+  <div id="historyPages" class="tools" hidden><button class="link" id="prevHistory">上一页</button><span id="historyPage"></span><button class="link" id="nextHistory">下一页</button></div>
+</dialog>

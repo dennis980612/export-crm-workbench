@@ -1,0 +1,24 @@
+<dialog id="followDialog" aria-labelledby="followHeading" aria-describedby="followWho followHint">
+  <form id="followForm">
+    <h2 id="followHeading"></h2>
+    <p id="followWho"></p>
+    <p id="followPrevious"></p>
+    <fieldset id="followInputs">
+      <label><span id="followDateLabel"></span>
+        <input id="followDate" type="date" max="9999-12-31">
+      </label>
+      <div id="followDays" role="group" aria-label="快捷日期"></div>
+      <label>下次要做什么（选填）
+        <input id="followNote" type="text" maxlength="500" autocomplete="off" placeholder="例如，确认样品是否签收">
+      </label>
+    </fieldset>
+    <p id="followHint"></p>
+    <p id="followError" role="alert" class="error"></p>
+    <div id="followActions">
+      <button type="button" class="btn" id="followDone">已跟进</button>
+      <button type="button" id="followClear">取消提醒</button>
+      <button type="button" class="btn" id="followCancel">返回</button>
+      <button type="submit" class="btn primary" id="followSave">保存提醒</button>
+    </div>
+  </form>
+</dialog>

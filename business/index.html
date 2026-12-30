@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>业务邮件 · Export CRM</title>
+  <link rel="stylesheet" href="/business-assets/style.css">
+  <script defer src="/business-assets/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="between heading">
+    <div class="group">
+      <h1 id="heading">业务邮件</h1>
+      <select id="site" aria-label="品牌"><option value="orbit">Orbit</option><option value="meadow">Meadow</option></select>
+    </div>
+    <div class="group">
+      <a class="btn" id="cloud" href="/cloud-mail">云端邮箱</a><a id="setup" class="btn" href="/mail-setup">添加邮箱</a>
+      <button id="reload">刷新</button><button id="addStage" hidden>新增阶段</button>
+    </div>
+  </div>
+  <nav id="sections" aria-label="业务视图"></nav>
+  <section id="crm-dates" aria-labelledby="datesTitle" hidden>
+    <div class="between">
+      <h2 id="datesTitle">客户与询盘提醒</h2>
+      <a id="crmAll">全部待跟进 →</a>
+    </div>
+    <div class="group" id="dateOptions" aria-label="按 CRM 跟进日期筛选" role="group">
+      <button data-period="due">今天及逾期</button>
+      <button data-period="today">今天</button>
+      <button data-period="late">已逾期</button>
+      <button data-period="upcoming">未来</button>
+    </div>
+    <div id="crmItems"></div>
+    <p id="dateHint" role="status"></p>
+    <button id="dateMore" hidden>显示更多</button>
+  </section>
+  <h2 id="mailTitle" hidden>邮件跟进</h2>
+  <p id="status" role="status">正在读取云端记录…</p>
+  <section id="workspace" hidden>
+    <div class="between account-line">
+      <select id="account" aria-label="邮箱"></select><span class="muted" id="sync"></span>
+    </div>
+    <div id="pipelineTabs" role="group" aria-label="查看业务进展" hidden>
+      <button data-group="active">进行中</button>
+      <button data-group="won">已成交</button>
+      <button data-group="review">待复核</button>
+      <button data-group="closed">已关闭</button>
+      <button data-group="trash">回收站</button>
+    </div>
+    <div id="filters" class="group">
+      <input id="search" type="search" placeholder="搜索联系人、邮箱、主题或备注" aria-label="搜索往来">
+      <select id="folder" aria-label="文件夹" hidden>
+        <option value="">全部邮件</option><option value="inbox">收件箱</option><option value="sent">已发送</option><option value="unread">未读来信</option>
+      </select>
+      <select id="purpose" aria-label="用途"></select>
+      <select id="state" aria-label="跟进状态"></select>
+      <select id="time" aria-label="跟进日期" hidden><option value="">全部日期</option><option value="late">已逾期</option><option value="today">今天到期</option><option value="week">未来 7 天</option></select>
+      <span id="count" role="status"></span>
+    </div>
+    <p class="hint" id="hint"></p>
+    <div class="table-wrap" id="list" hidden>
+      <table><thead><tr><th>联系人与主题</th><th>邮箱 / 用途</th><th>最近记录</th><th>跟进状态</th><th>下次跟进</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <div id="cards" hidden></div>
+    <div id="empty" hidden><h2>暂无符合条件的记录</h2><p id="emptyHint"></p><button id="clear">清除筛选</button></div>
+    <div id="pages" class="group" hidden><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+    <footer>时间按北京时间显示。工作台只登记跟进和业务进度，不发送邮件，不改邮箱的已读状态。</footer>
+  </section>
+</main>
+<dialog id="detail" aria-labelledby="title">
+  <div class="between dialog-head"><strong id="identity"></strong><button type="button" id="trashThread" hidden>删除往来</button><button id="close">关闭</button></div>
+  <div class="body">
+    <h2 id="title"></h2><p id="contact"></p><p id="current"></p>
+    <p id="problem" role="alert" hidden></p>
+    <div class="group" id="tabs">
+      <button data-edit="follow">跟进与提醒</button><button data-edit="record">业务进度</button>
+      <button data-edit="history">往来记录</button><button data-edit="purpose">调整用途</button>
+    </div>
+    <form id="change">
+      <fieldset id="fields"></fieldset>
+      <div class="group end"><button class="primary" id="save">保存记录</button></div>
+    </form>
+    <div id="history" hidden></div>
+    <div class="group links"><a id="mailbox">查看云端邮箱 ↗</a><a id="crm">客户与询盘 ↗</a></div>
+  </div>
+</dialog>
+<dialog id="newStage" aria-labelledby="stageTitle">
+  <form id="stageForm">
+    <h2 id="stageTitle">新增阶段</h2>
+    <label>阶段名称<input id="stageLabel" required maxlength="32" autocomplete="off"></label>
+    <p id="stageError" role="alert" hidden></p>
+    <div class="group end"><button type="button" id="dismiss">取消</button><button id="create" class="primary">保存阶段</button></div>
+  </form>
+</dialog>
+</body>
+</html>

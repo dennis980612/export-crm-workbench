@@ -1,0 +1,30 @@
+#followDialog{width:min(465px,94%);overflow-wrap:anywhere}
+#followInputs{border:0;padding:0;margin:0;min-width:0}
+#followDialog :is(#followWho,#followHint),.follow-panel small{color:var(--muted);font-size:13px}
+#followPrevious:not(:empty){background:var(--soft);padding:10px 12px;border-radius:7px}
+#followDays,#followActions,.follow-panel,.follow-panel>div:last-child{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#followDays{margin-top:8px;gap:4px}
+#followDays button{padding:4px 7px;min-height:30px;flex:auto;font-size:13px}
+#followDays button[aria-pressed=true]{background:var(--active);color:var(--accent);border-color:var(--accent)}
+#followActions{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+#followClear{color:#a33220;font-size:13px;padding:6px 4px}
+#followCancel{margin-left:auto}
+#followError:empty,#followPrevious:empty{display:none}
+.follow-panel{margin-top:14px;padding:11px 12px;justify-content:space-between;background:var(--soft);border-radius:8px;font-size:13px}
+.follow-panel>div:first-child{display:grid;gap:4px;flex:1 1 160px;min-width:0}
+.follow-panel>div:last-child{gap:5px}
+#rows button.remind-shortcut,.stage-lane button.remind-shortcut{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 6px;min-height:30px;width:auto;max-width:100%;text-align:center;font-size:12px;line-height:1.35;color:var(--text);border:1px solid var(--control,var(--line));border-radius:6px;background:white}
+#rows button.remind-shortcut::before,.stage-lane button.remind-shortcut::before{content:"";flex:none;width:10px;height:9px;border:1px solid currentColor;border-top-width:3px;border-radius:2px}
+#rows button.remind-due,.stage-lane button.remind-due{color:var(--accent);border-color:#edc6af;background:#fff8f4}
+#rows button.remind-shortcut:hover,.stage-lane button.remind-shortcut:hover{border-color:var(--accent)}
+.remind-card+.remind-card{margin-top:9px}
+.stage-lane .remind-card{position:relative}
+.stage-lane .remind-card .deal-card{padding-bottom:49px}
+.stage-lane .remind-card .remind-shortcut{position:absolute;bottom:10px;left:10px;max-width:calc(100% - 20px)}
+@media(max-width:570px){
+  #followDialog :is(input,textarea){font-size:16px}
+  #followActions>.btn{flex:1 0 40%}
+  #followClear{flex:1 0 40%}
+  #rows button.remind-shortcut{padding-inline:4px}
+  #rows button.remind-shortcut::before{display:none}
+}

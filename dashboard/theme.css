@@ -1,0 +1,21 @@
+@media screen {
+  .page-seo .queryBody{padding:16px 0}
+  .page-seo #gscRange{background:#f7f7f8;border:1px solid #e7e8eb;border-radius:9px}
+  .page-seo #results th{background:#f7f7f8;border-top:none;color:#555963}
+  .page-seo #results :is(td,th){border-bottom-color:#e7e8eb}
+  .page-seo #results tr:hover td{background:#fafafb}
+  .page-seo .output .table-wrap:has(#results tbody tr){border:1px solid #e7e8eb;border-radius:10px}
+  .page-seo .output .table-wrap{scrollbar-width:thin}
+  .page-seo .impressions svg{fill:#e87348}
+  .page-seo .volumes svg{fill:#a2a6b0}
+  .page-seo .volumes div:last-child svg,.page-seo .volumes div:hover svg{fill:#ea541e}
+  .page-seo #lookCloser,.page-seo .page-links a{color:#15734e}
+  .page-seo .queryBody details form{flex-wrap:wrap}
+}
+@media screen and (max-width:680px){
+  .page-seo #query[data-tool=serp] .submit{flex-basis:100%;gap:8px}
+  .page-seo #query[data-tool=serp] #run{flex:1}
+  .page-seo #query :is(#market,#device,#days){width:100%;min-height:38px}
+  .page-seo #query #keyword,.page-seo #resultSearch{font-size:16px}
+  .page-seo #query .btn{min-height:38px}
+}

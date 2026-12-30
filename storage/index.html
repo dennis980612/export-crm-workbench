@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>存储管理 · Export CRM</title>
+  <link rel="stylesheet" href="/storage-assets/style.css">
+  <script defer src="/storage-assets/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="row heading">
+    <h1>存储管理</h1>
+    <button id="refresh" disabled>刷新</button>
+    <button class="primary" id="upload" disabled>上传附件</button>
+  </div>
+  <noscript>请启用 JavaScript 后重新打开工作台。</noscript>
+  <p id="notice" role="status">正在读取存储用量…</p>
+  <div id="content" hidden>
+    <div class="summary">
+      <section>
+        <div class="row"><h2>文件存储 <small>R2</small></h2><a id="backups" href="/backups">云端备份 ↗</a></div>
+        <div id="bucket"></div>
+        <div class="row breakdown"><span>三站附件 <b id="fileBytes"></b></span><span>备份及系统文件 <b id="other"></b></span></div>
+        <p id="spaceScope">上方为 Export CRM 私有桶用量。免费额度由整个账号共享，按月计量。</p>
+        <p id="room" class="space-room"></p>
+      </section>
+      <section>
+        <div class="row"><h2>数据库 <small>D1</small></h2><small>单库上限 500 MB</small></div>
+        <div id="dbTotal"></div>
+        <div id="dbs"></div>
+      </section>
+    </div>
+    <p id="warning" role="alert" hidden></p>
+    <p class="policy">用量达 70% 提醒。R2 达 85% 暂停临时保存，达 95% 暂停新增附件。</p>
+    <section aria-labelledby="filesTitle">
+      <div class="row title">
+        <h2 id="filesTitle">已保存的附件</h2>
+        <input type="hidden" id="site">
+        <a id="mail" hidden>从云端邮箱保存 ↗</a>
+      </div>
+      <nav id="brands" aria-label="按站点查看附件"></nav>
+      <div class="row filters">
+        <input id="search" type="search" aria-label="搜索文件名或来源" placeholder="搜索文件名或来源" autocomplete="off">
+        <select id="filter" aria-label="保留方式"><option value="">全部附件</option><option value="keep">长期保留</option><option value="temp">临时文件</option><option value="linked">已关联报价或询盘</option><option value="detached">未关联的报价图片</option></select>
+        <select id="sort" aria-label="排序方式"><option value="new">最新保存</option><option value="size">最大优先</option><option value="expiry">即将到期</option></select>
+      </div>
+      <div class="row actions">
+        <label><input type="checkbox" id="selectAll">全选本页</label>
+        <span id="selected" aria-live="polite"></span>
+        <button id="keep" disabled>长期保留</button>
+        <button id="remove" class="danger" disabled>删除所选</button>
+      </div>
+      <table id="files">
+        <thead><tr><th aria-label="选择"></th><th>文件名 / 来源</th><th>大小</th><th>保存时间（北京）</th><th>保留方式</th><th>操作</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" hidden>
+        <strong id="emptyTitle"></strong><p id="emptyHint"></p>
+        <button id="reset" hidden>清除筛选</button>
+      </div>
+      <div id="pager" class="row" hidden><span id="range"></span><button id="prev">上一页</button><button id="next">下一页</button></div>
+      <p class="note">同一品牌的相同文件只存一份。删除图片会从所有关联记录中移除该图，保留业务数据。只想从一处移除时，点击对应的询盘或报价编号，选择「解除关联」。临时附件保存 7 天，过期后自动清理。</p>
+    </section>
+  </div>
+</main>
+<dialog id="uploadDialog" aria-labelledby="uploadTitle">
+  <form id="uploadForm">
+    <h2 id="uploadTitle"></h2>
+    <label>选择文件（单个不超过 10 MiB）<input type="file" id="file" required></label>
+    <label>保留方式<select id="retention"><option value="keep">长期保留</option><option value="temp" id="temp">临时保存 7 天</option></select></label>
+    <p>相同内容只存一份。选择长期保留也会将已有的相同临时文件转为长期保留。</p>
+    <p role="alert" id="uploadError" hidden></p>
+    <div class="row"><button type="button" id="cancelUpload">取消</button><button class="primary" id="saveFile">确认上传</button></div>
+  </form>
+</dialog>
+<dialog id="deleteDialog" aria-labelledby="removeTitle" aria-describedby="deleteNote">
+  <h2 id="removeTitle"></h2>
+  <p id="releaseSize"></p>
+  <ul id="deleteList"></ul>
+  <p id="deleteNote">只删除工作台中的附件，保留原邮件、客户、询盘、报价、订单及财务数据。附件不进回收站，无法从数据库备份恢复。需要留存请先下载。</p>
+  <label id="linkWarning"><input type="checkbox" id="ackLinks">我已核对，确认从以上所有关联记录中移除图片</label>
+  <div class="row"><button id="cancelRemove" autofocus>取消</button><button id="confirmRemove">确认永久删除</button></div>
+</dialog>
+</body>
+</html>

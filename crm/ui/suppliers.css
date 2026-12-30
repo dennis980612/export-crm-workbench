@@ -1,0 +1,36 @@
+#vendorDialog{
+  width:min(740px,calc(100vw - 28px));max-height:88dvh;overflow:auto;padding:22px;
+  border:1px solid var(--line);background:#fff;border-radius:14px;color:inherit;
+  box-shadow:0 16px 50px #17213420;
+}
+#vendorDialog::backdrop{background:rgba(24,32,44,.28)}
+#vendorDialog .vendor-head{margin-bottom:18px}
+#vendorDialog h2{margin:0;font-size:19px;letter-spacing:-.02em}
+#vendorBar:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px}
+#vendorDialog :is(input,select,textarea){box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:9px 10px;font-size:14px}
+#vendorDialog #vendorView{min-width:100px}
+#vendorCount,#vendorMessage{font-size:13px;line-height:1.65;margin-top:12px;overflow-wrap:anywhere}
+#vendorMessage:not(.error){color:var(--green)}
+#vendorRows{margin-top:11px;max-height:54dvh;overflow-y:auto;overscroll-behavior:contain}
+#vendorRows article{padding:14px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#vendorRows article>div:first-child{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}
+#vendorRows small{display:block;margin-top:3px;color:var(--muted);white-space:pre-wrap;line-height:1.55}
+#vendorRows p{margin:6px 0 0;font-size:13px}
+#vendorRows .vendor-empty{padding:32px 8px;text-align:center;background:#f7f8fa;border-radius:8px;color:var(--muted)}
+#vendorForm:not([hidden]){display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#vendorForm label{min-width:0;display:grid;gap:5px;font-size:13px}
+#vendorForm .full{grid-column:1/-1}
+.vendor-actions{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:flex-end;gap:8px}
+#pbCost .pb-terms>.between{margin-top:12px}
+#pbCost .pb-terms label[for]{margin:0 0 5px}
+#pbFxHint{display:block;margin-top:6px;line-height:1.6;color:var(--muted)}
+#pbFx:disabled{color:#5f646c;background:var(--soft)}
+@media(max-width:560px){
+  #vendorDialog{padding:16px;width:calc(100vw - 16px)}
+  #vendorBar:not([hidden]){grid-template-columns:1fr auto}
+  #vendorQuery{grid-column:1/-1}
+  #vendorForm:not([hidden]){grid-template-columns:minmax(0,1fr)}
+  #vendorRows article .row{gap:14px}
+  #vendorDialog h2{font-size:17px}
+}
+@media print{#vendorDialog,.profit-summary,.profit-sheet,.pb-terms{display:none!important}}

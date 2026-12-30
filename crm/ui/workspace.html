@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>客户与询盘 · Export CRM</title>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="/crm-assets/style.css">
+  <script defer src="/crm-assets/app.js"></script>
+</head>
+<body class="page-crm">
+<main class="wrap">
+  <p id="notice" role="status">正在读取客户记录…</p>
+  <div class="between heading">
+    <div><h1>客户与询盘</h1><select id="site" aria-label="当前品牌"><option value="orbit">Orbit</option><option value="meadow">Meadow</option></select></div>
+    <div class="tools">
+      <button class="btn" id="readPrices" type="button" hidden>读取报价单</button>
+      <button id="reload" class="btn" type="button">刷新列表</button>
+      <button class="btn" id="newCustomer" disabled><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M12 5v14"/></svg> 新建客户</button>
+      <button class="btn primary" id="newDeal" disabled><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M12 5v14"/></svg> 新建询盘</button>
+    </div>
+  </div>
+  <div id="quoteTools" class="tools" hidden>
+    <button type="button" class="btn" id="pastQuotes">历史报价线索</button>
+    <button type="button" class="btn" id="supplierList">供应商名单</button>
+    <button type="button" class="btn" id="openPriceBook">价格库与利润</button>
+    <button type="button" class="btn" id="dueQuotes">报价提醒 <b id="dueQuoteCount">0</b></button>
+    <small>报价、采购订单与形式发票可在「读取报价单」中识别。</small>
+  </div>
+  <section id="board" hidden>
+    <div class="crm-bar">
+      <div id="views" role="group" aria-label="业务视图">
+        <button data-view="customers"><span>客户</span><b></b><small></small></button>
+        <button data-view="register" id="register"><span>客户登记表</span><b>…</b><small hidden></small></button>
+        <button data-view="deals"><span>询盘</span><b></b><small></small></button>
+        <button data-view="kanban"><span>商机看板</span><b class="sr-only"></b><small hidden></small></button>
+        <button data-view="due"><span>待跟进</span><b></b><small></small></button>
+        <button data-view="quotes"><span>报价</span><b></b><small></small></button>
+      </div>
+      <div class="tools">
+        <button id="openDealTrash" class="link" type="button">CRM 回收站</button>
+        <button id="openImport" class="link">导入历史</button>
+        <div class="export-options">
+          <select id="exportKind" aria-label="导出内容">
+            <option value="customers">客户</option><option value="deals">询盘</option><option value="contacts">询盘联系人</option>
+            <option value="due">今天及逾期询盘</option><option value="logs">跟进记录</option><option value="quotes">报价</option>
+          </select>
+          <a id="csv" class="btn" download title="按所选内容导出当前品牌的记录，不受搜索框影响">导出 CSV</a>
+        </div>
+      </div>
+    </div>
+    <div id="leadSummary" hidden>
+      <span>来自询盘邮箱</span>
+      <button class="link" id="viewLeads">查看邮件线索</button>
+      <button class="link" id="viewReview" hidden>待核对</button>
+      <small>建档后可关联已有询盘，也可新建询盘。</small>
+    </div>
+    <section id="registerPane" aria-label="客户登记表" hidden></section>
+    <template id="registerBody"><!-- @register --></template>
+    <div class="grid" id="crmGrid">
+      <div class="box records">
+        <div class="list-head">
+          <div class="row"><h2 id="listTitle"></h2><span id="total" aria-live="polite"></span><button class="text-link" id="clearFilters" hidden>清除筛选</button></div>
+          <div class="tools find">
+            <label><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M16 16l5 5"/></svg><input type="search" id="search" placeholder="搜索客户、国家、规格或报价" aria-label="搜索当前列表"></label>
+            <select id="gradeFilter" aria-label="按客户等级筛选">
+              <option value="">全部等级</option><option value="A">A 级</option><option value="B">B 级</option>
+              <option value="C">C 级</option><option value="none">未分级</option>
+            </select>
+            <select id="stage" aria-label="按阶段筛选"><option value="">全部阶段</option></select>
+            <select id="sourceFilter" aria-label="按询盘来源筛选" hidden><option value="">全部来源</option></select>
+          </div>
+        </div>
+        <div id="recordNav" class="between">
+          <div id="deadlines" role="group" aria-label="按跟进日期筛选" hidden>
+            <button type="button" data-when="">全部 <b></b></button>
+            <button type="button" data-when="late">逾期 <b></b></button>
+            <button type="button" data-when="today">今天 <b></b></button>
+            <button type="button" data-when="week" title="从明天到第 7 天">未来 7 天 <b></b></button>
+          </div>
+          <div id="recordPages" class="page-controls" hidden></div>
+        </div>
+        <div id="kanban" hidden>
+          <p class="company-note">按询盘阶段分栏。同一公司可有多条询盘，跨阶段的公司只在总计中算一次。</p>
+          <div id="lanes" tabindex="0" aria-label="按阶段查看商机"></div>
+        </div>
+        <div class="table-wrap"><table id="list"><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table></div>
+        <section id="mailBoard" hidden aria-label="可转询盘的邮件线索"></section>
+        <div id="blank" hidden>
+          <h3></h3>
+          <p></p>
+          <button class="link" id="getStarted"></button>
+        </div>
+      </div>
+      <aside class="box panel" id="summary" hidden aria-label="记录详情"></aside>
+    </div>
+  </section>
+  <footer><span id="crmFooter">保存到云端，不会自动发送邮件。跟进日期按北京时间计算。</span></footer>
+</main>
+<dialog id="dealRecycle" aria-labelledby="dealRecycleTitle" aria-describedby="dealRecycleHint">
+  <h2 id="dealRecycleTitle"></h2>
+  <p id="dealRecycleHint"></p>
+  <div id="dealRecycleList"></div>
+  <p class="error" role="alert" id="dealRecycleError"></p>
+  <div class="tools end">
+    <button id="registerTrash" type="button" class="link">登记表回收站 →</button>
+    <button id="closeDealRecycle" type="button" class="btn" autofocus>取消</button>
+    <button id="confirmDeleteDeal" type="button" class="btn">移入回收站</button>
+  </div>
+</dialog>
+<!-- @reminders -->
+<dialog id="editor" aria-labelledby="formTitle">
+  <form id="form" autocomplete="off">
+    <div class="editor-body">
+      <h2 id="formTitle"></h2>
+      <p class="muted" id="formHint"></p>
+      <div id="fields"></div>
+      <p id="problem" role="alert" class="error"></p>
+    </div>
+    <div class="tools end">
+      <button type="button" class="btn" id="cancel">取消</button>
+      <button class="btn primary" id="save">保存</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="readSheet" aria-labelledby="readerTitle">
+  <div class="between"><h2 id="readerTitle">读取报价单</h2><button id="closeSheet" class="text-link" type="button">关闭</button></div>
+  <p id="readerInfo" class="muted"></p>
+  <fieldset id="readInputs">
+    <div class="tools" id="readerTabs">
+      <button type="button" data-read="file">选择文件</button>
+      <button type="button" data-read="text">粘贴报价</button>
+      <button type="button" data-read="mail" hidden>邮件与附件</button>
+    </div>
+    <div id="readFile"><input type="file" id="sheetFile" accept=".pdf,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.webp" aria-label="报价文件"><button id="readUpload" type="button" class="btn">解析文件</button></div>
+    <div id="readText" hidden>
+      <textarea id="sheetText" rows="4" maxlength="60000" aria-label="报价原文" placeholder="可粘贴 Excel 表头和数据，或输入 Sample bag 500 pcs unit price USD 2.35"></textarea>
+      <button type="button" class="btn" id="readPaste">解析文本</button>
+    </div>
+    <div id="readMail" hidden>
+      <p>在「历史报价线索」找到对应邮件，点「读取原件」选择 PDF 或表格。也可通过「选择文件」直接解析。</p>
+      <button type="button" id="listSheets" class="btn">查看云端报价线索</button>
+      <p id="mailOrigin"></p>
+      <div id="sheetList" class="tools"></div>
+    </div>
+  </fieldset>
+  <p id="readerMessage" role="status" hidden></p>
+  <section id="sheetReview" hidden>
+    <h3 id="sheetHeading"></h3>
+    <p id="sheetSource" class="muted"></p>
+    <label id="manualCheckLabel">单据类型<select id="manualCheck"><option value="">报价单 / 正文</option><option value="po">采购订单 PO</option><option value="pi">形式发票 PI</option></select></label>
+    <div id="sheetWarnings"></div>
+    <details id="sheetExtra"><summary>运费、样品费、总额及原文线索</summary><ul></ul></details>
+    <p id="lineHint" class="muted">只勾选本次要使用的行。阶梯价请选择对应数量档，未勾选的行不会加入合计。</p>
+    <details id="ocrProof" hidden><summary>核对 OCR 文字</summary><pre></pre></details>
+    <div id="sheetLines"></div>
+    <div class="sheet-choice">
+      <label>归属询盘<select id="sheetDeal"></select></label>
+      <label>记录方式<select id="sheetKind"><option value="offer">我方报价</option><option value="reference">客户还价 / 参考价</option></select></label>
+      <label>核对币种<select id="sheetCurrency"><option value="">请选择币种</option></select></label>
+    </div>
+    <section id="orderCheck" hidden></section>
+    <p id="sheetMatch"></p>
+    <p id="sheetSelected"></p>
+      <div id="needDeal" hidden>可先查看明细。需要保存时，请关闭窗口，新建客户和询盘，再点「继续核对」。刷新页面会清空暂存结果。</div>
+    <label class="sheet-verify"><input type="checkbox" id="checkedPrice">我已核对客户、报价归属、数量档、单价与币种</label>
+    <div class="between"><button type="button" class="text-link" id="clearSheet">清空结果</button><button id="applySheet" type="button" class="btn primary" disabled>带入报价草稿</button></div>
+  </section>
+</dialog>
+<dialog id="quoteAlerts" aria-labelledby="alertTitle">
+  <div class="between"><h2 id="alertTitle">报价提醒</h2><button type="button" class="link" id="closeAlerts">关闭</button></div>
+  <p class="muted">有效期前 7 天开始提醒。发出 2 天后未发现关联询盘的较新来信时提醒核对。未关联、未同步或同日回信可能漏判，联系前请先查看邮箱。不会自动发信。</p>
+  <div id="alertRows"></div>
+</dialog>
+<!-- @quote-history --><dialog id="importer" aria-labelledby="importTitle">
+  <form id="importForm">
+    <h2 id="importTitle">导入客户与询盘</h2>
+    <p><a class="link" id="template" download>下载当前品牌的 CSV 模板 ↓</a></p>
+    <p>品牌列填写 <strong id="templateBrand"></strong>，联系人和邮箱必填。客户等级可填 A、B、C 或留空。最后五列为该品牌专属规格。询盘标题留空时只添加客户。请勿导入媒体投稿名单。</p>
+    <p>阶段和来源留空时默认为新询盘和手工登记。进行中的询盘须填写下一步及跟进日期，日期格式为 YYYY-MM-DD。</p>
+    <p class="muted">客户按邮箱去重，询盘按客户和标题去重。保留已有记录，出错时整批撤销。单次最多 1,000 行、3 MiB。</p>
+    <label>选择 UTF-8 CSV 文件<input type="file" name="file" id="file" required accept=".csv,text/csv"></label>
+    <p class="error" role="alert" id="importError" role="alert"></p>
+    <div class="tools end">
+      <button class="btn" type="button" id="cancelImport">取消</button>
+      <button class="btn primary" id="importBtn">确认导入</button>
+    </div>
+  </form>
+</dialog>
+<template id="quoteLayout">
+  <article id="quotePaper" lang="en">
+    <div class="paper-heading"><strong data-print="brand"></strong><h1>Quotation</h1></div>
+    <div class="paper-status" data-print="status"></div>
+    <div class="paper-overview">
+      <section>
+        <h2>Prepared for</h2>
+        <strong data-print="company"></strong>
+        <div data-print="contact"></div>
+      </section>
+      <dl>
+        <dt>Quotation no.</dt><dd data-print="number"></dd>
+        <dt>Revision</dt><dd data-print="revision"></dd>
+        <dt>Recorded on</dt><dd data-print="date"></dd>
+        <dt>Valid through</dt><dd data-print="validity"></dd>
+        <dt>Currency</dt><dd data-print="currency"></dd>
+      </dl>
+    </div>
+    <table>
+      <colgroup><col class="description"><col><col class="amount"><col><col><col class="amount"></colgroup>
+      <thead>
+        <tr><th colspan="6" data-print="reference"></th></tr>
+        <tr><th>Item description</th><th>Qty</th><th>Unit price</th><th>Discount</th><th>Tax</th><th>Line total</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <dl class="paper-totals">
+      <dt>Net after discount</dt><dd data-print="net"></dd>
+      <dt>Tax</dt><dd data-print="tax"></dd>
+      <dt>Total incl. tax</dt><dd data-print="total"></dd>
+    </dl>
+    <section class="paper-terms"><h2>Terms</h2><p data-print="terms"></p></section>
+  </article>
+</template>
+</body>
+</html>

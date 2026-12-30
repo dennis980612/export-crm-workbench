@@ -1,0 +1,32 @@
+#crmOrders{margin:16px 0;padding:14px 15px 0;border:1px solid var(--line);border-radius:11px;container-type:inline-size;scroll-margin-top:76px}
+#crmOrders .co-title,#crmOrders .co-buttons,#crmOrders .co-line,#crmOrders .co-entry{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px}
+#crmOrders .co-title{justify-content:space-between}
+#crmOrders .co-title>div{min-width:0}
+#crmOrders .co-title>strong{font-size:15px}
+#crmOrders .co-date{font-size:12px;margin-left:8px}
+#crmOrders .co-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px;margin:12px 0}
+#crmOrders .co-totals strong{display:block;font:600 17px/1.5 var(--nums)}
+#crmOrders .co-totals .co-muted{font:500 14px/1.8 var(--face);color:var(--muted)}
+#crmOrders .co-positive{color:var(--green)}
+#crmOrders .co-hint,#crmOrders .co-pending{grid-column:1/-1;display:block;font-size:12px;padding:6px 9px;color:var(--muted);background:var(--soft);border-radius:5px}
+#crmOrders .co-item{padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+#crmOrders .co-item:first-of-type{margin-top:10px}
+#summary .co-link{color:var(--green);font-weight:550;font-size:13px}
+#summary>.co-link{margin-top:12px}
+#crmOrders .co-project{display:block;text-align:left;color:var(--muted);margin-top:3px}
+#crmOrders .co-project:hover,#summary .co-link:hover{text-decoration:underline;text-underline-offset:3px}
+#crmOrders .co-line{margin:6px 0 3px;font-variant-numeric:tabular-nums}
+#crmOrders .co-buttons{gap:7px;margin-top:9px}
+#crmOrders .co-buttons .btn{padding:4px 10px;min-height:31px}
+#crmOrders .co-lines{margin-top:8px}
+#crmOrders .co-lines>summary{cursor:pointer;display:list-item;color:var(--muted);width:fit-content}
+#crmOrders .co-entry{margin-top:6px}
+#crmOrders .co-entry strong{margin-left:auto}
+#summary .co-empty{margin:12px 0 0;font-size:13px;color:var(--muted)}
+@container (max-width:365px){
+ #crmOrders .co-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #crmOrders .co-totals strong{font-size:15px}
+ #crmOrders .co-line strong{flex-basis:100%}
+ #crmOrders .co-buttons .btn{min-height:37px}
+}
+@media print{#crmOrders,#opForm{display:none!important}}

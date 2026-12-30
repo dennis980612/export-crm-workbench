@@ -1,0 +1,168 @@
+/* Overview and daily detail share a page. Size cards to the space left by the sidebar. */
+.page-home #app{
+  --ink:#202126;--text:#353740;--muted:#686b75;--line:#e7e8eb;--soft:#f7f7f8;
+  --primary:#202126;--green:#15734e;--accent:#b23d12;
+  color:var(--ink);container:overview / inline-size;
+}
+.page-home #app .orbit{--series:#376b9a}
+.page-home #app .meadow{--series:#ea541e}
+.page-home #app .beacon{--series:#218162}
+.page-home #app :is(h1,#workTitle,.section-head h2,#manager h2){font-size:19px;letter-spacing:0;font-weight:650;line-height:1.45}
+.page-home #app :is(input:not([type=checkbox]),select,.btn:not(.primary)){border:1px solid #dedfe4;border-radius:8px;color:var(--ink)}
+.page-home #app :is(input,select,.btn):enabled:hover{border-color:#adaeb6}
+.page-home #app .btn.primary{border-radius:8px}
+.page-home #app :is(#business,.heading){margin:26px 0 14px;gap:12px}
+.page-home #app .work-head{margin-bottom:14px}
+.page-home #app :is(.work-head,#detail) .tools{gap:8px}
+.page-home #app :is(.work-head .text-link,#detail .btn){
+  gap:7px;min-height:34px;padding:6px 12px;border:1px solid #dadce1;border-radius:8px;
+  background:#fff;color:#333640;font-size:13px;font-weight:500;white-space:nowrap;
+}
+.page-home #app :is(.work-head .text-link,#detail .btn):not(:disabled):hover{
+  border-color:#b8bcc6;background:#f4f5f7;color:var(--ink);text-decoration:none;
+}
+.page-home #app #moreSales[aria-expanded=true]{background:#f1f2f5;border-color:#c7c9d0}
+.page-home #app #refreshSales:disabled{opacity:.6;cursor:default}
+.page-home #app :is(#cards,#sales){gap:16px;border:0;padding:0}
+.page-home #app :is(.sales-group,.site-panel,#manager .panel,.task-column){
+  min-width:0;border:1px solid var(--line);border-radius:12px;background:#fff;
+  padding:18px 20px;box-shadow:0 1px 2px #20212605;
+}
+.page-home #app :is(.sales-group,.site-panel){container:panel / inline-size}
+.page-home #app .site-name{font:650 16px/1.4 var(--nums);letter-spacing:-.25px;gap:8px}
+.page-home #app .site-name:before{display:block;width:8px;height:8px;border-radius:50%}
+.page-home #app :is(.sales-group .between small,.site-sync){font-size:12px}
+.page-home #app .work-primary{margin-top:16px}
+.page-home #app .work-primary>*{padding:0 6px 0 clamp(10px,4cqi,24px);border-color:var(--line);gap:3px}
+.page-home #app .work-primary>:first-child{padding-left:0}
+.page-home #app :is(.work-primary,.metrics) small{font-size:13px;color:var(--muted)}
+.page-home #app :is(.work-primary,.metrics) b{
+  font:600 clamp(21px,7cqi,27px)/1.25 var(--nums);letter-spacing:-.6px;font-variant-numeric:tabular-nums;
+}
+.page-home #app .work-primary b.warn{color:#c44414}
+.page-home #app .sales-group a:hover :is(small,b){color:var(--ink);text-decoration:none}
+.page-home #app .sales-group a:hover small{text-decoration:underline;text-underline-offset:4px}
+.page-home #app .work-more{margin-top:16px;row-gap:2px}
+.monthly-sales{display:grid;grid-template-columns:1.3fr 1fr 1.4fr .7fr;gap:9px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.monthly-sales a{display:grid;align-content:start;gap:4px;min-width:0;overflow-wrap:anywhere}
+.monthly-sales small{color:var(--muted);font-size:12px}
+.monthly-sales b{font:600 15px/1.4 var(--nums);font-variant-numeric:tabular-nums}
+.monthly-sales b.warn{color:#c44414}
+@container panel (max-width: 480px){.monthly-sales{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Period, metrics and comparison controls */
+.page-home #app .headline-block{align-items:center;gap:12px}
+.page-home #app .source{font-size:12px}
+.page-home #app .ranges{gap:0}
+.page-home #app .ranges button{min-height:34px;border:1px solid #dedfe4;font-size:13px;padding-inline:12px;color:#4c505b}
+.page-home #app .ranges [data-days]{border-radius:0;margin-left:-1px}
+.page-home #app .ranges [data-days]:first-child{margin-left:0;border-radius:8px 0 0 8px}
+.page-home #app .ranges [data-days]:has(+ #custom){border-radius:0 8px 8px 0}
+.page-home #app .ranges button[aria-pressed=true]{position:relative;background:var(--primary);border-color:var(--primary);color:#fff;font-weight:550}
+.page-home #app .ranges button:focus-visible{position:relative;z-index:1}
+.page-home #app #custom{margin-left:10px;font:500 13px var(--nums);border-radius:8px}
+.page-home #app .comparison{margin:-3px 0 14px;font-size:12px}
+.page-home #app .panel-title{align-items:center;gap:6px}
+.page-home #app .panel-title h2{font-size:16px}
+.page-home #app .metricTabs{gap:2px;background:#f2f3f5;border-radius:8px;padding:3px}
+.page-home #app .metricTabs button{border:0;padding:5px 10px;min-height:28px;font-size:12px;border-radius:6px;line-height:1.5}
+.page-home #app .metricTabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #2021261c}
+.page-home #app .metrics{margin:20px 0 16px;grid-template-columns:1.22fr .84fr 1fr;gap:0 7px}
+.page-home #app .metrics b{margin:3px 0}
+.page-home #app .metrics .delta{font-size:12px;font-weight:500}
+.page-home #app .metrics .incomplete{font-size:12px;color:#8c5a20;margin-top:3px}
+.page-home #app .trendPlot{grid-template-rows:120px auto;margin-top:0;row-gap:8px}
+.page-home #app .trendPlot .series{stroke-width:2.2}
+.page-home #app .trendPlot .sample{stroke:var(--series);stroke-width:1.8;fill:#fff}
+.page-home #app .trendPlot .rule{stroke:var(--line);stroke-dasharray:4 4}
+.page-home #app .trendPlot .floor{stroke:#d9dbe0}
+.page-home #app .trendPlot .prior{stroke:#999da6}
+.page-home #app .trendPlot :is(.plot-y,.plot-x){font-size:11px;color:var(--muted)}
+.page-home #app .trendPlot .readout{border-color:var(--line);border-radius:8px;box-shadow:0 3px 12px #191b2314}
+.page-home #app .panel-note{margin-top:17px;padding-top:12px;border-top:1px solid var(--line);gap:7px}
+.page-home #app .panel-links{gap:2px;flex-wrap:wrap}
+.page-home #app .panel-links .text-link{padding:5px 7px;min-height:30px;font-size:12px;border-radius:6px;color:#474b55}
+.page-home #app .panel-links .text-link:hover{background:#eff0f3;color:var(--ink);text-decoration:none}
+.page-home #app .panel-links .site-review{background:#f4f5f7;font-weight:550}
+.page-home #app #cards.single .site-panel{grid-template-columns:minmax(285px,1fr) minmax(0,1.85fr)}
+.page-home #app #cards.single .trendPlot{grid-template-rows:180px auto}
+
+/* Task list and source detail */
+.page-home #app #workflow{margin-top:24px}
+.page-home #app .task-column .section-head{margin:0 0 14px}
+.page-home #app #empty{border-bottom:0;padding-bottom:15px}
+.page-home #app .task:hover{background:var(--soft)}
+.page-home #app #detail #toggleDone{color:#126144;background:#eff9f3;border-color:#cbe8d8}
+.page-home #app #detail #toggleDone:enabled:hover{background:#def3e7;border-color:#8bc7a8}
+.page-home #app .task[aria-expanded=true]{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.page-home #app #detail{border-radius:0 0 8px 8px}
+.page-home #app #sources{margin:14px 0 0;padding:12px 0 0;border-bottom:0;gap:12px}
+.page-home #app #sources>button{padding:12px;border:1px solid transparent;border-radius:8px;align-content:start}
+.page-home #app #sources>button[aria-pressed=true]{background:var(--soft);border-color:var(--line)}
+.page-home #app #manager .table-wrap{border:1px solid var(--line);border-radius:12px}
+.page-home #app #manager th{background:var(--soft);color:var(--muted)}
+.page-home #app #manager tbody tr:last-child td{border-bottom:0}
+.page-home :is(#warning,#notice){border-radius:8px}
+.page-home #app footer{border-color:var(--line);color:var(--muted)}
+.page-home #app :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page-home #app :is(input:not([type=checkbox]),select):focus{outline:2px solid #fbc9b5;outline-offset:1px;border-color:#ea541e}
+@media(prefers-reduced-motion:no-preference){
+  .page-home #app :is(button,a,.work-primary small){transition:color .13s,background-color .13s,border-color .13s}
+}
+
+@container overview (max-width:1050px){
+  .page-home #app :is(.site-panel,.sales-group){padding:16px}
+  .page-home #app :is(#cards,#sales){gap:12px}
+  .page-home #app .headline-block .source{display:none}
+}
+@container overview (max-width:810px){
+  .page-home #app #cards:not(.single){grid-template-columns:1fr}
+  .page-home #app .trendPlot{grid-template-rows:145px auto}
+}
+@container overview (max-width:720px){
+  .page-home #app #cards.single .site-panel{display:block}
+  .page-home #app :is(#business,.heading){margin:20px 0 12px}
+  .page-home #app #workflow{margin-top:16px}
+  .page-home #app :is(.task-column,#manager .panel){padding:14px}
+  .page-home #app .ranges{width:100%;justify-content:flex-start;flex-wrap:wrap}
+  .page-home #app .ranges button{min-height:36px;padding-inline:8px;font-size:12px}
+  .page-home #app #custom{margin-left:auto;gap:5px;font-size:12px}
+  .page-home #app .headline-block{width:100%;justify-content:space-between}
+  .page-home #app .task-filters{display:flex;flex-wrap:wrap}
+  .page-home #app .findTask{flex-basis:100%}
+  .page-home #app .task-filters select{flex:1;min-width:0;width:auto}
+}
+@container overview (max-width:470px){
+  .page-home #app :is(.site-panel,.sales-group){padding:14px}
+  .page-home #app :is(h1,#workTitle,.section-head h2,#manager h2){font-size:17px}
+  .page-home #app :is(.work-head,#detail) .tools{gap:6px}
+  .page-home #app :is(.work-head .text-link,#detail .btn){min-height:36px;padding-inline:9px;gap:5px;font-size:12px}
+  .page-home #app .comparison{font-size:11px;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+  .page-home #app .metrics{margin-block:15px}
+  .page-home #app .trendPlot{grid-template-rows:115px auto}
+}
+@container overview (max-width:400px){
+  .page-home #app #custom{width:100%;justify-content:center;margin-top:4px}
+  .page-home #app .ranges button[data-days]{flex:1}
+}
+@container panel (max-width:420px){
+  .page-home #app .metrics .unit-full{display:none}
+  .page-home #app .metrics .unit-short{display:inline}
+  .page-home #app .work-primary>*{padding-inline:8px 1px}
+  .page-home #app .work-primary small{font-size:12px}
+  .page-home #app .work-primary b{font-size:22px}
+  .page-home #app .work-more{grid-template-columns:1fr 1fr}
+}
+@container panel (max-width:390px){
+  .page-home #app .panel-links .text-link{padding-inline:4px}
+}
+@container panel (max-width:310px){
+  .page-home #app .panel-links{width:100%;justify-content:space-between}
+}
+@container panel (max-width:290px){
+  .page-home #app .metrics b{font-size:19px}
+  .page-home #app .panel-links .icon{display:none}
+  .page-home #app .metricTabs button{padding-inline:6px}
+  .page-home #app .work-primary{grid-template-columns:1fr 1fr;row-gap:10px}
+  .page-home #app .work-primary>:nth-child(odd){border:0;padding-left:0}
+}

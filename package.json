@@ -1,0 +1,51 @@
+{
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "playwright": "1.62.1",
+    "miniflare": "4.20260521.0"
+  },
+  "scripts": {
+    "build": "node core/build.cjs",
+    "build:private": "node core/build.cjs --private",
+    "test:releases": "node core/test-releases.cjs && node checks/harness.cjs release-ui",
+    "test:customer-workflows": "node checks/harness.cjs crm242 && node checks/harness.cjs inquiries242 && node checks/harness.cjs assistant-orders && node checks/harness.cjs assistant-ui",
+    "test": "node core/test-content.mjs && node core/test-review.mjs && node core/test-articles.mjs && node presentation/test-render.mjs && node crm/test-model.mjs && node crm/test-csv.mjs && node core/test-source-updates.cjs",
+    "test:crm": "node crm/test-d1.cjs && node crm/test-browser.cjs && node crm/test-export-data.cjs && node crm/test-export.cjs && node crm/test-contact-search.cjs",
+    "test:mail": "node cloudmail/test-imap.mjs && node cloudmail/test-reader.mjs && node cloudmail/test-sheets.mjs && node cloudmail/test-signals.mjs && node cloudmail/test-route.cjs && node cloudmail/test-built.cjs && node register/test-flow.cjs && node register/test-documents.mjs && node register/test-threads.mjs && node register/test-trash.cjs && node cloudmail/test-files.mjs && node storage/test-storage.cjs && node cloudmail/test-send.mjs && node cloudmail/test-correspondence.cjs && node cloudmail/test-performance.cjs && node cloudmail/test-body.mjs && node register/test-ocr.cjs",
+    "test:google": "node gsc/test-rules.mjs && node gsc/test-collect.mjs && node gsc/test-route.cjs && node gsc/test-tools.mjs",
+    "test:bing": "node gsc/test-bing.cjs && node gsc/test-indexnow.cjs && node checks/harness.cjs bing-integration && node checks/harness.cjs bing-alerts && node checks/harness.cjs bing-overview",
+    "test:sync": "node core/test-source-product.mjs && node sync/test.cjs && node core/test-source-updates.cjs",
+    "test:cloud": "node core/test-archive-cloud.cjs && node dashboard/test-search.cjs && node dashboard/test-route.cjs && node development/test-flow.cjs && node business/test.cjs && node reader/test.mjs",
+    "test:assistant": "node assistant/test-assistant.cjs && node cloudmail/test-assistant.cjs && node register/test-extract.mjs && node register/test-upload.cjs && node register/test-preview.cjs",
+    "test:images": "node storage/test-storage.cjs && node storage/test-quote-images.cjs && node storage/test-image-list.cjs && node crm/test-images.cjs",
+    "test:models": "node models/test-meter.cjs && node models/test-panel.cjs && node navigation/test-models.cjs",
+    "test:usability": "node editor/test-list.cjs && node crm/test-profile.cjs && node checks/harness.cjs actions && node checks/harness.cjs six && node checks/harness.cjs handoff",
+    "test:screen": "node checks/harness.cjs frames && node checks/harness.cjs clicks && node checks/harness.cjs assets && node checks/harness.cjs links",
+    "test:flow": "node checks/flow.cjs && node editor-check.cjs && node backups/test.cjs && node development/test-browser.cjs",
+    "test:clean": "node checks/clean.cjs",
+    "test:guide": "node checks/harness.cjs guide && node checks/harness.cjs help-links",
+    "test:workflow": "node checks/harness.cjs inbox-isolation && node checks/harness.cjs finance-focus && node checks/harness.cjs dev-fixes && node checks/harness.cjs editor-focus && node checks/harness.cjs compose-focus",
+    "test:pipeline": "node business/test.cjs && node business/smoke.cjs && node checks/harness.cjs pipeline && node checks/harness.cjs pipeline-trash",
+    "test:companies": "node register/test-companies.cjs && node checks/harness.cjs company-test",
+    "test:mail-crm": "node checks/harness.cjs mail-guards && node checks/harness.cjs mail-actions && node crm/test-log-speed.cjs",
+    "test:auto-mail": "node checks/auto-test.cjs && node checks/harness.cjs auto-flow",
+    "test:deal-trash": "node checks/harness.cjs deal-trash && node checks/harness.cjs trash-mail",
+    "test:record-trash": "node checks/harness.cjs record-trash && node checks/harness.cjs register-trash && node checks/harness.cjs archived-mail",
+    "test:operations": "node checks/harness.cjs operations && node checks/harness.cjs operations-nav",
+    "test:order-evidence": "node checks/parse-order.mjs && node checks/order-evidence.cjs && node checks/harness.cjs review-ui",
+    "test:crm-orders": "node checks/harness.cjs crm-orders",
+    "test:contracts": "node checks/harness.cjs contracts",
+    "test:inbox": "node register/test-intent.mjs && node checks/harness.cjs inbox-gate && node checks/harness.cjs mail-open && node checks/harness.cjs order-match",
+    "test:ledger-layout": "node checks/harness.cjs ledger-layout",
+    "test:workbench-layout": "node checks/harness.cjs workbench-layout && node checks/harness.cjs settings-layout && node checks/harness.cjs crm-layout && node checks/harness.cjs mail-layout && node checks/harness.cjs web-layout",
+    "preview": "node preview.cjs",
+    "test:setup": "node deploy/test.mjs && node gsc/test-config.cjs",
+    "test:settings": "node checks/harness.cjs preferences"
+  },
+  "name": "export-crm-workbench"
+}

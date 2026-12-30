@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>SEO 预警 · Export CRM</title>
+  <link rel="stylesheet" href="/gsc-assets/style.css">
+  <script defer src="/gsc-assets/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="between heading">
+    <div class="group"><h1>SEO 预警</h1>
+      <select id="site" aria-label="选择站点">
+        <option value="orbit">Orbit</option><option value="meadow">Meadow</option><option value="beacon">Beacon</option>
+      </select>
+    </div>
+    <div class="group controls">
+      <button id="settingsToggle" aria-expanded="false" aria-controls="settingsPanel" disabled>预警阈值</button>
+      <button id="reload">重新加载</button>
+      <button id="refresh" class="primary" hidden>立即同步</button>
+    </div>
+  </div>
+  <nav class="engines group" aria-label="搜索引擎">
+    <a id="googleEngine">Google</a><a id="bingEngine">Bing</a>
+  </nav>
+  <div class="between meta">
+    <div class="group"><strong id="mode">Google Search Console</strong><span id="updated"></span></div>
+    <nav aria-label="搜索明细" class="group">
+      <a id="pages">热门页明细</a><a id="queries">搜索词明细</a>
+      <a id="website" target="_blank" rel="noopener noreferrer">官网 ↗</a>
+      <a id="googleConnect">授权设置</a><a id="openGsc" target="_blank" rel="noopener noreferrer">打开 GSC ↗</a>
+    </nav>
+  </div>
+  <p id="status" role="status" hidden></p>
+  <section id="gscSetup" hidden></section>
+  <div id="bingOptions" hidden>
+    <details id="bingSetup">
+      <summary>Bing API Key <span id="bingState"></span></summary>
+      <div class="bing-account">
+        <form id="bingForm" method="post" autocomplete="off">
+          <label for="bingKey">Bing Webmaster Tools API Key</label>
+          <div class="group">
+            <input id="bingKey" type="password" placeholder="粘贴 API Key" required maxlength="256" autocomplete="new-password" spellcheck="false" autocapitalize="off">
+            <button id="bingConnect" class="primary" type="submit">验证并连接</button>
+          </div>
+          <small>三站共用一份密钥，仅读取已验证站点的报表。验证后在私有云端加密保存，页面不回显密钥。</small>
+        </form>
+        <div>
+          <a class="bing-link" href="https://www.bing.com/webmasters/" target="_blank" rel="noopener noreferrer">打开 Bing Webmaster Tools ↗</a>
+          <p>在「设置 → API 访问 → API Key」获取密钥。请在可信设备填写，使用已有密钥即可。</p>
+          <div id="bingSites"></div>
+          <button type="button" id="bingDisconnect" hidden>断开三个站点的 Bing 同步</button>
+        </div>
+      </div>
+    </details>
+    <details id="indexSetup" hidden>
+      <summary>IndexNow <span id="indexState"></span></summary>
+      <p id="indexInfo"></p>
+      <p id="indexActivity"></p>
+      <p id="indexError" hidden></p>
+      <div class="group">
+        <button id="indexPrepare">生成验证文件</button>
+        <button id="indexDownload">下载验证文件</button>
+        <a id="indexUrl" class="bing-link" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <div class="group">
+        <button id="indexEnable" class="primary">核对网址并启用</button>
+        <button id="indexRetry">重试失败项</button>
+        <button id="indexDisable">停用本站 IndexNow</button>
+      </div>
+    </details>
+  </div>
+  <p id="issue" role="alert" hidden></p>
+  <section id="settingsPanel" aria-labelledby="settingsTitle" hidden>
+    <h2 id="settingsTitle"></h2>
+    <form id="settings">
+      <fieldset id="thresholds">
+        <label>下降幅度（%）<input type="number" name="dropPct" required min="1" max="100" step="1"></label>
+        <label>上升幅度（%）<input type="number" name="risePct" required min="1" max="1000" step="1"></label>
+        <label>最低曝光次数<input type="number" name="minImpressions" required min="1" max="100000" step="1"></label>
+        <label>最低点击次数<input type="number" name="minClicks" required min="1" max="100000" step="1"></label>
+        <label>排名下降（位）<input type="number" name="positionLoss" required min="1" max="100" step="1"></label>
+        <label hidden>收录下降（%）<input type="number" name="crawlDrop" required min="1" max="100" step="1" disabled></label>
+        <label hidden>抓取错误净增（条）<input type="number" name="errorRise" required min="1" max="100000" step="1" disabled></label>
+      </fieldset>
+      <div class="between">
+        <small>仅调整当前搜索引擎和站点的规则，两个对比周期共用。</small>
+        <div class="group"><button id="cancelSettings" type="button">取消</button><button id="saveSettings" type="submit" class="primary">保存阈值</button></div>
+      </div>
+    </form>
+  </section>
+  <nav id="bingTabs" class="group" aria-label="Bing 数据" hidden>
+    <button data-bing-tab="alerts">预警</button>
+    <button data-bing-tab="queries">搜索词</button>
+    <button data-bing-tab="pages">热门页</button>
+    <button data-bing-tab="daily">逐日表现</button>
+    <button data-bing-tab="crawl">抓取与收录</button>
+  </nav>
+  <section id="bingReport" aria-labelledby="bingReportTitle" hidden>
+    <div class="between tools">
+      <div><h2 id="bingReportTitle"></h2><small id="bingCaption"></small></div>
+      <input id="bingSearch" type="search" aria-label="筛选 Bing 明细" placeholder="搜索已同步记录">
+    </div>
+    <p id="bingTotal" role="status"></p>
+    <div class="bing-table"><table><thead id="bingHead"></thead><tbody id="bingRows"></tbody></table></div>
+    <div id="bingPager" class="group" hidden><button id="bingPrev">上一页</button><span id="bingPage"></span><button id="bingNext">下一页</button></div>
+  </section>
+  <section id="comparison" aria-label="搜索表现对比">
+    <div class="between period">
+      <div id="periods" class="group" role="group" aria-label="对比周期">
+        <button data-days="7" aria-pressed="true">7 天</button>
+        <button data-days="28" aria-pressed="false">28 天</button>
+      </div>
+      <div id="dates" class="group"><span id="prior"></span><span id="current"></span></div>
+    </div>
+    <p id="weekInfo" hidden></p>
+    <p id="note" hidden></p>
+    <div id="categories" role="group" aria-label="按预警类型筛选">
+      <button data-kind="all" aria-pressed="true">全部 <b>—</b></button>
+      <button data-kind="drop" aria-pressed="false">页面骤降 <b>—</b></button>
+      <button data-kind="rank" aria-pressed="false">关键词掉排名 <b>—</b></button>
+      <button data-kind="rise" aria-pressed="false">上升机会 <b>—</b></button>
+      <button data-kind="zero" aria-pressed="false">归零与同步异常 <b>—</b></button>
+    </div>
+    <div class="between tools">
+      <input type="search" id="search" placeholder="搜索网址、关键词或原因" aria-label="搜索网址、关键词或原因">
+      <span id="count" role="status"></span>
+    </div>
+    <div id="results" hidden>
+      <table aria-label="搜索变化明细">
+        <thead><tr><th>页面 / 搜索词</th><th>曝光次数</th><th>点击次数</th><th>平均排名</th><th>预警原因</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div id="empty" hidden><h2 id="emptyTitle"></h2><p id="emptyHint"></p><button id="clearFilters" hidden>清除筛选</button></div>
+    <div id="pagination" class="group" hidden><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+    <footer>数值按上期 → 本期展示。平均排名数字越小越靠前。缺失值以「—」表示，搜索词明细可能不完整。</footer>
+  </section>
+</main>
+</body>
+</html>

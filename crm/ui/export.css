@@ -1,0 +1,81 @@
+#quoteExport{
+  width:min(1220px,96vw);height:min(936px,94dvh);max-height:94dvh;padding:0;
+  border-radius:13px;overflow:hidden;box-shadow:0 25px 110px #0a1b3240;
+}
+#quoteExport[open]{display:flex;flex-direction:column}
+#quoteExport>header,#quoteExport .qe-end,#quoteExport .qe-tools{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;
+}
+#quoteExport>header{padding:14px 20px;border-bottom:1px solid var(--line)}
+#quoteExport h2{font-size:18px;letter-spacing:-.2px}
+#quoteExport small{display:block;font-size:12px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+#quoteExport .qe-body{display:grid;grid-template-columns:minmax(340px,35%) minmax(0,1fr);min-height:0;flex:1}
+#exportFields,#qeCanvas{min-height:0;overflow:auto;overscroll-behavior:contain}
+#exportFields{padding:18px 20px;border-right:1px solid var(--line);min-width:0}
+#exportFields .qe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#exportFields .qe-grid[hidden]{display:none}
+#exportFields label{margin:0;overflow-wrap:anywhere}
+#exportFields label:has(textarea),#exportFields .full{grid-column:1/-1}
+#exportFields :is(input,select,textarea){min-height:36px;margin-top:4px;font-size:13px;border-radius:6px;padding:7px 8px}
+#exportFields textarea{min-height:72px}
+#exportFields .qe-doc{padding-bottom:16px}
+#exportFields summary{font-size:14px;font-weight:600;cursor:pointer;padding:14px 0}
+#exportFields details[open] summary{color:#17436b}
+#exportFields details,#exportFields .qe-bank{border-top:1px solid var(--line)}
+#exportFields details[open]{padding-bottom:17px}
+#exportFields .qe-item{align-items:end}
+#exportFields .qe-item+.qe-item{padding-top:12px;border-top:1px dashed var(--line)}
+#exportFields .qe-item strong{overflow-wrap:anywhere;font-size:13px;color:#1d3d5a}
+#exportFields .qe-item small{padding-bottom:6px}
+#exportFields .qe-bank{padding:15px 0 6px}
+#exportFields .qe-bank small{margin-top:7px}
+#exportFields fieldset{min-width:0;border:none;margin:12px 0 0;padding:0}
+#exportFields .qe-check{display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+#exportFields .qe-check input{width:16px;min-height:0;height:16px;margin:2px 0;padding:0;accent-color:#184367;flex:none}
+#quoteExport .qe-preview{display:flex;flex-direction:column;min-height:0;min-width:0;background:#e9edf1}
+#quoteExport .qe-tools{padding:9px 20px;border-bottom:1px solid #dce1e6;background:#f6f8fa;font-size:13px;color:#34516b}
+#quoteExport .qe-tools strong{margin-right:auto}
+#quoteExport .qe-tools button{padding:4px 0;font:inherit}
+#qeCanvas{flex:1;padding:18px}
+#exportPages{display:grid;gap:16px;max-width:700px;margin:auto}
+#exportPages canvas{display:block;width:100%;height:auto;min-width:0;box-shadow:0 1px 5px #1d355118;border:1px solid #d9dfe5;background:white}
+#exportPages.qe-wide{width:1130px;max-width:none}
+#qeEmpty{padding:32px 12px;text-align:center;color:#4b5b6a}
+#quoteExport .qe-end{padding:12px 20px;border-top:1px solid var(--line)}
+#quoteExport .qe-end>div{display:flex;gap:9px}
+#quoteExport .qe-end button{min-height:37px}
+#qeMail{width:min(460px,calc(100vw - 24px));max-height:92dvh;padding:20px;overflow:auto;overflow-wrap:anywhere}
+#qeMail h2{font-size:18px;margin:0}
+#qeMail p,#qeMail label{display:block;margin:12px 0;font-size:14px;line-height:1.6}
+#qeMail select{display:block;width:100%;margin-top:6px}
+#qeMail .qe-check{display:flex;align-items:flex-start;color:#933c18}
+#qeMail .qe-check input{flex:none;width:16px;height:16px;min-height:0;margin:3px 7px 0 0}
+#qeMail .tools{justify-content:flex-end}
+#qeMail button{min-height:40px}
+#exportError{padding:9px 20px;color:#963414;background:#fff1e7;font-size:13px;overflow-wrap:anywhere}
+#editExport{display:none}
+@media(max-width:780px){
+  #quoteExport{width:calc(100vw - 12px);height:96dvh;max-height:96dvh}
+  #quoteExport>header{padding:11px 14px}
+  #quoteExport h2{font-size:17px}
+  #quoteExport .qe-body{display:flex;flex-direction:column}
+  #exportFields,#quoteExport .qe-preview{flex:1}
+  #exportFields{padding:14px;border:0}
+  #exportFields .qe-grid{gap:10px}
+  #exportFields :is(input,select,textarea){font-size:16px}
+  #quoteExport:not(.qe-show) .qe-preview,#quoteExport.qe-show #exportFields{display:none}
+  #editExport{display:inline-block}
+  #quoteExport .qe-tools{padding:8px 12px}
+  #qeCanvas{padding:10px}
+  #quoteExport .qe-end{display:block;padding:9px 12px 12px}
+  #quoteExport .qe-end>div{margin-top:8px}
+  #quoteExport .qe-end button{flex:1;min-height:42px;padding-inline:4px}
+  #quoteExport:not(.qe-show) #emailPDF{display:none}
+  #qeMail select{font-size:16px}
+  #exportError{padding:8px 12px}
+}
+@media(max-width:420px){
+  #exportFields .qe-grid:not(.qe-item){grid-template-columns:minmax(0,1fr)}
+  #quoteExport .qe-tools{gap:8px}
+}
+@media print{#quoteExport{display:none!important}}

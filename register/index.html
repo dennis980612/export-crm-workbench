@@ -1,0 +1,157 @@
+<link rel="stylesheet" href="/register-assets/style.css">
+<section class="register">
+  <div class="top row">
+    <div class="row"><h2>客户登记表</h2><button id="openOCR" aria-pressed="false" aria-controls="ocrPanel" disabled>附件 OCR <b></b></button><a id="cloud" href="/cloud-mail">云端邮箱 →</a></div>
+    <div class="row actions">
+      <button id="readDocument">识别文件</button>
+      <button id="threads" aria-expanded="false" aria-controls="threadPanel">按需求查看</button>
+      <button id="trashToggle" aria-expanded="false" aria-controls="trashPanel" disabled>回收站</button>
+      <button id="refresh" hidden>刷新</button><button id="export" disabled>导出筛选结果</button><button id="scan" class="primary" disabled>继续识别</button>
+    </div>
+  </div>
+  <noscript>请先启用 JavaScript。</noscript>
+  <div class="row" id="progress">
+    <strong id="process">正在读取登记表…</strong>
+    <progress id="meter" max="1" aria-label="邮件识别进度"></progress>
+    <span id="totals"></span><span id="issues" hidden></span>
+    <button id="openIssues" class="link" hidden>查看需复核记录</button>
+  </div>
+  <p class="notice" id="status" role="status" hidden></p>
+  <section id="trashPanel" hidden>
+    <h3>线索回收站</h3>
+    <p>这里只移除了登记表中的线索。邮箱原件和正式 CRM 记录仍保留，恢复后可重新查看邮件依据。</p>
+    <div id="trashList"></div>
+  </section>
+  <section id="threadPanel" hidden>
+    <div class="section-title row"><h3>公司与需求</h3><input id="threadQuery" type="search" aria-label="筛选需求" placeholder="公司、邮箱、型号或主题"></div>
+    <p id="threadStats" role="status"></p>
+    <p>同一 CRM 询盘下的往来合并展示。未关联的邮件讨论单独列出，抄送标注仅供核对。</p>
+    <div id="threadList"></div>
+    <button id="moreThreads" hidden>显示更多需求</button>
+  </section>
+  <section id="ledger" hidden>
+    <div id="tabs" aria-label="查看范围" class="row">
+      <button data-tab="leads" aria-pressed="true">线索与客户 <b></b></button>
+      <button data-tab="late">已逾期 <b></b></button>
+      <button data-tab="today">今日跟进 <b></b></button>
+      <button data-tab="review">待核对 <b></b></button>
+      <button data-tab="crm">已匹配 CRM <b></b></button>
+      <button data-tab="other">非客户 <b></b></button>
+    </div>
+    <section id="ocrPanel" hidden aria-label="附件 OCR">
+      <div id="ocrFilters" class="row" role="group" aria-label="按附件识别状态筛选">
+        <button data-ocr="total">全部 <b></b></button>
+        <button data-ocr="read">已读取 <b></b></button>
+        <button data-ocr="review">需核对 <b></b></button>
+        <button data-ocr="pending">进行中 <b></b></button>
+        <button data-ocr="paused">等额度恢复 <b></b></button>
+        <button data-ocr="skipped">已跳过 <b></b></button>
+      </div>
+      <div class="row"><small id="ocrHint"></small><a id="modelSettings" href="/models">模型管理与免费额度 →</a></div>
+    </section>
+    <div id="filters" class="row">
+      <input id="query" type="search" autocomplete="off" spellcheck="false" aria-label="搜索客户" placeholder="搜索公司、联系人、邮箱或产品">
+      <select id="stage" aria-label="按阶段筛选"><option value="">全部阶段</option></select>
+      <select id="intent" aria-label="按意向筛选"><option value="">全部意向</option><option value="高">高意向</option><option value="中">中意向</option><option value="待核对">意向待核对</option></select>
+      <select id="grade" aria-label="按等级筛选"><option value="">全部等级</option></select>
+      <button id="reset" class="link" hidden>清除筛选</button>
+      <span id="count" role="status"></span>
+    </div>
+    <table aria-label="客户登记明细">
+      <thead><tr><th>公司 / 联系人</th><th>进展 / 意向</th><th>需求与报价</th><th>下次跟进</th><th>最近往来</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="empty" hidden>
+      <h2 id="emptyTitle"></h2>
+      <p id="emptyHint"></p>
+      <a id="connect" href="/mail-setup" class="primary">接入询盘邮箱</a>
+      <a id="openMail" href="/cloud-mail">查看云端邮箱 →</a>
+      <button id="all">查看全部线索</button>
+    </div>
+    <div id="pages" class="row" hidden>
+      <button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button>
+    </div>
+  </section>
+  <footer>多人公司可展开查看。联系人按往来地址保留，导出筛选结果仍逐人列出。成交按关联的 CRM 询盘去重。跟进日期按北京时间计算，登记和识别均不会发信。</footer>
+</section>
+
+<dialog id="documentDialog" aria-labelledby="documentTitle">
+  <div class="row dialog-head">
+    <div><small id="documentBrand"></small><h2 id="documentTitle">识别文件</h2></div>
+    <button type="button" id="closeDocument">关闭</button>
+  </div>
+  <div class="document-body">
+    <label>文件用途<select id="documentType"><option value="card">客户名片</option><option value="drawing">工程图纸</option><option value="supplier">供应商报价</option></select></label>
+    <label>选择文件<input type="file" id="documentFile" accept=".pdf,.jpeg,.jpg,.png,.webp,.csv,.xls,.xlsx"></label>
+    <small id="sheetGuide" hidden>供应商表格支持 XLSX、XLS、CSV，最多 1 MiB，仅解析可见文本，不调用模型。请标明型号、数量、单位、单价及币种。最多展示 32 项，阶梯价按档试算。</small>
+    <p>支持 PDF、PNG、JPEG 和静态 WebP，单件不超过 4 MiB。请先遮盖账号、付款及其他无关资料。确认识别后由 Cloudflare 处理，使用共享额度。手动识别不保存原文件，关闭后清除本次预览。</p>
+    <div class="row"><button type="button" id="extractDocument" class="primary">确认识别</button>
+      <a id="extractSettings" href="/models">查看额度 →</a></div>
+    <div id="documentStatus" role="status"></div>
+    <div id="documentResult"></div>
+  </div>
+</dialog>
+<dialog id="detail" aria-labelledby="heading">
+  <div class="row dialog-head">
+    <div><small id="context"></small><h2 id="heading">核对客户</h2></div>
+    <button id="trashDetail" class="link remove-link" type="button">删除线索</button>
+    <button id="close">关闭</button>
+  </div>
+  <div id="detailStatus" class="notice" role="alert" hidden></div>
+  <form id="form" autocomplete="off">
+    <div class="columns">
+      <section>
+        <div class="row section-title"><h3>客户资料</h3><span class="tag" id="source"></span><button type="button" id="jump" class="link">查看邮件依据 ↓</button></div>
+        <fieldset id="fields">
+          <label>联系人<input name="name" maxlength="255" placeholder="未识别，请核对"></label>
+          <label>公司<input name="company" maxlength="255"></label>
+          <label class="wide">邮箱<input type="email" name="email" spellcheck="false" maxlength="255"></label>
+          <label>国家 / 地区<input name="country" maxlength="100"></label>
+          <label>官网<input name="website" maxlength="300"></label>
+          <label>电话<input name="phone" maxlength="100"></label>
+          <label>WhatsApp<input name="whatsapp" maxlength="100"></label>
+          <label>跟进阶段<select name="stage"></select></label>
+          <label>客户等级<select name="grade"></select></label>
+          <label class="wide">产品 / 型号<input name="product" maxlength="255"></label>
+          <label>数量及单位<input name="quantity" maxlength="255"></label>
+          <label>单价及币种<input name="price" maxlength="255" placeholder="待核对"></label>
+          <label class="wide">下一步<textarea name="next" rows="2" maxlength="500"></textarea></label>
+          <label class="wide">下次跟进日期（北京时间）<input type="date" name="due"></label>
+        </fieldset>
+        <p id="advice"></p>
+      </section>
+      <section id="evidence" tabindex="-1">
+        <h3>需求与往来摘要</h3>
+        <p id="recap"></p>
+        <dl id="facts"></dl>
+        <div class="row section-title"><h3>近期邮件依据</h3><button type="button" id="onlyOCR" class="link" aria-pressed="false" aria-controls="history" hidden>只看附件 OCR</button><small id="eventCount"></small></div>
+        <small id="ocrAdvice" hidden>数量、单价和币种请对照原件逐行核实。识别结果不会自动生成报价或计入利润。</small>
+        <div id="history"></div>
+      </section>
+    </div>
+    <div class="row dialog-actions">
+      <button id="save" type="submit">仅保存登记表</button>
+      <a id="customer" class="primary" hidden>打开 CRM 客户</a>
+      <button type="button" id="joinExisting" hidden>关联已有询盘</button>
+      <button type="button" class="primary" id="makeDeal" hidden>新建询盘</button>
+      <button id="create" type="button" class="primary">核对并建档</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="check" aria-labelledby="checkTitle">
+  <h2 id="checkTitle">确认新增 CRM 客户？</h2>
+  <dl id="identity"></dl>
+  <p>请核对品牌、联系人和邮箱。登记表单独保存在云端。确认后，新客户档案会写入当前品牌的云端 CRM。不会覆盖已有档案或发送邮件。</p>
+  <div class="row"><button id="back" autofocus>返回核对</button><button class="primary" id="confirm">确认新增客户</button></div>
+</dialog>
+<dialog id="trashConfirm" aria-labelledby="trashHeading" aria-describedby="trashInfo">
+  <h2 id="trashHeading">移到回收站？</h2>
+  <strong id="trashName"></strong>
+  <p id="trashInfo"></p>
+  <p>可在回收站恢复。邮箱原件、客户档案和正式询盘不变。后续新邮件仍会识别。</p>
+  <p id="trashProblem" role="alert" hidden></p>
+  <div class="row">
+    <button id="trashCancel" autofocus>取消</button>
+    <button id="trashSubmit">移到回收站</button>
+  </div>
+</dialog>

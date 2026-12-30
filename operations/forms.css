@@ -1,0 +1,32 @@
+#opForm{width:min(536px,94%);max-height:92dvh;overflow-wrap:anywhere;padding:0;scroll-padding-bottom:86px}
+#opForm form{padding:22px 24px 0}
+#opForm .op-source{color:var(--muted);margin:5px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#opForm .op-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}
+#opForm .op-wide{grid-column:1/-1}
+#opForm label{margin:0}
+#opForm :is(input,textarea,select){width:100%;min-width:0;max-width:100%}
+#opForm select{min-height:39px}
+#opForm textarea{min-height:60px}
+#opForm input[readonly]{background:var(--soft);color:var(--muted)}
+#opForm .op-check{display:flex;align-items:flex-start;gap:9px;font-weight:500;cursor:pointer}
+#opForm .op-check input{flex:none;margin:2px 0 0;width:16px;height:16px;min-height:0;padding:0;accent-color:var(--ink)}
+#opForm .op-check:has(:disabled){color:var(--muted);cursor:default}
+#opForm small{font-size:12px;margin-top:-8px}
+#opForm .op-preview{background:var(--soft);color:var(--ink);padding:7px 11px;font-weight:600;border-radius:5px;font-size:13px}
+#opForm .op-actions{position:sticky;bottom:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;background:var(--paper);border-top:1px solid var(--line);padding:14px 0 18px;margin-top:18px}
+#opForm .op-remove{background:#a63218;border-color:#a63218;color:white}
+#opForm .op-remove:hover{background:#892513;color:white}
+#opForm #opError{flex-basis:100%;margin:0}
+#opForm #opError:empty{display:none}
+@media(max-width:520px){
+  #opForm form{padding:17px 15px 0}
+  #opForm .op-fields{gap:10px}
+  #opForm small{margin-top:-5px}
+  #opForm :is(input,textarea,select){font-size:16px;padding-inline:7px}
+  #opForm select{min-height:42px}
+  #opForm .op-actions{padding:10px 0 14px}
+  #opForm .op-actions button{min-height:42px;flex:auto;font-size:14px}
+}
+@media(max-width:374px){
+  #opForm .op-fields{grid-template-columns:minmax(0,1fr)}
+}

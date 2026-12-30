@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>云端邮箱 · Export CRM</title>
+  <link rel="stylesheet" href="/cloud-mail-assets/style.css">
+  <link rel="stylesheet" href="/cloud-mail-assets/compose.css">
+  <link rel="stylesheet" href="/cloud-mail-assets/pdf-view.css">
+  <script defer src="/cloud-mail-assets/compose.js"></script>
+  <script defer src="/cloud-mail-assets/app.js"></script>
+</head>
+<body>
+<main>
+  <div class="row title">
+    <div><small>私有工作台 · 云端只读同步</small><h1 id="title">云端邮箱</h1></div>
+    <label class="row">所属品牌<select id="site" disabled><option value="orbit">Orbit</option><option value="meadow">Meadow</option></select></label>
+  </div>
+  <noscript>请启用 JavaScript 后重新打开工作台。</noscript>
+  <div id="notice" class="row" role="status"><span id="status">正在读取云端连接…</span><button id="retry" hidden>重新加载</button></div>
+  <section id="setup" class="columns" hidden>
+    <article>
+      <div class="tabs">
+        <button id="add" aria-pressed="true">添加邮箱</button>
+        <button id="replace" aria-pressed="false">更换授权码</button>
+      </div>
+      <p id="noBox" hidden>这个品牌尚未接入云端邮箱。请先点「添加邮箱」接入。</p>
+      <form id="form" method="post" autocomplete="off">
+        <fieldset id="fields" disabled>
+          <label id="emailLabel">邮箱地址<input id="address" type="email" maxlength="254" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sales@example.com" required></label>
+          <label id="existingLabel" hidden>已接入的云端邮箱<select id="existing" disabled></select></label>
+          <div class="pair">
+            <label>服务商<select id="provider"><option value="tencent">腾讯企业邮</option><option value="aliyun">阿里企业邮</option><option value="gmail">Gmail</option></select></label>
+            <label>邮箱用途<select id="purpose"><option value="mixed">混合用途</option><option value="editor">外链 · 编辑</option><option value="customer">询盘 · 客户</option><option value="prospect">客户开发</option></select></label>
+          </div>
+          <small>仅「询盘 · 客户」会在首次同步后只读分析正文、签名和报价附件，生成待核对登记表。不发信，不自动写入 CRM。</small>
+          <div class="row secret"><label for="secret">第三方密码 / 客户端授权码</label><a href="#providerTitle">如何获取？</a></div>
+          <input id="secret" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256" required placeholder="粘贴新生成的应用专用密码">
+          <small>请在自己的可信设备上填写，勿输入邮箱登录密码或工作台验证码。请勿让浏览器保存授权码。</small>
+          <p id="error" role="alert" hidden></p>
+          <button class="primary" id="submit" type="submit">验证并接入云端</button>
+        </fieldset>
+      </form>
+    </article>
+    <aside>
+      <h2 id="providerTitle" tabindex="-1">获取授权码</h2>
+      <ol><li id="step1"></li><li id="step2"></li><li>复制新生成的专用密码，回到本页粘贴并验证。</li></ol>
+      <a id="providerLink" target="_blank" rel="noopener noreferrer"></a>
+      <hr>
+      <h2>授权码存在哪里？</h2>
+      <p>验证后在私有云端加密保存。同步只读。写信和回复须单独预览并确认，批量开发信仍限客户开发专用邮箱。</p>
+      <p>首次同步分批读取近 365 天的邮件头。询盘邮箱另行读取正文和报价附件，只保留提取字段和短证据，不保存原件或改变已读状态。暂停同步也会暂停识别。</p>
+    </aside>
+  </section>
+  <section id="empty" hidden>
+    <h2>尚未接入云端邮箱</h2>
+    <p>可从私人设备接入这个品牌的邮箱。原电脑关机时，云端仍能更新邮件索引。</p>
+    <a id="emptyAdd" class="primary" href="/mail-setup">＋ 添加云端邮箱</a>
+  </section>
+  <section id="reader" hidden>
+    <div class="row controls">
+      <div class="row select-box"><select id="box" aria-label="选择云端邮箱"></select><a id="another" href="/mail-setup">＋ 添加邮箱</a></div>
+      <div class="row tools"><a id="storageLink" href="/storage">存储管理</a><button id="refresh">刷新列表</button><button class="primary" id="sync">首次同步</button></div>
+    </div>
+    <div id="connection" class="row">
+      <span id="syncState"></span>
+      <div class="row"><a id="rotate" href="/mail-setup">更换授权码</a><button id="toggle" class="link">暂停同步</button><button id="remove" class="link danger">移除连接</button></div>
+    </div>
+    <p id="issue" role="alert" hidden></p>
+    <div id="composeBar"></div>
+    <div class="row toolbar">
+      <div class="tabs"><button id="inbox" aria-pressed="true">收件箱</button><button id="sent" aria-pressed="false">已发送</button></div>
+      <input type="search" id="search" placeholder="搜索主题或地址" autocomplete="off" aria-label="按主题或地址搜索已同步邮件" maxlength="128">
+    </div>
+    <p id="count" role="status"></p>
+    <div id="letters"></div>
+    <button id="more" hidden>加载更多</button>
+    <footer>询盘邮箱约每 5 分钟检查一次，其他邮箱约每 15 分钟检查一次。展开邮件只读获取正文和附件，不改变已读状态。PDF 可在浏览器内预览和识别。单个附件不超过 8 MiB、每封最多 24 个。整封邮件编码后超出 12 MiB 时仅显示已完整读取的部分，请在原邮箱核对。发送结果见「发件记录」，「已发送」显示邮箱服务商留存的邮件。</footer>
+  </section>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">移除云端连接？</h2><strong id="removeAccount"></strong>
+  <p>请先取消定时邮件。移除将删除此邮箱的云端授权码、邮件索引、草稿、签名、发件记录和客户识别记录。请先另存需要保留的资料。已确认的 CRM 档案、原邮箱和已存附件不受影响。</p>
+  <div class="row"><button id="cancel" autofocus>取消</button><button id="confirmRemove" class="danger">确认移除</button></div>
+</dialog>
+</body>
+</html>

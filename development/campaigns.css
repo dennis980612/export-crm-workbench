@@ -1,0 +1,87 @@
+.compose{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(22px,4vw,54px);border-top:1px solid var(--line);padding-top:22px;align-items:start}
+#editor,.proof,.compose fieldset{min-width:0;margin:0;border:0;padding:0}
+.compose label{font-weight:550;font-size:13px}
+.compose :is(input:not([type=checkbox]),select,textarea){width:100%;margin-top:6px;display:block}
+.compose textarea{resize:vertical;line-height:1.6;min-height:84px;padding:10px}
+.compose h2,.records h2{font-size:17px}
+.hint,.batch small,#slot{font-size:12px;color:var(--muted);margin-top:6px}
+.top{margin-top:20px}
+.check{display:flex;align-items:flex-start;gap:8px;margin-top:16px;cursor:pointer}
+.check input{min-height:0;width:15px;height:15px;margin:3px 0 0;flex:none;accent-color:var(--primary)}
+#followFields{padding:12px 0 0 23px}
+#followDays{width:110px}
+.schedule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:12px}
+.schedule-grid label{min-width:0}
+.schedule-grid .hint{grid-column:1/-1;margin:0}
+.interval-range>div{display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--muted)}
+.interval-range input{min-width:0;flex:1}
+#preview,#schedule{margin-top:15px}
+.proof{background:var(--soft);padding:22px 24px;border-radius:5px;overflow-wrap:anywhere}
+#summary{color:var(--text);font-size:13px;margin-top:7px;white-space:pre-line}
+#summary.error{color:var(--accent)}
+#proof{margin-top:14px}
+#proof select{min-width:0;max-width:100%;text-overflow:ellipsis}
+#recipientInfo{margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+#recipientInfo strong{color:var(--ink);user-select:all}
+#previewDays{display:block;margin-bottom:12px}
+.sample-nav{margin-top:10px;gap:6px}
+.sample-nav #slot{margin:0;color:var(--text)}
+.sample-nav .tools{gap:6px}
+.sample-nav button{min-height:30px;padding:4px 8px}
+.letter{border:1px solid var(--line);background:white;padding:16px 18px;margin:15px 0;border-radius:4px}
+.letter h3{font-size:15px}
+.letter p{white-space:pre-wrap;font-size:13px;margin-top:9px}
+#excluded{font-size:13px;color:var(--accent);margin-top:8px}
+#issues{color:var(--text);max-height:185px;overflow:auto;margin:6px 0 0;padding-left:24px}
+.records{margin:35px 0 0;border-top:1px solid var(--ink);padding-top:17px}
+#queue{margin-top:14px;scroll-margin-top:160px}
+.review-tools{margin-top:12px}
+#queueFind{width:240px}
+.target .btn{font-size:12px;min-height:30px;padding:4px 9px;justify-self:end}
+#queue>p{padding:16px;background:var(--soft);font-size:13px;color:var(--muted)}
+.batch{border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}
+.batch small{display:block}
+.batch summary{font-size:13px;margin-top:10px;color:var(--green)}
+summary{cursor:pointer}
+.targets{position:relative;max-height:320px;overflow:auto}
+.load-more{margin-top:10px}
+.target{display:grid;grid-template-columns:minmax(145px,1fr) 50px 190px 78px minmax(118px,1fr) 85px;gap:12px;font-size:13px;border-top:1px solid var(--line);padding:9px 0;align-items:center}
+.stops{margin-top:12px;color:var(--muted);font-size:13px}
+#stops{max-height:180px;overflow:auto;line-height:1.9;overflow-wrap:anywhere}
+#planPreview{background:var(--soft);margin:12px 0;max-height:42dvh;padding:12px 16px;overflow:auto;overflow-wrap:anywhere}
+#planMessages p{white-space:pre-wrap;margin-bottom:10px}
+#planMessages h3{font-size:14px}
+#planPeople{padding-left:24px;font-size:13px}
+#activate{margin-top:16px}
+#feedback{margin-top:12px;color:var(--green);font-size:13px}
+#feedback.error{color:var(--accent)}
+#templatePreview{max-height:32dvh;overflow:auto;overflow-wrap:anywhere;padding:12px 15px;margin-top:16px;background:var(--soft)}
+#templatePreview h3{font-size:14px;margin-top:4px}
+#templatePreview p{margin:5px 0 12px;white-space:pre-wrap}
+#library .tools{justify-content:flex-end}
+#deleteTemplate{color:var(--accent);margin-right:auto}
+#templateNote{color:var(--green)}
+#templateNote.error{color:var(--accent)}
+@media(max-width:480px){
+  .review-tools .tools #queueFind{flex-basis:100%}
+  .review-tools #queueView,.review-tools #queueRound{flex:1}
+  .sample-nav .tools{width:100%}
+  .sample-nav button{flex:1}
+  #library{padding:16px}
+  #library .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #library .tools #saveTemplate.primary{grid-column:1/-1}
+}
+@media(min-width:861px) and (max-width:1000px){.schedule-grid input{padding-inline:5px}}
+@media(max-width:860px){
+  .compose{grid-template-columns:1fr}.proof{padding:18px}
+  .targets:has(.target:only-child){max-height:none}
+  .target{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+  .target span:nth-child(5){grid-column:1/-1}
+  .target .btn{grid-column:2}
+  #queueFind{max-width:100%;min-width:130px;flex:1}.review-tools .tools{width:100%}
+  .heading h1{font-size:21px}.heading>.tools{gap:7px}
+}
+@media(max-width:480px){
+  .schedule-grid{gap:10px}.schedule-grid input{padding-inline:4px}
+  .schedule-grid .interval-range,.schedule-grid label:has(#intervalMode),.schedule-grid label:nth-last-child(-n+2){grid-column:1/-1}
+}

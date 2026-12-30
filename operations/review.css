@@ -1,0 +1,27 @@
+#opReview{width:min(668px,94%);padding:21px 24px 0;overflow-wrap:anywhere;scroll-padding-bottom:85px}
+#opReview .between{gap:8px}
+#opReview .between:nth-of-type(2){border-block:1px solid var(--line);padding-block:10px;margin-block:15px}
+#opReviewStatus{margin:0}
+#opReview .review-warnings p{color:#8d401d;background:#fff5eb;padding:7px 10px;border-radius:6px}
+#opReview h3{font-size:15px;margin:18px 0 3px}
+#opReview h3+p{margin-top:0}
+#opReview .review-row{display:flex;align-items:baseline;gap:10px;padding:12px 10px;border:1px solid var(--line);border-radius:8px;margin-top:9px;font-size:13px;font-weight:400}
+#opReview .review-row>div{min-width:0;flex:1}
+#opReview .review-row>div>*{display:block}
+#opReview .review-row b{font-family:var(--nums);font-size:15px;max-width:40%;text-align:right}
+#opReview .review-row span{margin:2px 0}
+#opReview .review-row small{font-size:12px}
+#opReview label.review-row{cursor:pointer}
+#opReview label.review-row:has(:checked){border-color:var(--green);background:#f0f8f4}
+#opReview .review-row input{width:16px;height:16px;min-height:0;flex:none;accent-color:var(--green);margin:2px 0;align-self:flex-start}
+#opReview .review-actions{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:8px;background:var(--paper);border-top:1px solid var(--line);padding:14px 0 18px;margin-top:18px}
+#opForm .op-receipt{min-width:0;padding:13px 12px;border-radius:7px;border:1px solid var(--line);background:var(--soft);margin:0}
+#opForm .op-receipt>small{margin:0}
+@media(max-width:520px){
+  #opReview{padding:15px 14px 0}
+  #opReview h2{font-size:17px}
+  #opReview .review-row{gap:5px 8px;flex-wrap:wrap}
+  #opReview .review-row b{max-width:100%;width:100%}
+  #opReview button{min-height:40px}
+  #opReview .review-actions{padding:10px 0 14px}
+}

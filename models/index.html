@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>模型管理 · Export CRM</title>
+  <link rel="stylesheet" href="/model-assets/style.css">
+  <script defer src="/model-assets/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <div class="page-top">
+    <div class="head">
+      <h1>模型管理</h1>
+      <span id="stamp"></span>
+      <button id="refresh" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-3l-2 3m0-6v6h6m-6 4a8 8 0 0 0 14 3l2-3m0 6v-6h-6"/></svg>刷新
+      </button>
+    </div>
+    <p>管理所有品牌的附件识别与文字模型。免费额度每天北京时间 08:00 重置。</p>
+  </div>
+  <noscript>请启用 JavaScript 后重新打开工作台。</noscript>
+  <p id="notice" role="status" aria-live="polite">正在读取模型与用量…</p>
+  <div id="content" hidden>
+    <p id="safety" role="status"></p>
+    <div class="panels">
+      <section class="quota" aria-labelledby="quota-heading">
+        <div class="head">
+          <h2 id="quota-heading">今日免费额度</h2>
+          <small id="source">工作台估算</small>
+        </div>
+        <div class="stat"><b id="used"></b><span id="maximum"></span><strong id="percent"></strong></div>
+        <div class="meter" id="meter" role="meter" aria-label="工作台预计已用额度" aria-valuemin="0">
+          <span id="consumed"></span><span id="held"></span><i id="capMark"></i>
+        </div>
+        <div class="scale"><span>0</span><span id="capLabel"></span><span id="limitLabel"></span></div>
+        <dl>
+          <div><dt>预计剩余额度</dt><dd id="remaining"></dd></div>
+          <div id="deskUsage" hidden><dt>工作台已用（估算）</dt><dd id="deskUsed"></dd></div>
+          <div><dt>距 95% 保护线（估算）</dt><dd id="headroom"></dd></div>
+          <div><dt>已预留额度</dt><dd id="reserved"></dd></div>
+        </dl>
+        <p class="scope"><span id="scope"></span> <a href="https://dash.cloudflare.com/?to=/:account/ai/workers-ai" target="_blank" rel="noopener noreferrer">查看账号总用量 ↗</a></p>
+      </section>
+      <section class="history" aria-labelledby="history-heading">
+        <div class="head">
+          <h2 id="history-heading">每日用量 <small id="unit">Neurons</small></h2>
+          <select id="chartScope" aria-label="用量来源" hidden>
+            <option value="desk">工作台估算</option>
+            <option value="account">账号总量</option>
+          </select>
+          <div class="segment" role="group" aria-label="统计天数">
+            <button data-period="7" aria-pressed="true">7 天</button>
+            <button data-period="30" aria-pressed="false">30 天</button>
+          </div>
+        </div>
+        <div class="plot">
+          <div class="axis" aria-hidden="true"><span id="axisTop"></span><span id="axisMid"></span><span>0</span></div>
+          <div id="columns" role="group" aria-label="选择用量日期，可用左右方向键切换"></div>
+        </div>
+        <div id="details" aria-live="polite">
+          <div class="head">
+            <button id="prev" aria-label="前一天">‹</button>
+            <h3 id="selectedDate"></h3>
+            <button id="next" aria-label="后一天">›</button>
+            <b id="daily"></b>
+          </div>
+          <p id="dayNotice" hidden></p>
+          <div id="breakdown"></div>
+        </div>
+      </section>
+    </div>
+    <section class="engines" aria-labelledby="engine-heading">
+      <div class="head">
+        <h2 id="engine-heading">附件识别模型</h2>
+        <span id="state"></span>
+        <button id="pause" disabled>暂停识别</button>
+      </div>
+      <p id="explanation"></p>
+      <div id="list"></div>
+    </section>
+    <section class="engines" aria-labelledby="chat-heading">
+      <div class="head">
+        <h2 id="chat-heading">文字模型</h2>
+        <span id="chatState"></span>
+        <button id="chatPause" disabled>暂停文字调用</button>
+      </div>
+      <p id="chatExplanation"></p>
+      <div id="chatList"></div>
+      <p class="scope"><span id="rateDate"></span> 所有模型共享免费额度。价格和可用性可能变化，系统不会自行切换模型。<a href="https://developers.cloudflare.com/workers-ai/platform/pricing/" target="_blank" rel="noopener noreferrer">查看官方价格 ↗</a></p>
+    </section>
+    <details class="help">
+      <summary>额度如何计算？</summary>
+      <p>工作台用量按模型当时的换算率估算，包含预留。预留用于在途请求或尚未取得用量回执的调用。历史数据未记录的日期显示为「无记录」。</p>
+      <p>每日免费额度 10,000 Neurons，其中 95%（9,500 Neurons）为工作台保护线。自动 OCR、手动上传识别、AI 助手、邮件文字处理和模型测试共享此限额。每次调用前按请求上限预留，剩余额度不足时会提前拒绝该次请求。</p>
+      <p>达到保护线或暂时无法核实账号用量时，工作台停止新的云端 AI 请求。已提交的请求仍可能完成。保护线不限制账号里的其他应用，实际费用以 Cloudflare 为准。</p>
+    </details>
+  </div>
+</main>
+<dialog id="confirm" aria-labelledby="question" aria-describedby="effect">
+  <form method="dialog">
+    <h2 id="question"></h2>
+    <p id="effect"></p>
+    <div><button value="cancel" autofocus>取消</button><button value="ok" id="accept" class="primary"></button></div>
+  </form>
+</dialog>
+</body>
+</html>

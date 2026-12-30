@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export CRM 离线恢复</title>
+<style>body{max-width:640px;font:16px/1.7 system-ui;margin:8vh auto;padding:20px;color:#202126}label,input{display:block;margin:14px 0}button{border:0;background:#202126;color:#fff;padding:11px 18px;border-radius:8px;font-size:16px}#msg{color:#9e360e}</style>
+<h1>Export CRM 离线恢复</h1>
+<p>请在可信私人设备使用。本工具不联网、不上传文件、不覆盖现有数据库。解密后文件含业务资料，请妥善保管。</p>
+<label>加密备份（历史 ZIP 请先解压）<input type="file" id="dataFile" accept=".tdb,.tdc"></label>
+<label>独立保存的恢复密钥<input type="file" id="keyFile" accept=".tdkey"></label>
+<button id="go">验证并另存为新文件</button><p role="status" id="msg"></p>
+<p>原机备份生成 SQLite 文件。云端备份生成供新空库导入的 SQL。恢复发送计划时将强制取消启用状态；重新授权和核对前不要启用自动发送。云端服务密钥仍须单独保管或重新授权。</p>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const decode=data=>new TextDecoder().decode(data);
+const quote=n=>'"'+n.replaceAll('"','""')+'"';
+function literal(value){
+  if(value===null)return 'NULL';
+  if(typeof value==='number'&&Number.isFinite(value))return String(value);
+  if(typeof value==='string')return "'"+value.replaceAll("'","''").replaceAll('\0',"'||char(0)||'")+"'";
+  if(Array.isArray(value)&&value.every(n=>Number.isInteger(n)&&n>=0&&n<=255))
+    return "X'"+value.map(n=>n.toString(16).padStart(2,'0')).join('')+"'";
+  throw Error();
+}
+function toSQL(data){
+  if(data.format!==1||!['DB','CMS','CRM','MAIL_DB'].includes(data.name))throw Error();
+  const sql=['PRAGMA defer_foreign_keys=ON;'];
+  const tables=data.schema.filter(t=>t.type==='table');
+  for(const t of tables)sql.push(t.sql+';');
+  const pending=new Map(tables.map(t=>[t.name,t]));
+  while(pending.size){
+    const t=[...pending.values()].find(t=>![...t.sql.matchAll(/REFERENCES\s+["`]?([a-zA-Z0-9_]+)/gi)].some(m=>pending.has(m[1])));
+    if(!t)throw Error();
+    pending.delete(t.name);
+    if(t.name==='dev_previews')continue;
+    for(const row of data.tables[t.name]){
+      if(t.name==='dev_campaigns'){row.approved=0;row.follow_approved=0;if(['active','paused','pending'].includes(row.state))row.state='archived';}
+      if('lease' in row)row.lease='';
+      if('held_until' in row)row.held_until=0;
+      if(t.name==='content'){row.approval=null;row.expires=null;}
+      sql.push('INSERT INTO '+quote(t.name)+'('+Object.keys(row).map(quote).join(',')+') VALUES('+Object.values(row).map(literal).join(',')+');');
+    }
+  }
+  for(const t of data.schema)if(t.type!=='table')sql.push(t.sql+';');
+  return sql.join('\n');
+}
+$('go').onclick=async()=>{
+  const status=$('msg'),input=$('dataFile').files[0],secret=$('keyFile').files[0];
+  if(!input||!secret){status.textContent='请选择备份和密钥。';return;}
+  $('go').disabled=true;status.textContent='正在校验…';
+  try{
+    const keyBytes=new Uint8Array(await secret.arrayBuffer()),raw=new Uint8Array(await input.arrayBuffer());
+    if(keyBytes.length!==40||decode(keyBytes.slice(0,8))!=='TDKEY01\n')throw Error();
+    const legacy=decode(raw.slice(0,8))==='TDESK01\n',n=legacy?8:9;
+    if(!legacy&&decode(raw.slice(0,n))!=='TDCLOUD1\n')throw Error();
+    const key=await crypto.subtle.importKey('raw',keyBytes.slice(8),'AES-GCM',false,['decrypt']);
+    keyBytes.fill(0);
+    const compressed=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(n,n+12),additionalData:raw.slice(0,n)},key,raw.slice(n+12));
+    const clear=new Response(new Response(compressed).body.pipeThrough(new DecompressionStream(legacy?'deflate':'gzip')));
+    let output,filename;
+    if(legacy){
+      output=await clear.arrayBuffer();
+      if(decode(output.slice(0,16))!=='SQLite format 3\0')throw Error();
+      filename='ExportCRM-recovered.sqlite3';
+    }else{
+      const data=await clear.json();
+      output=toSQL(data);filename='ExportCRM-'+data.name+'-restore.sql';
+    }
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([output],{type:'application/octet-stream'}));
+    link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+    status.textContent='已通过加密校验。请检查下载文件 '+filename+'。';
+  }catch{status.textContent='解密失败。请核对密钥、备份和浏览器是否支持离线解密。';}
+  finally{$('go').disabled=false;$('keyFile').value='';}
+};
+</script></html>

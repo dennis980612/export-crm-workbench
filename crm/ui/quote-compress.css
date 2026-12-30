@@ -1,0 +1,37 @@
+#quotePrepare{box-sizing:border-box;width:min(920px,calc(100vw - 32px));max-height:94dvh;padding:20px 22px;border:1px solid var(--line);border-radius:14px;overflow:auto;background:white;color:#1b222c}
+#quotePrepare::backdrop{background:rgba(21,31,40,.38)}
+#quotePrepare h2{font-size:18px;margin:0}
+.qp-controls,.qp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.qp-controls{margin:12px 0 16px}
+.qp-controls label{display:flex;gap:10px;align-items:center;font-size:13px}
+#qpMode{width:auto;max-width:100%;font-size:14px}
+#qpTotal{font-size:14px;color:var(--green);font-variant-numeric:tabular-nums;font-weight:600}
+#qpTotal.qp-error{color:#a33a1b}
+.qp-layout{display:grid;grid-template-columns:minmax(155px,1fr) minmax(0,2.8fr);gap:14px}
+#qpRows{overflow-y:auto;max-height:56vh}
+#quotePrepare .qp-item{display:grid;gap:5px;text-align:left;width:100%;max-width:100%;min-height:58px;border:1px solid transparent;color:inherit;border-radius:8px;background:#f7f8fa;padding:9px 11px;margin-bottom:6px}
+#quotePrepare .qp-item[aria-pressed=true]{border-color:var(--green);background:#edf7f3}
+.qp-item strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px}
+.qp-item small{line-height:1.35;color:var(--muted);font-variant-numeric:tabular-nums}
+.qp-view{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#qpFile,#qpZoom{font-size:13px}
+#qpPaper{height:clamp(180px,50dvh,580px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);background:#f3f4f6;border-radius:8px}
+#qpImg{display:block;cursor:zoom-in;object-fit:contain;margin:auto;width:100%;height:100%}
+#qpImg:not([src]){display:none}
+#qpPaper.qp-zoom #qpImg{cursor:zoom-out;max-width:none;max-height:none;width:auto;height:auto}
+.qp-foot{padding-top:15px}
+#qpTip{min-width:0;flex:1 1 185px;line-height:1.6;color:var(--muted);font-size:13px}
+@media(max-width:660px){
+  #quotePrepare{width:calc(100vw - 14px);padding:13px}
+  .qp-layout{display:block}
+  .qp-controls{margin:10px 0;gap:7px}
+  #qpRows{display:flex;gap:6px;overflow-x:auto}
+  #quotePrepare .qp-item{min-width:150px;width:150px;flex-shrink:0}
+  .qp-view{margin-top:6px}
+  #qpPaper{height:clamp(140px,34dvh,320px)}
+  .qp-foot{gap:7px;padding-top:8px}
+  #qpTip{font-size:12px}
+  .qp-controls label{min-width:0}
+  #qpMode{min-width:0;flex:1}
+}
+@media print{#quotePrepare{display:none!important}}

@@ -1,0 +1,143 @@
+@media screen {
+  .page-crm main,.page-crm dialog {
+    --ink:#202126;--primary:#202126;--text:#383b44;--muted:#666a74;--soft:#f7f7f8;--line:#e7e8eb;
+    --accent:#b43e13;--green:#15734e;--active:#fff2eb;--orange:#ea541e;--control:#dbdde2;
+    color:var(--ink);font-variant-numeric:tabular-nums
+  }
+  .page-crm .heading{margin:22px 0 14px}
+  .page-crm .heading h1{font-size:24px;font-weight:650;letter-spacing:-.3px}
+  .page-crm .heading>div:first-child{gap:14px}
+  .page-crm :is(main,dialog) :is(input,select,textarea,.btn){border-radius:7px;border-color:var(--control)}
+  .page-crm :is(main,dialog) :is(input,select,textarea):enabled:hover{border-color:#a1a5af}
+  .page-crm :is(main,dialog) :is(input,select,textarea):focus{outline:2px solid #fbc9b5;outline-offset:1px;border-color:var(--orange)}
+  .page-crm :is(main,dialog) :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .page-crm :is(main,dialog) .btn:is(:enabled,a):hover{border-color:#c5c7ce;background:var(--soft);color:var(--ink)}
+  .page-crm :is(main,dialog) .btn.primary{background:var(--primary);border-color:var(--primary);color:white}
+  .page-crm :is(main,dialog) .btn.primary:is(:enabled,a):hover{background:#383a41;border-color:#383a41;color:white}
+  .page-crm .tools{gap:8px}
+  .page-crm #quoteTools{margin:0 0 12px;padding:0;border:none;gap:6px}
+  .page-crm #quoteTools .btn{background:var(--soft);border-color:transparent;min-height:31px;padding:5px 10px}
+  .page-crm #quoteTools .btn:hover{background:#eeeef1}
+  .page-crm .crm-bar{gap:8px 16px;padding:6px 0 10px;border-bottom-color:var(--line)}
+  .page-crm #views{gap:4px}
+  .page-crm #views button{height:36px;padding:0 10px;border-radius:7px;gap:6px;font-size:14px}
+  .page-crm #views button+button::before,.page-crm #views button[aria-pressed=true]::after{content:none}
+  .page-crm #views button:hover{background:var(--soft)}
+  .page-crm #views button[aria-pressed=true],.page-crm #deadlines button[aria-pressed=true]{
+    background:var(--active);color:var(--accent);box-shadow:none;font-weight:600
+  }
+  .page-crm #views button:focus-visible{outline-offset:-2px}
+  .page-crm #views button b{font:600 12px/1.5 var(--nums);color:#565b65}
+  .page-crm #views button[aria-pressed=true] b{color:inherit}
+  .page-crm #views button small{font-size:12px;font-weight:400;color:var(--muted);padding-left:6px;border-left:1px solid var(--line);line-height:1.2}
+  .page-crm #openImport{margin:0 5px 0 0}
+  .page-crm #exportKind{border-radius:7px 0 0 7px}
+  .page-crm #csv{border-radius:0 7px 7px 0}
+  .page-crm #leadSummary{gap:6px 16px;padding:12px 0;color:var(--muted)}
+  .page-crm #leadSummary button{font-weight:550;color:var(--ink);text-decoration-color:#c4c6cc}
+  .page-crm #leadSummary button:hover{color:var(--accent);text-decoration-color:currentColor}
+  .page-crm #leadSummary small{font-size:12px}
+  .page-crm .list-head{padding:16px 0 12px;gap:10px}
+  .page-crm .list-head h2{font-size:16px;font-weight:630}
+  .page-crm .find{gap:7px}
+  .page-crm .find label{flex-basis:240px}
+  .page-crm #search{width:100%;min-width:0}
+  .page-crm #deadlines{gap:3px}
+  .page-crm #deadlines button{border-radius:6px}
+  .page-crm .page-controls button{border-radius:6px}
+  .page-crm .page-controls button:enabled:hover{color:var(--ink);background:var(--soft);border-color:var(--control)}
+  .page-crm #crmGrid{border:none}
+  .page-crm .table-wrap:has(#list:not([hidden])){border:1px solid var(--line);border-radius:10px}
+  .page-crm #list{border:none}
+  .page-crm #list th,.page-crm #summary th{background:var(--soft);color:#555963;font-weight:550;border-color:var(--line)}
+  .page-crm #list td,.page-crm #summary td{border-color:var(--line);color:var(--text)}
+  .page-crm #list th{padding-block:10px}
+  .page-crm #list td{padding-block:11px}
+  .page-crm #rows tr.active td{background:#fff7f3}
+  .page-crm #rows tr.active td:first-child::before{background:var(--orange);width:3px}
+  .page-crm #rows button{font-weight:550}
+  .page-crm #rows button:hover{color:var(--accent);text-decoration:none}
+  .page-crm #blank{background:var(--soft);border-radius:10px}
+  .page-crm #blank h3{font-size:16px}
+  .page-crm #getStarted{color:var(--accent)}
+  .page-crm #summary{padding-top:16px;scroll-margin-top:72px}
+  .page-crm #summary h3{font-size:18px}
+  .page-crm #summary dl{gap:7px 16px}
+  .page-crm #summary .next-step{border:0;background:var(--soft);padding:10px 12px;border-radius:7px}
+  .page-crm #summary .next-step.warn{background:var(--active)}
+  .page-crm #summary .activity li::before{background:#a9adb6}
+  .page-crm #summary .activity li:first-child::before{background:var(--orange)}
+  .page-crm .records{container-type:inline-size}
+  .page-crm #lanes{grid-auto-columns:minmax(205px,1fr);gap:10px;scrollbar-width:thin}
+  .page-crm .stage-lane{border:0;border-radius:10px;padding:1px 8px 9px;--dot:#7b8494}
+  .page-crm .stage-lane:is([data-stage=quoted],[data-stage=sample]){--dot:var(--orange)}
+  .page-crm .stage-lane[data-stage=won]{--dot:var(--green)}
+  .page-crm .stage-lane[data-stage=lost]{--dot:#b4b6be}
+  .page-crm .stage-lane h3{gap:7px;justify-content:flex-start;font-size:13px}
+  .page-crm .stage-lane h3::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot)}
+  .page-crm .stage-lane h3 span{font-size:12px}
+  .page-crm .deal-card,.page-crm .lead-card{padding:12px;background:white;border-radius:8px;border-color:var(--line)}
+  .page-crm .deal-card .step{border-color:var(--line)}
+  .page-crm :is(.deal-card,.lead-card):hover{border-color:#c6c9d1;box-shadow:0 2px 6px #2021260a}
+  .page-crm dialog:not(#tdAll){border-radius:13px;box-shadow:0 16px 60px #15162024}
+  .page-crm dialog::backdrop{background:#16182059}
+  .page-crm dialog :is(h2,h3){font-size:19px}
+  .page-crm #fields .participant-panel{background:var(--soft);border-radius:8px}
+  .page-crm #participantList .participant-badge{background:#e8f6ef;color:var(--green)}
+}
+@media screen and (max-width:1350px) {
+  .page-crm #views button small{display:none}
+}
+@media screen and (min-width:571px) {
+  @container (min-width:556px) {
+    .page-crm .find{flex-wrap:nowrap}
+    .page-crm .find:has(#sourceFilter:not([hidden])){min-width:550px}
+    .page-crm .find select{flex-shrink:0}
+    .page-crm .find label{flex:1 1 240px;min-width:190px}
+  }
+  @container (max-width:555px) {
+    .page-crm .find{width:100%}
+    .page-crm .find:has(#sourceFilter:not([hidden])) label{flex-basis:100%}
+    .page-crm .find select{flex:1}
+  }
+  @container (min-width:1090px) {
+    .page-crm #lanes{grid-auto-columns:minmax(0,1fr);gap:8px}
+    .page-crm .stage-lane h3{margin-inline:0;gap:4px}
+    .page-crm .stage-lane .deal-card{padding:9px}
+  }
+}
+@media screen and (max-width:1280px) {
+  .page-crm #views button{padding-inline:8px;font-size:13px}
+  .page-crm .crm-bar{gap:7px}
+  .page-crm .crm-bar>.tools{margin-left:auto}
+}
+@media screen and (max-width:970px) {
+  .page-crm #summary{margin-top:18px;border-top:1px solid var(--line)}
+}
+@media screen and (max-width:900px) {
+  .page-crm .crm-bar{align-items:stretch;flex-direction:column;gap:10px}
+  .page-crm #views{padding:0;border:none;width:100%;gap:4px}
+  .page-crm #views button{height:38px;min-width:0;gap:4px;padding-inline:2px}
+  .page-crm .crm-bar>.tools{margin:0;justify-content:space-between}
+  .page-crm #quoteTools small{margin-left:0}
+  .page-crm .heading{margin:16px 0 12px}
+  .page-crm .heading h1{font-size:21px}
+}
+@media screen and (max-width:570px) {
+  .page-crm .heading>.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .page-crm .heading>.tools .btn{min-height:36px;padding-inline:4px}
+  .page-crm #quoteTools .btn{flex:auto;font-size:12px;padding-inline:6px;min-height:34px}
+  .page-crm #leadSummary{gap:5px 10px}
+  .page-crm #lanes{grid-auto-columns:minmax(82%,1fr)}
+  .page-crm .find label{flex-basis:100%}
+  .page-crm .find select{min-height:36px;flex:1 1 25%;padding-inline:4px}
+  .page-crm #search{min-height:38px;font-size:14px}
+  .page-crm #views button,.page-crm #views button b{font-size:12px}
+  .page-crm #deadlines button{padding-inline:4px}
+  .page-crm .table-wrap:has(#list:not([hidden])){border-radius:8px}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .page-crm :is(main,dialog) :is(button,.btn,select,input,td){transition:color .14s,background-color .14s,border-color .14s,box-shadow .14s}
+  .page-crm :is(#summary,#registerPane,#crmGrid,#kanban,#blank):not([hidden]),.page-crm dialog[open]{animation:crm-appear .15s ease-out}
+  @keyframes crm-appear{from{opacity:.65}to{opacity:1}}
+}

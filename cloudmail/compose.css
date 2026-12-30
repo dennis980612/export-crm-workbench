@@ -1,0 +1,80 @@
+#composeBar,#tdCompose .mc-head,#tdCompose .mc-foot,#tdCompose .mc-tools,#tdCompose .mc-actions,
+#tdCompose .mc-timing,#tdCompose .mc-timing label,#tdCompose .mc-check{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#reader #composeBar{gap:4px;margin:16px 0 20px}
+#reader #composeBar button{font-size:14px;padding-inline:12px;border-radius:7px;line-height:1.4}
+#reader #composeBar button:not(.primary){border:0;color:#484d59}
+#reader #composeBar #mcWrite{display:inline-flex;gap:7px;align-items:center;justify-content:center;padding-inline:15px;margin-right:4px}
+#mcWrite:before{content:"";width:14px;height:14px;background:currentColor;clip-path:polygon(0 100%,6% 74%,77% 3%,84% 1%,99% 16%,97% 23%,26% 94%,0 100%,9% 82%,18% 91%,23% 86%,72% 37%,63% 28%,14% 77%,9% 82%)}
+#reader #composeBar button:last-child{margin-left:auto}
+#tdCompose{--edge:clamp(16px,3vw,26px);width:min(760px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 44px);padding:0;overflow:hidden;
+  background:#fff;font-size:14px;line-height:1.6;color:var(--ink)}
+#tdCompose[open]{display:flex;flex-direction:column}
+#tdCompose .mc-head,#tdCompose .mc-sender,#tdCompose .mc-foot,#tdCompose .mc-notice{padding-inline:var(--edge);flex:none}
+#tdCompose .mc-head{justify-content:space-between;padding-top:14px}
+#tdCompose .mc-head h2{font-size:19px;letter-spacing:-.2px}
+#tdCompose .mc-sender{padding-top:2px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:13px;color:#555968;overflow-wrap:anywhere}
+#tdCompose .mc-content{min-height:0;padding:16px var(--edge);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#tdCompose .mc-content:has(.mc-editor){padding-top:0}
+#tdCompose .mc-foot{justify-content:flex-end;padding-block:12px;border-top:1px solid var(--line);background:#fcfcfd}
+#tdCompose .mc-foot small{margin:0 auto 0 0}
+#tdCompose .mc-notice{background:#eff8f3;color:#176344;padding-block:9px;font-size:13px;overflow-wrap:anywhere}
+#tdCompose .mc-notice.mc-bad{background:#fff3eb}
+#tdCompose .mc-bad,#tdCompose .mc-danger,#tdCompose .mc-state:is(.failed,.unknown){color:#a33517}
+#tdCompose :is(button,input,textarea){font:inherit;min-height:36px;padding:6px 11px;border:1px solid #d9dbe1;color:inherit;border-radius:7px;line-height:1.5}
+#tdCompose button{font-weight:550;white-space:nowrap}
+#tdCompose button.primary{background:#202126;color:#fff;padding-inline:16px;border-color:#202126}
+#tdCompose button.primary:hover:enabled{background:#373a41}
+#tdCompose button.mc-quiet{border:0;color:#565d6d;font-size:13px;background:transparent;padding-inline:8px}
+#tdCompose button.mc-quiet:hover:enabled{background:#f1f2f5;color:#202126}
+#tdCompose button.mc-quiet.mc-danger{color:#a33517}
+#tdCompose .mc-field{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);font-weight:400}
+#tdCompose .mc-field span,#tdCompose .mc-summary small{min-width:46px;color:var(--muted);font-size:13px;margin:0}
+#tdCompose .mc-field:focus-within{border-color:#e7764b}
+#tdCompose .mc-field input{border:0;flex:1;min-width:1px;padding:10px 2px;line-height:1.7}
+#tdCompose .mc-field input:focus-visible{outline:none}
+#tdCompose #mc-subject{font-weight:600}
+#tdCompose textarea{display:block;resize:vertical;width:100%;min-height:140px;height:22dvh;line-height:1.8}
+#tdCompose #mc-body{border:0;padding:12px 2px;border-radius:0;min-height:145px;height:clamp(160px,29dvh,340px);margin:4px 0}
+#tdCompose #mc-body:focus-visible{outline-offset:0;outline-width:1px}
+#tdCompose .mc-tools{border-top:1px solid var(--line);padding-top:8px}
+#tdCompose .mc-tools small{margin-left:auto}
+#tdCompose .mc-files>div{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;background:var(--soft);font-size:13px;border-radius:6px;margin:5px 0;padding:2px 6px 2px 12px}
+#tdCompose .mc-timing{margin-top:10px;gap:12px}
+#tdCompose input[type=checkbox]{accent-color:var(--ink);margin:0;min-height:0;padding:0;width:16px;height:16px;flex:none}
+#tdCompose .mc-timing label,#tdCompose .mc-check{font-weight:500;cursor:pointer;flex-wrap:nowrap}
+#tdCompose .mc-check{position:sticky;bottom:-16px;background:white;padding:14px 0;border-top:1px solid var(--line)}
+#tdCompose .mc-when{background:#f5f6f8;padding:10px 12px;border-radius:7px;margin-bottom:12px;font-weight:600}
+#tdCompose .mc-summary>div{display:flex;align-items:baseline;gap:10px;padding:3px 0}
+#tdCompose h3{font-size:16px;margin:14px 0 8px;overflow-wrap:anywhere}
+#tdCompose .mc-summary p{line-height:1.75;white-space:pre-wrap;padding-bottom:14px}
+#tdCompose .mc-list>div{padding:14px 0;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-top:1px solid var(--line)}
+#tdCompose .mc-list>div>div:last-child:not(.mc-actions){grid-column:1/-1}
+#tdCompose .mc-list :is(b,span){display:block;overflow-wrap:anywhere}
+#tdCompose .mc-list small{margin:2px 0}
+#tdCompose .mc-list>small{margin-bottom:14px}
+#tdCompose .mc-state{font-size:13px;color:var(--muted)}
+#tdCompose .mc-state.accepted{color:#17724e}
+#tdCompose .mc-state.scheduled{color:#22599f}
+@media(max-width:600px){
+  #reader #composeBar{display:grid;grid-template-columns:repeat(4,auto);gap:2px}
+  #reader #composeBar button,#reader #composeBar #mcWrite{padding-inline:4px;font-size:13px;margin:0}
+  #mcWrite:before{display:none}
+  #tdCompose{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+  #tdCompose .mc-head{padding-top:8px}
+  #tdCompose .mc-field{gap:3px}
+  #tdCompose :is(input,textarea){font-size:16px}
+  #tdCompose .mc-field input{padding-block:7px}
+  #tdCompose .mc-field button{padding-inline:4px}
+  #tdCompose .mc-foot{padding-block:10px;gap:6px}
+  #tdCompose .mc-foot small{width:100%}
+  #tdCompose .mc-list>div{grid-template-columns:minmax(0,1fr)}
+  #tdCompose .mc-timing{gap:6px}
+  #tdCompose .mc-actions{justify-content:flex-end}
+  #tdCompose .mc-actions b{margin-right:auto}
+  #tdCompose .mc-tools{gap:4px}
+  #tdCompose .mc-tools small{font-size:12px}
+}
+@media(max-width:360px){
+  #reader #composeBar{grid-template-columns:1fr 1fr}
+  #reader #composeBar button:last-child{margin:0}
+}

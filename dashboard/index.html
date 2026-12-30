@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Export CRM · 三站工作台</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body class="page-home">
+<button id="sync" aria-label="同步三站" class="btn" disabled><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-13-4L3 10m0-6v6h6 M4 14a8 8 0 0 0 13 4l4-4m0 6v-6h-6"/></svg><span>同步三站</span></button>
+<main class="wrap">
+  <div id="notice" role="status">正在读取云端工作台…</div>
+  <div id="app" hidden>
+    <section id="business" aria-labelledby="workTitle" hidden>
+      <div class="between work-head">
+        <h2 id="workTitle">今日业务</h2>
+        <div class="tools">
+          <button class="text-link" id="refreshSales" type="button"><svg class="icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-13-4L3 10m0-6v6h6 M4 14a8 8 0 0 0 13 4l4-4m0 6v-6h-6"/></svg> 刷新</button>
+          <button class="text-link" id="moreSales" type="button" aria-expanded="false" aria-controls="sales">展开明细</button>
+          <a href="/crm" class="text-link" id="salesBrand">客户与询盘 <svg class="icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div id="sales" aria-label="销售跟进与邮箱"></div>
+      <p id="salesHint" role="status" class="muted" hidden></p>
+    </section>
+    <div class="between heading">
+      <div class="headline-block"><h1 id="heading">搜索表现</h1>
+        <select id="panelSite" aria-label="选择要查看的站点"><option value="">三站分栏</option></select>
+        <div id="engines" role="group" aria-label="搜索引擎">
+          <button data-engine="google" aria-pressed="true" title="Google Search Console">Google</button>
+          <button data-engine="bing" aria-pressed="false" title="Bing Webmaster Tools">Bing</button>
+          <button data-engine="compare" aria-pressed="false">对比</button>
+        </div></div>
+      <div class="ranges" role="group" aria-label="统计日期">
+        <button data-days="7">7 天</button><button data-days="11">11 天</button>
+        <button data-days="28">28 天</button><button data-days="90">90 天</button>
+        <button id="custom" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4 M17 3v4 M3 10h18"/></svg><span id="period">自选日期</span></button>
+      </div>
+    </div>
+    <div class="between" id="bingTools" hidden>
+      <span id="bingStatus" role="status"></span>
+      <button class="text-link" id="retryBing" type="button" hidden>重新加载</button>
+      <a id="bingLink" class="text-link">Bing 数据与设置 ↗</a>
+    </div>
+    <div id="warning" hidden></div>
+    <section id="overview">
+      <div class="comparison">
+        <span id="baseline"></span>
+        <span id="scaleLabel">各站独立刻度</span>
+      </div>
+      <div id="cards" aria-label="分站搜索概况"></div>
+      <div class="lower" id="workflow">
+        <div class="task-column">
+          <div class="between section-head">
+            <div class="row"><h2>我的待办</h2><span id="count"></span></div>
+            <button class="btn primary" id="newTask"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M12 5v14"/></svg>新建待办</button>
+          </div>
+          <div class="task-filters">
+            <label class="findTask"><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M16 16l5 5"/></svg><input id="taskSearch" type="search" placeholder="搜索待办" aria-label="搜索待办标题或备注" autocomplete="off"></label>
+            <select aria-label="按站点筛选待办" id="siteFilter"><option value="">全部站点</option></select>
+            <select aria-label="按状态筛选待办" id="statusFilter">
+              <option value="open">未完成</option><option value="due">今天及逾期</option><option value="todo">待处理</option>
+              <option value="doing">进行中</option><option value="done">已完成</option><option value="">全部状态</option>
+            </select>
+          </div>
+          <div class="workspace">
+            <div id="tasks"></div>
+            <div id="detail" hidden>
+              <div class="task-meta"><span id="who"></span><span id="kind"></span><span id="when"></span></div>
+              <h3 id="headline" class="sr-only"></h3>
+              <dl>
+                <dt>依据</dt><dd id="evidence"></dd>
+                <dt>下一步</dt><dd id="action"></dd>
+                <dt>备注</dt><dd id="memo"></dd>
+              </dl>
+              <div class="tools">
+                <button class="btn" id="openBrief">查看简报</button>
+                <button class="btn" id="editTask">编辑</button>
+                <button class="btn" id="toggleDone"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>标记完成</span></button>
+              </div>
+            </div>
+            <p id="empty" hidden>没有符合条件的待办</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section id="manager" hidden>
+      <section class="box panel">
+        <div class="between"><h2>同步状态</h2><small id="connections"></small>
+          <a class="text-link" href="/backups" target="_blank" rel="noopener noreferrer">查看备份 <svg class="icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6 M7 6h11v11"/></svg></a></div>
+        <div id="sources"></div>
+        <div class="between">
+          <span class="muted" id="lastBackup"></span>
+          <div class="tools">
+            <button class="btn" id="backup"><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0 M3 6v12c0 2 4 3.5 9 3.5s9-1.5 9-3.5V6 M3 12c0 2 4 3.5 9 3.5s9-1.5 9-3.5"/></svg>云端备份</button>
+            <a class="btn" href="/api/tasks.csv" download><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>导出待办 CSV</a>
+          </div>
+        </div>
+      </section>
+      <div class="between section-head">
+        <div class="row"><h2>逐日明细</h2><select id="tableSite" aria-label="明细站点"></select></div>
+        <div class="tools">
+          <button id="openImport" class="btn"><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5 M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>导入 CSV</button>
+          <a class="btn" id="exportAll" href="/api/export-all.csv" download>全部站点 CSV</a>
+          <a class="btn" id="exportSite" download>本站全部</a>
+          <a class="btn primary" id="exportRange" download><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>本站所选日期</a>
+          <button class="btn primary" type="button" id="exportEngines" hidden>导出所选日期</button>
+        </div>
+      </div>
+      <div class="box table-wrap">
+        <table id="table">
+          <thead><tr><th>统计日期</th><th>站点</th><th>曝光</th><th>点击</th><th>点击率</th><th>来源</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted hint" id="tableHint">缺失日期用横线表示。打包下载会生成三个独立 CSV，每个文件只包含一个站点的历史数据。</p>
+    </section>
+    <footer><span>搜索数据按站点统计，点击率的变化以百分点表示。</span><span><a id="deskRelease" href="/guide#updates" target="_blank" rel="noopener">Export CRM v__TD_VERSION__</a> · <a href="/licenses" target="_blank" rel="noopener">开源许可</a></span></footer>
+  </div>
+  <template id="art"><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></template>
+  <template id="sitePanel">
+    <section class="site-panel">
+      <div class="between panel-title">
+        <div class="panel-name"><h2></h2><small class="site-sync"></small></div>
+        <div class="metricTabs" role="group">
+          <button type="button" data-metric="impressions">曝光</button>
+          <button type="button" data-metric="clicks">点击</button>
+        </div>
+      </div>
+      <div class="metrics"></div>
+      <div class="trendPlot" tabindex="0" role="group"></div>
+      <div class="between panel-note">
+        <label class="compare-toggle"><input type="checkbox" class="previous"><span>对比上期</span></label>
+        <div class="panel-links">
+          <button class="site-review text-link" type="button">复盘简报</button>
+          <a class="keyword-link text-link">搜索词</a>
+          <a class="pages-link text-link">热门页</a>
+          <a class="details-link text-link" href="#data">逐日明细 <svg class="icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </template>
+</main>
+<dialog id="calendarDialog" aria-labelledby="calendarTitle">
+  <form id="rangeForm">
+    <h2 id="calendarTitle">选择统计日期</h2>
+    <p id="availableDays" class="muted"></p>
+    <div class="datePair">
+      <label>开始日期<input type="date" id="rangeStart" required></label>
+      <label>结束日期<input type="date" id="rangeEnd" required></label>
+    </div>
+    <p class="error" role="alert"></p>
+    <div class="tools end"><button type="button" class="btn close">取消</button><button class="btn primary" id="applyRange">应用日期</button></div>
+  </form>
+</dialog>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <form id="taskForm">
+    <h2 id="editorTitle">新建待办</h2>
+    <label>任务标题<input id="title" maxlength="120" required autocomplete="off" placeholder="要完成什么？"></label>
+    <div class="field-row">
+      <label>站点<select id="taskSite"></select></label>
+      <label>状态<select id="status"><option value="todo">待处理</option><option value="doing">进行中</option><option value="done">已完成</option></select></label>
+      <label>截止日期<input type="date" id="due" max="9999-12-31"></label>
+    </div>
+    <label>备注<textarea id="note" rows="5" maxlength="2000" placeholder="进展、后续安排或关闭原因。不会写入对外简报。"></textarea></label>
+    <p class="error" role="alert"></p>
+    <div class="tools end"><button type="button" class="btn close">取消</button><button class="btn primary" id="saveTask">保存待办</button></div>
+  </form>
+</dialog>
+<dialog id="brief" aria-labelledby="briefTitle">
+  <h2 id="briefTitle">任务简报</h2>
+  <p id="briefHint" class="muted"></p>
+  <textarea id="text" aria-label="简报全文" rows="12"></textarea>
+  <p id="copyStatus" role="status"></p>
+  <div class="tools end">
+    <button class="btn close">关闭</button><button class="btn" id="download"><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>下载 Markdown</button><button class="btn primary" id="copy">复制简报</button>
+  </div>
+</dialog>
+<dialog id="importer" aria-labelledby="importTitle">
+  <form id="importForm">
+    <h2 id="importTitle">导入搜索数据</h2>
+      <label>导入范围<select id="importSite" name="site" required>
+        <option value="orbit">仅 Orbit</option><option value="meadow">仅 Meadow</option>
+        <option value="beacon">仅 Beacon</option>
+      </select></label>
+    <p class="muted">请选择 UTF-8 编码的 CSV 文件。可用「本站全部」取得表头，同站同日有差异时以导入值为准，请在确认前核对站点和日期范围。</p>
+    <p class="hint">站点,日期,曝光,点击,点击率</p>
+    <input id="file" name="file" type="file" accept=".csv,text/csv" required aria-label="数据文件">
+    <p id="importSummary" role="status"></p>
+    <p class="error" role="alert"></p>
+    <div class="tools end"><button type="button" class="btn close">取消</button><button class="btn primary" id="importBtn" disabled>确认导入</button></div>
+  </form>
+</dialog>
+</body>
+</html>
